@@ -1,0 +1,91 @@
+{
+  "id": "saturday-cel",
+  "name": "Saturday Cel",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "cel",
+    "retro cartoon",
+    "paint"
+  ],
+  "summary": "Cel animation with painted backgrounds and flat character colour.",
+  "best_for": [
+    "retro cartoon",
+    "kids explainer"
+  ],
+  "palette": {
+    "background": "#F2D9A8",
+    "ink": "#201A16",
+    "primary": "#D65A3A",
+    "accent": "#3D7EA6",
+    "highlight": "#94B8CE",
+    "muted": "#7E7058"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.25,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-sun"
+  },
+  "audio": {
+    "mood": "bright",
+    "bpm": 104,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Saturday Cel",
+    "subhead": "Cel animation with painted backgrounds and flat character colour.",
+    "motif": "sun"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "swarm-intelligence",
+  "name": "Swarm Intelligence",
+  "version": 1,
+  "category": "simulation",
+  "tags": [
+    "swarm",
+    "agents",
+    "order"
+  ],
+  "summary": "A swarm finding order with no leader in sight.",
+  "best_for": [
+    "AI explainer",
+    "biology"
+  ],
+  "palette": {
+    "background": "#0C1116",
+    "ink": "#E6F0EC",
+    "primary": "#7BD88F",
+    "accent": "#58A6FF",
+    "highlight": "#A3CEFF",
+    "muted": "#848C8C"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 400,
+    "tracking_em": 0.0,
+    "case": "lower",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "none",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "simulation-constellation"
+  },
+  "audio": {
+    "mood": "emergent",
+    "bpm": 98,
+    "instruments": [
+      "drone",
+      "pulse",
+      "noise"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Swarm Intelligence",
+    "subhead": "A swarm finding order with no leader in sight.",
+    "motif": "constellation"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

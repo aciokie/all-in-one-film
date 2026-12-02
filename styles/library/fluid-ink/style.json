@@ -1,0 +1,88 @@
+{
+  "id": "fluid-ink",
+  "name": "Fluid Ink",
+  "version": 1,
+  "category": "simulation",
+  "tags": [
+    "fluid",
+    "ink",
+    "diffusion"
+  ],
+  "summary": "Ink dropped in water: curls, tendrils, slow diffusion.",
+  "best_for": [
+    "abstract intro",
+    "chemistry"
+  ],
+  "palette": {
+    "background": "#0A1218",
+    "ink": "#E8F2F5",
+    "primary": "#3F8C86",
+    "accent": "#D97742",
+    "highlight": "#EAB497",
+    "muted": "#848D92"
+  },
+  "texture": {
+    "kind": "watercolor",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "none",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "simulation-spiral"
+  },
+  "audio": {
+    "mood": "hypnotic",
+    "bpm": 66,
+    "instruments": [
+      "drone",
+      "pulse",
+      "noise"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Fluid Ink",
+    "subhead": "Ink dropped in water: curls, tendrils, slow diffusion.",
+    "motif": "spiral"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

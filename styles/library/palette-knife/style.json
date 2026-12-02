@@ -1,0 +1,86 @@
+{
+  "id": "palette-knife",
+  "name": "Palette Knife",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "abstract",
+    "impasto",
+    "colour"
+  ],
+  "summary": "Abstract impasto slabs with hard edges and saturated colour.",
+  "best_for": [
+    "art film",
+    "title sequence"
+  ],
+  "palette": {
+    "background": "#22201F",
+    "ink": "#F2EDE4",
+    "primary": "#E0533B",
+    "accent": "#2E86AB",
+    "highlight": "#8CBCD1",
+    "muted": "#94918B"
+  },
+  "texture": {
+    "kind": "canvas",
+    "strength": 0.8,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-blocks"
+  },
+  "audio": {
+    "mood": "bold",
+    "bpm": 100,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Palette Knife",
+    "subhead": "Abstract impasto slabs with hard edges and saturated colour.",
+    "motif": "blocks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

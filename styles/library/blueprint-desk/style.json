@@ -1,0 +1,87 @@
+{
+  "id": "blueprint-desk",
+  "name": "Blueprint Desk",
+  "version": 1,
+  "category": "sketch",
+  "tags": [
+    "blueprint",
+    "technical",
+    "plan"
+  ],
+  "summary": "Cyanotype blueprint with white technical lines and dimension marks.",
+  "best_for": [
+    "architecture",
+    "engineering"
+  ],
+  "palette": {
+    "background": "#123A5C",
+    "ink": "#E8F1F5",
+    "primary": "#87C5E0",
+    "accent": "#F2C879",
+    "highlight": "#F8E1B5",
+    "muted": "#889FB0"
+  },
+  "texture": {
+    "kind": "grid",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.5,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "sketch-blueprint"
+  },
+  "audio": {
+    "mood": "precise",
+    "bpm": 78,
+    "instruments": [
+      "marimba",
+      "pencil"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Blueprint Desk",
+    "subhead": "Cyanotype blueprint with white technical lines and dimension marks.",
+    "motif": "blueprint"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

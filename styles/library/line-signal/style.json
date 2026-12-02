@@ -1,0 +1,88 @@
+{
+  "id": "line-signal",
+  "name": "Line Signal",
+  "version": 1,
+  "category": "dataviz",
+  "tags": [
+    "line",
+    "trend",
+    "dark"
+  ],
+  "summary": "A line chart drawn in real time on a dark grid.",
+  "best_for": [
+    "trend story",
+    "finance explainer"
+  ],
+  "palette": {
+    "background": "#0E1417",
+    "ink": "#E8F0F2",
+    "primary": "#4ED9C4",
+    "accent": "#E8A33D",
+    "highlight": "#F2CC94",
+    "muted": "#868D8F"
+  },
+  "texture": {
+    "kind": "scanline",
+    "strength": 0.2,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.1
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.6,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "dataviz-waves"
+  },
+  "audio": {
+    "mood": "analytical",
+    "bpm": 100,
+    "instruments": [
+      "clicks",
+      "marimba",
+      "bass"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Line Signal",
+    "subhead": "A line chart drawn in real time on a dark grid.",
+    "motif": "waves"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

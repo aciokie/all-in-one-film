@@ -1,0 +1,88 @@
+{
+  "id": "linocut-field",
+  "name": "Linocut Field",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "linocut",
+    "print",
+    "earth"
+  ],
+  "summary": "Rough linocut field: carved texture, earthen ink, heavy pressure.",
+  "best_for": [
+    "rural story",
+    "craft film"
+  ],
+  "palette": {
+    "background": "#E9DFC9",
+    "ink": "#1C1A17",
+    "primary": "#5A4A32",
+    "accent": "#9E4B2C",
+    "highlight": "#CA9C8B",
+    "muted": "#787367"
+  },
+  "texture": {
+    "kind": "inkbleed",
+    "strength": 0.55,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-dunes"
+  },
+  "audio": {
+    "mood": "earthy",
+    "bpm": 68,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Linocut Field",
+    "subhead": "Rough linocut field: carved texture, earthen ink, heavy pressure.",
+    "motif": "dunes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

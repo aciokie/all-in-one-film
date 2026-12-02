@@ -1,0 +1,86 @@
+{
+  "id": "gouache-market",
+  "name": "Gouache Market",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "gouache",
+    "market",
+    "warm"
+  ],
+  "summary": "Opaque gouache market: coral awnings, chalky light, flat colour blocks.",
+  "best_for": [
+    "food film",
+    "travel illustration"
+  ],
+  "palette": {
+    "background": "#F1E4CF",
+    "ink": "#2B2119",
+    "primary": "#DB6B4B",
+    "accent": "#3F8C86",
+    "highlight": "#95C0BC",
+    "muted": "#84796B"
+  },
+  "texture": {
+    "kind": "canvas",
+    "strength": 0.45,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-arch"
+  },
+  "audio": {
+    "mood": "lively",
+    "bpm": 92,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Gouache Market",
+    "subhead": "Opaque gouache market: coral awnings, chalky light, flat colour blocks.",
+    "motif": "arch"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

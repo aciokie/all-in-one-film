@@ -1,0 +1,89 @@
+{
+  "id": "teal-noir",
+  "name": "Teal Noir",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "noir",
+    "rain",
+    "night"
+  ],
+  "summary": "Night city noir: teal shadow, sodium amber, rain on glass.",
+  "best_for": [
+    "crime story",
+    "mood piece"
+  ],
+  "palette": {
+    "background": "#0A1416",
+    "ink": "#E6EEE9",
+    "primary": "#2E7D7A",
+    "accent": "#E3A857",
+    "highlight": "#F0CFA3",
+    "muted": "#838C8A"
+  },
+  "texture": {
+    "kind": "frost",
+    "strength": 0.35,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "cinematic-rain"
+  },
+  "audio": {
+    "mood": "brooding",
+    "bpm": 66,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Teal Noir",
+    "subhead": "Night city noir: teal shadow, sodium amber, rain on glass.",
+    "motif": "rain"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

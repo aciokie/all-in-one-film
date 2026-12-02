@@ -1,0 +1,88 @@
+{
+  "id": "storybook-gouache",
+  "name": "Storybook Gouache",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "storybook",
+    "children",
+    "warm"
+  ],
+  "summary": "Children's book gouache: rounded shapes, warm cream, gentle wonder.",
+  "best_for": [
+    "children's story",
+    "fable"
+  ],
+  "palette": {
+    "background": "#FBF1D9",
+    "ink": "#2E2A26",
+    "primary": "#D97742",
+    "accent": "#5C8D6A",
+    "highlight": "#A5C0AD",
+    "muted": "#8A8477"
+  },
+  "texture": {
+    "kind": "canvas",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-sun"
+  },
+  "audio": {
+    "mood": "wonder",
+    "bpm": 88,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Storybook Gouache",
+    "subhead": "Children's book gouache: rounded shapes, warm cream, gentle wonder.",
+    "motif": "sun"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

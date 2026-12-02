@@ -1,0 +1,88 @@
+{
+  "id": "woodcut-tale",
+  "name": "Woodcut Tale",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "woodcut",
+    "folk",
+    "print"
+  ],
+  "summary": "Carved woodcut lines, black ink, one rust-red plate.",
+  "best_for": [
+    "folk tale",
+    "legend"
+  ],
+  "palette": {
+    "background": "#EFE7D6",
+    "ink": "#141210",
+    "primary": "#141210",
+    "accent": "#A6402C",
+    "highlight": "#CE968B",
+    "muted": "#777269"
+  },
+  "texture": {
+    "kind": "inkbleed",
+    "strength": 0.6,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-hatch"
+  },
+  "audio": {
+    "mood": "folk",
+    "bpm": 70,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Woodcut Tale",
+    "subhead": "Carved woodcut lines, black ink, one rust-red plate.",
+    "motif": "hatch"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

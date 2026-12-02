@@ -1,0 +1,89 @@
+{
+  "id": "slab-headline",
+  "name": "Slab Headline",
+  "version": 1,
+  "category": "typography",
+  "tags": [
+    "slab",
+    "newsprint",
+    "headline"
+  ],
+  "summary": "Heavy slab headlines stamped on newsprint.",
+  "best_for": [
+    "news story",
+    "sports"
+  ],
+  "palette": {
+    "background": "#EFEAE0",
+    "ink": "#161514",
+    "primary": "#1F3A5F",
+    "accent": "#A33B2A",
+    "highlight": "#CC938A",
+    "muted": "#787570"
+  },
+  "texture": {
+    "kind": "halftone",
+    "strength": 0.35,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "slide-left",
+    "camera": "drift",
+    "transition": "cut",
+    "tempo": 1.3
+  },
+  "composition": {
+    "layout": "centered",
+    "density": 0.3,
+    "margin": 0.1,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "typography-typeonly"
+  },
+  "audio": {
+    "mood": "authoritative",
+    "bpm": 88,
+    "instruments": [
+      "sub bass",
+      "hi-hat",
+      "typing"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Slab Headline",
+    "subhead": "Heavy slab headlines stamped on newsprint.",
+    "motif": "typeonly"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

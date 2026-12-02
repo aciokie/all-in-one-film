@@ -1,0 +1,88 @@
+{
+  "id": "crowd-dynamics",
+  "name": "Crowd Dynamics",
+  "version": 1,
+  "category": "simulation",
+  "tags": [
+    "crowd",
+    "agents",
+    "movement"
+  ],
+  "summary": "Dots as people: flows, bottlenecks and a single counter-flow.",
+  "best_for": [
+    "urban planning",
+    "behaviour science"
+  ],
+  "palette": {
+    "background": "#F2F0E9",
+    "ink": "#1F1F1F",
+    "primary": "#2A6FA8",
+    "accent": "#D93A2B",
+    "highlight": "#EA938A",
+    "muted": "#7E7D7A"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "none",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "simulation-scatter"
+  },
+  "audio": {
+    "mood": "busy",
+    "bpm": 108,
+    "instruments": [
+      "drone",
+      "pulse",
+      "noise"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Crowd Dynamics",
+    "subhead": "Dots as people: flows, bottlenecks and a single counter-flow.",
+    "motif": "scatter"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

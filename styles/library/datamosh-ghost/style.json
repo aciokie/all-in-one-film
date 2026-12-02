@@ -1,0 +1,89 @@
+{
+  "id": "datamosh-ghost",
+  "name": "Datamosh Ghost",
+  "version": 1,
+  "category": "experimental",
+  "tags": [
+    "datamosh",
+    "glitch",
+    "codec"
+  ],
+  "summary": "Broken codec motion dragging colour where the picture was.",
+  "best_for": [
+    "music video",
+    "abstract short"
+  ],
+  "palette": {
+    "background": "#0A0A0C",
+    "ink": "#F2F2F2",
+    "primary": "#E2571E",
+    "accent": "#3F8C86",
+    "highlight": "#95C0BC",
+    "muted": "#8A8A8A"
+  },
+  "texture": {
+    "kind": "dither",
+    "strength": 0.6,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "step",
+    "entrance": "wipe",
+    "camera": "handheld",
+    "transition": "flash",
+    "tempo": 1.4
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.6,
+    "margin": 0.04,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "glitch",
+      "grain"
+    ],
+    "scene_preset": "experimental-flow"
+  },
+  "audio": {
+    "mood": "unstable",
+    "bpm": 126,
+    "instruments": [
+      "broken synth",
+      "tape",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Datamosh Ghost",
+    "subhead": "Broken codec motion dragging colour where the picture was.",
+    "motif": "flow"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

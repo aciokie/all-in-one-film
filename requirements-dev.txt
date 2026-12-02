@@ -3,3 +3,9 @@
 pytest>=8.0
 pytest-asyncio>=0.23
 httpx>=0.24
+
+# AIOF voice/audio test dependencies
+soundfile>=0.12
+onnxruntime>=1.17
+phonemizer>=3.2
+kokoro-onnx>=0.4

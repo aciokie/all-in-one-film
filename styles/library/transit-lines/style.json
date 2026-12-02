@@ -1,0 +1,88 @@
+{
+  "id": "transit-lines",
+  "name": "Transit Lines",
+  "version": 1,
+  "category": "map",
+  "tags": [
+    "transit",
+    "network",
+    "diagram"
+  ],
+  "summary": "Transit diagram: coloured lines, station dots, clean geometry.",
+  "best_for": [
+    "city explainer",
+    "network story"
+  ],
+  "palette": {
+    "background": "#F5F5F0",
+    "ink": "#1A1A1A",
+    "primary": "#D93A2B",
+    "accent": "#2A6FA8",
+    "highlight": "#8AB0CF",
+    "muted": "#7D7D7A"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "wipe",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.45,
+    "margin": 0.06,
+    "border": 0.01
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "map-nodes"
+  },
+  "audio": {
+    "mood": "systematic",
+    "bpm": 116,
+    "instruments": [
+      "pulse",
+      "strings",
+      "ticks"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Transit Lines",
+    "subhead": "Transit diagram: coloured lines, station dots, clean geometry.",
+    "motif": "nodes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

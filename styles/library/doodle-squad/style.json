@@ -1,0 +1,91 @@
+{
+  "id": "doodle-squad",
+  "name": "Doodle Squad",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "doodle",
+    "characters",
+    "hand"
+  ],
+  "summary": "Doodle characters on ruled paper, improvised and alive.",
+  "best_for": [
+    "fun explainer",
+    "social short"
+  ],
+  "palette": {
+    "background": "#FCFAF2",
+    "ink": "#232323",
+    "primary": "#2B6CB0",
+    "accent": "#E0A32E",
+    "highlight": "#EECC8C",
+    "muted": "#858480"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "hand",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-nodes"
+  },
+  "audio": {
+    "mood": "loose",
+    "bpm": 100,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Doodle Squad",
+    "subhead": "Doodle characters on ruled paper, improvised and alive.",
+    "motif": "nodes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

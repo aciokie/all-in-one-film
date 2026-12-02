@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All in One Film — Style Library</title>
+<style>
+:root{color-scheme:dark light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:#111214;color:#e9e9e6}
+header{padding:40px 32px 24px;border-bottom:1px solid #2a2c30}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}
+header p{margin:0;color:#a3a6ab;max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;padding:20px 32px;position:sticky;top:0;background:#141518ee;backdrop-filter:blur(8px);border-bottom:1px solid #2a2c30;z-index:5}
+input[type=search]{flex:1 1 260px;min-width:200px;padding:10px 12px;border-radius:8px;border:1px solid #34373c;background:#1a1c1f;color:inherit;font-size:15px}
+button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #34373c;background:#1a1c1f;color:#c9ccd1;cursor:pointer}
+button[aria-pressed=true]{background:#e9e9e6;color:#111214;border-color:#e9e9e6}
+.count{color:#8b8f95;font-size:14px;align-self:center;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:28px 32px 64px}
+.card{border:1px solid #2a2c30;border-radius:12px;overflow:hidden;background:#17191c;display:flex;flex-direction:column}
+.card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.card .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:17px}
+.cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8b8f95}
+.sum{margin:0;color:#b9bcc1;font-size:14px}
+.swatches{display:flex;gap:6px}
+.sw{width:22px;height:22px;border-radius:5px;border:1px solid #00000055}
+.meta{margin:0;font-family:Consolas,ui-monospace,monospace;font-size:11.5px;color:#83878d;word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:#22252a;color:#a8acb2}
+footer{padding:24px 32px 64px;color:#7e8288;font-size:13px;border-top:1px solid #2a2c30}
+.empty{padding:48px 32px;color:#8b8f95}
+</style>
+</head>
+<body>
+<header>
+  <h1>All in One Film — Style Library</h1>
+  <p>99 original styles across 15 categories. Every preview is drawn from the style definition by the renderer in this repository, so nothing here is a stock image and each card is reproducible.</p>
+</header>
+<nav class="controls">
+  <input id="q" type="search" placeholder="Search styles, tags, engines, mood…" aria-label="Search styles">
+  <button data-cat="all" aria-pressed="true">All</button><button data-cat="environment" aria-pressed="false">2D &amp; 3D Worlds (6)</button><button data-cat="cartoon" aria-pressed="false">Cartoon &amp; Animation (7)</button><button data-cat="cinematic" aria-pressed="false">Cinematic (8)</button><button data-cat="dataviz" aria-pressed="false">Data Visualisation (6)</button><button data-cat="documentary" aria-pressed="false">Documentary (8)</button><button data-cat="experimental" aria-pressed="false">Experimental (6)</button><button data-cat="illustration" aria-pressed="false">Illustration (7)</button><button data-cat="map" aria-pressed="false">Maps &amp; Geography (6)</button><button data-cat="miniature" aria-pressed="false">Miniature (6)</button><button data-cat="motion-graphics" aria-pressed="false">Motion Graphics (7)</button><button data-cat="scientific" aria-pressed="false">Scientific (6)</button><button data-cat="simulation" aria-pressed="false">Simulation (6)</button><button data-cat="sketch" aria-pressed="false">Sketch &amp; Whiteboard (7)</button><button data-cat="typography" aria-pressed="false">Typography (6)</button><button data-cat="painting" aria-pressed="false">Watercolour &amp; Painting (7)</button>
+  <span class="count" id="count">99 of 99 styles</span>
+</nav>
+<main class="grid">
+    <article class="card" data-category="cartoon" data-text="bean-town bean town cartoon hand-inked bean characters walking a painted 3d town with real depth. cartoon 3d town story animated story short explainer with characters threejs procedural charming none sans full-bleed">
+      <img src="../previews/bean-town.png" alt="Bean Town style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Bean Town</h2>
+        <p class="sum">Hand-inked bean characters walking a painted 3D town with real depth.</p>
+        <div class="swatches"><span class="sw" style="background:#8FC3E8" title="#8FC3E8"></span><span class="sw" style="background:#241726" title="#241726"></span><span class="sw" style="background:#E8734A" title="#E8734A"></span><span class="sw" style="background:#3F7F5F" title="#3F7F5F"></span><span class="sw" style="background:#95B9A7" title="#95B9A7"></span><span class="sw" style="background:#54647D" title="#54647D"></span></div>
+        <p class="meta">bean-town · threejs, procedural · 112 bpm · dense</p>
+        <div class="tags"><span class="tag">cartoon</span><span class="tag">3d</span><span class="tag">town</span><span class="tag">story</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="clay-buddies clay buddies cartoon claymation softness: thumbprints, felt light, tiny sets. clay stop motion soft craft story kids story threejs procedural tactile noise sans full-bleed">
+      <img src="../previews/clay-buddies.png" alt="Clay Buddies style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Clay Buddies</h2>
+        <p class="sum">Claymation softness: thumbprints, felt light, tiny sets.</p>
+        <div class="swatches"><span class="sw" style="background:#F0E2CC" title="#F0E2CC"></span><span class="sw" style="background:#2B2520" title="#2B2520"></span><span class="sw" style="background:#C97B4A" title="#C97B4A"></span><span class="sw" style="background:#6C8F5E" title="#6C8F5E"></span><span class="sw" style="background:#AEC1A6" title="#AEC1A6"></span><span class="sw" style="background:#847A6D" title="#847A6D"></span></div>
+        <p class="meta">clay-buddies · threejs, procedural · 98 bpm · dense</p>
+        <div class="tags"><span class="tag">clay</span><span class="tag">stop motion</span><span class="tag">soft</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="comic-panel comic panel cartoon comic page rhythm: panels, gutters, halftone dots, bold captions. comic panels halftone true story history short threejs procedural punchy halftone display full-bleed">
+      <img src="../previews/comic-panel.png" alt="Comic Panel style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Comic Panel</h2>
+        <p class="sum">Comic page rhythm: panels, gutters, halftone dots, bold captions.</p>
+        <div class="swatches"><span class="sw" style="background:#F7F1DD" title="#F7F1DD"></span><span class="sw" style="background:#171717" title="#171717"></span><span class="sw" style="background:#D8402F" title="#D8402F"></span><span class="sw" style="background:#2A6FA8" title="#2A6FA8"></span><span class="sw" style="background:#8AB0CF" title="#8AB0CF"></span><span class="sw" style="background:#7C7970" title="#7C7970"></span></div>
+        <p class="meta">comic-panel · threejs, procedural · 106 bpm · dense</p>
+        <div class="tags"><span class="tag">comic</span><span class="tag">panels</span><span class="tag">halftone</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="doodle-squad doodle squad cartoon doodle characters on ruled paper, improvised and alive. doodle characters hand fun explainer social short procedural remotion loose none hand full-bleed">
+      <img src="../previews/doodle-squad.png" alt="Doodle Squad style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Doodle Squad</h2>
+        <p class="sum">Doodle characters on ruled paper, improvised and alive.</p>
+        <div class="swatches"><span class="sw" style="background:#FCFAF2" title="#FCFAF2"></span><span class="sw" style="background:#232323" title="#232323"></span><span class="sw" style="background:#2B6CB0" title="#2B6CB0"></span><span class="sw" style="background:#E0A32E" title="#E0A32E"></span><span class="sw" style="background:#EECC8C" title="#EECC8C"></span><span class="sw" style="background:#858480" title="#858480"></span></div>
+        <p class="meta">doodle-squad · procedural, remotion · 100 bpm · dense</p>
+        <div class="tags"><span class="tag">doodle</span><span class="tag">characters</span><span class="tag">hand</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="pixel-quest pixel quest cartoon 16-bit pixel adventure: limited palette, hard edges, tile world. pixel retro game tiles game story retro explainer threejs procedural adventurous dither mono full-bleed">
+      <img src="../previews/pixel-quest.png" alt="Pixel Quest style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Pixel Quest</h2>
+        <p class="sum">16-bit pixel adventure: limited palette, hard edges, tile world.</p>
+        <div class="swatches"><span class="sw" style="background:#1B1B2F" title="#1B1B2F"></span><span class="sw" style="background:#F4F4E8" title="#F4F4E8"></span><span class="sw" style="background:#F2A03D" title="#F2A03D"></span><span class="sw" style="background:#4FA3A5" title="#4FA3A5"></span><span class="sw" style="background:#9ECCCE" title="#9ECCCE"></span><span class="sw" style="background:#929295" title="#929295"></span></div>
+        <p class="meta">pixel-quest · threejs, procedural · 120 bpm · dense</p>
+        <div class="tags"><span class="tag">pixel</span><span class="tag">retro game</span><span class="tag">tiles</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="rubber-hose rubber hose cartoon 1930s rubber-hose limbs, pie-cut eyes, dancing on a beat. 1930s rubberhose dance music video retro comedy procedural zany grain display full-bleed">
+      <img src="../previews/rubber-hose.png" alt="Rubber Hose style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Rubber Hose</h2>
+        <p class="sum">1930s rubber-hose limbs, pie-cut eyes, dancing on a beat.</p>
+        <div class="swatches"><span class="sw" style="background:#EDE6D6" title="#EDE6D6"></span><span class="sw" style="background:#141414" title="#141414"></span><span class="sw" style="background:#141414" title="#141414"></span><span class="sw" style="background:#C0392B" title="#C0392B"></span><span class="sw" style="background:#DC928A" title="#DC928A"></span><span class="sw" style="background:#76726B" title="#76726B"></span></div>
+        <p class="meta">rubber-hose · procedural · 118 bpm · dense</p>
+        <div class="tags"><span class="tag">1930s</span><span class="tag">rubberhose</span><span class="tag">dance</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cartoon" data-text="saturday-cel saturday cel cartoon cel animation with painted backgrounds and flat character colour. cel retro cartoon paint retro cartoon kids explainer procedural remotion bright grain display full-bleed">
+      <img src="../previews/saturday-cel.png" alt="Saturday Cel style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cartoon &amp; Animation</span>
+        <h2>Saturday Cel</h2>
+        <p class="sum">Cel animation with painted backgrounds and flat character colour.</p>
+        <div class="swatches"><span class="sw" style="background:#F2D9A8" title="#F2D9A8"></span><span class="sw" style="background:#201A16" title="#201A16"></span><span class="sw" style="background:#D65A3A" title="#D65A3A"></span><span class="sw" style="background:#3D7EA6" title="#3D7EA6"></span><span class="sw" style="background:#94B8CE" title="#94B8CE"></span><span class="sw" style="background:#7E7058" title="#7E7058"></span></div>
+        <p class="meta">saturday-cel · procedural, remotion · 104 bpm · dense</p>
+        <div class="tags"><span class="tag">cel</span><span class="tag">retro cartoon</span><span class="tag">paint</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="desert-scope desert scope cinematic anamorphic desert: bleached sand, deep shade, one long horizon. desert western wide western travel film procedural footage threejs austere grain display full-bleed">
+      <img src="../previews/desert-scope.png" alt="Desert Scope style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Desert Scope</h2>
+        <p class="sum">Anamorphic desert: bleached sand, deep shade, one long horizon.</p>
+        <div class="swatches"><span class="sw" style="background:#D9B37D" title="#D9B37D"></span><span class="sw" style="background:#2A1F18" title="#2A1F18"></span><span class="sw" style="background:#9C5B32" title="#9C5B32"></span><span class="sw" style="background:#F2D7A6" title="#F2D7A6"></span><span class="sw" style="background:#F8E9CE" title="#F8E9CE"></span><span class="sw" style="background:#796245" title="#796245"></span></div>
+        <p class="meta">desert-scope · procedural, footage, threejs · 58 bpm · dense</p>
+        <div class="tags"><span class="tag">desert</span><span class="tag">western</span><span class="tag">wide</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="ember-trailer ember trailer cinematic black trailer frame, ember orange, smoke and a hard push-in. trailer epic fire trailer teaser launch film procedural footage threejs epic bloom display full-bleed">
+      <img src="../previews/ember-trailer.png" alt="Ember Trailer style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Ember Trailer</h2>
+        <p class="sum">Black trailer frame, ember orange, smoke and a hard push-in.</p>
+        <div class="swatches"><span class="sw" style="background:#080706" title="#080706"></span><span class="sw" style="background:#F6F0E8" title="#F6F0E8"></span><span class="sw" style="background:#E2571E" title="#E2571E"></span><span class="sw" style="background:#F0A34A" title="#F0A34A"></span><span class="sw" style="background:#F7CC9B" title="#F7CC9B"></span><span class="sw" style="background:#8B8782" title="#8B8782"></span></div>
+        <p class="meta">ember-trailer · procedural, footage, threejs · 60 bpm · dense</p>
+        <div class="tags"><span class="tag">trailer</span><span class="tag">epic</span><span class="tag">fire</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="golden-hour golden hour cinematic cream light, warm grain and a slow drifting camera. warm romance sun romance memory film procedural footage threejs nostalgic grain serif full-bleed">
+      <img src="../previews/golden-hour.png" alt="Golden Hour style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Golden Hour</h2>
+        <p class="sum">Cream light, warm grain and a slow drifting camera.</p>
+        <div class="swatches"><span class="sw" style="background:#F5E3C4" title="#F5E3C4"></span><span class="sw" style="background:#33241A" title="#33241A"></span><span class="sw" style="background:#D08A3E" title="#D08A3E"></span><span class="sw" style="background:#F7C979" title="#F7C979"></span><span class="sw" style="background:#FBE1B5" title="#FBE1B5"></span><span class="sw" style="background:#8A7A66" title="#8A7A66"></span></div>
+        <p class="meta">golden-hour · procedural, footage, threejs · 64 bpm · dense</p>
+        <div class="tags"><span class="tag">warm</span><span class="tag">romance</span><span class="tag">sun</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="handheld-truth handheld truth cinematic vérité grey-green with imperfect framing and honest grain. verite handheld real street documentary behind the scenes procedural footage threejs raw grain mono full-bleed">
+      <img src="../previews/handheld-truth.png" alt="Handheld Truth style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Handheld Truth</h2>
+        <p class="sum">Vérité grey-green with imperfect framing and honest grain.</p>
+        <div class="swatches"><span class="sw" style="background:#1E2420" title="#1E2420"></span><span class="sw" style="background:#E8E9E2" title="#E8E9E2"></span><span class="sw" style="background:#6E8B6A" title="#6E8B6A"></span><span class="sw" style="background:#C4A66A" title="#C4A66A"></span><span class="sw" style="background:#DFCEAD" title="#DFCEAD"></span><span class="sw" style="background:#8D908B" title="#8D908B"></span></div>
+        <p class="meta">handheld-truth · procedural, footage, threejs · 74 bpm · dense</p>
+        <div class="tags"><span class="tag">verite</span><span class="tag">handheld</span><span class="tag">real</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="monolith monolith cinematic hard sci-fi minimalism: black field, white slab, one red line. scifi minimal monolith sci-fi concept architecture film procedural footage threejs severe none sans full-bleed">
+      <img src="../previews/monolith.png" alt="Monolith style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Monolith</h2>
+        <p class="sum">Hard sci-fi minimalism: black field, white slab, one red line.</p>
+        <div class="swatches"><span class="sw" style="background:#050506" title="#050506"></span><span class="sw" style="background:#F4F4F4" title="#F4F4F4"></span><span class="sw" style="background:#B8BCC2" title="#B8BCC2"></span><span class="sw" style="background:#D8232A" title="#D8232A"></span><span class="sw" style="background:#EA868A" title="#EA868A"></span><span class="sw" style="background:#888889" title="#888889"></span></div>
+        <p class="meta">monolith · procedural, footage, threejs · 54 bpm · dense</p>
+        <div class="tags"><span class="tag">scifi</span><span class="tag">minimal</span><span class="tag">monolith</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="neon-rain neon rain cinematic cyberpunk downpour in magenta and cyan over wet asphalt. cyberpunk neon future sci-fi short tech launch procedural threejs electric bloom display full-bleed">
+      <img src="../previews/neon-rain.png" alt="Neon Rain style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Neon Rain</h2>
+        <p class="sum">Cyberpunk downpour in magenta and cyan over wet asphalt.</p>
+        <div class="swatches"><span class="sw" style="background:#0A0614" title="#0A0614"></span><span class="sw" style="background:#EDEAF7" title="#EDEAF7"></span><span class="sw" style="background:#D92E9C" title="#D92E9C"></span><span class="sw" style="background:#33C6C0" title="#33C6C0"></span><span class="sw" style="background:#8FE0DC" title="#8FE0DC"></span><span class="sw" style="background:#878391" title="#878391"></span></div>
+        <p class="meta">neon-rain · procedural, threejs · 110 bpm · dense</p>
+        <div class="tags"><span class="tag">cyberpunk</span><span class="tag">neon</span><span class="tag">future</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="teal-noir teal noir cinematic night city noir: teal shadow, sodium amber, rain on glass. noir rain night crime story mood piece footage procedural brooding frost sans full-bleed">
+      <img src="../previews/teal-noir.png" alt="Teal Noir style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Teal Noir</h2>
+        <p class="sum">Night city noir: teal shadow, sodium amber, rain on glass.</p>
+        <div class="swatches"><span class="sw" style="background:#0A1416" title="#0A1416"></span><span class="sw" style="background:#E6EEE9" title="#E6EEE9"></span><span class="sw" style="background:#2E7D7A" title="#2E7D7A"></span><span class="sw" style="background:#E3A857" title="#E3A857"></span><span class="sw" style="background:#F0CFA3" title="#F0CFA3"></span><span class="sw" style="background:#838C8A" title="#838C8A"></span></div>
+        <p class="meta">teal-noir · footage, procedural · 66 bpm · dense</p>
+        <div class="tags"><span class="tag">noir</span><span class="tag">rain</span><span class="tag">night</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="cinematic" data-text="winter-static winter static cinematic snow-white drama with blue shadow and held breath. snow cold quiet winter story quiet drama procedural footage threejs still frost serif full-bleed">
+      <img src="../previews/winter-static.png" alt="Winter Static style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Cinematic</span>
+        <h2>Winter Static</h2>
+        <p class="sum">Snow-white drama with blue shadow and held breath.</p>
+        <div class="swatches"><span class="sw" style="background:#EEF2F6" title="#EEF2F6"></span><span class="sw" style="background:#1B2733" title="#1B2733"></span><span class="sw" style="background:#7DA0BE" title="#7DA0BE"></span><span class="sw" style="background:#C9D9E6" title="#C9D9E6"></span><span class="sw" style="background:#E1EAF1" title="#E1EAF1"></span><span class="sw" style="background:#7A828B" title="#7A828B"></span></div>
+        <p class="meta">winter-static · procedural, footage, threejs · 62 bpm · dense</p>
+        <div class="tags"><span class="tag">snow</span><span class="tag">cold</span><span class="tag">quiet</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="bar-ledger bar ledger dataviz clean bars on ruled paper with a single accent for the outlier. bars chart clean data story report summary procedural remotion factual none sans grid">
+      <img src="../previews/bar-ledger.png" alt="Bar Ledger style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>Bar Ledger</h2>
+        <p class="sum">Clean bars on ruled paper with a single accent for the outlier.</p>
+        <div class="swatches"><span class="sw" style="background:#F7F4EC" title="#F7F4EC"></span><span class="sw" style="background:#1C1C1C" title="#1C1C1C"></span><span class="sw" style="background:#2A6FA8" title="#2A6FA8"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#EA938A" title="#EA938A"></span><span class="sw" style="background:#7F7D7A" title="#7F7D7A"></span></div>
+        <p class="meta">bar-ledger · procedural, remotion · 108 bpm · percussive</p>
+        <div class="tags"><span class="tag">bars</span><span class="tag">chart</span><span class="tag">clean</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="kpi-wall kpi wall dataviz a wall of oversized numbers, each one a headline. kpi numbers dashboard results annual review procedural remotion assertive none sans grid">
+      <img src="../previews/kpi-wall.png" alt="KPI Wall style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>KPI Wall</h2>
+        <p class="sum">A wall of oversized numbers, each one a headline.</p>
+        <div class="swatches"><span class="sw" style="background:#0F1115" title="#0F1115"></span><span class="sw" style="background:#F2F5F7" title="#F2F5F7"></span><span class="sw" style="background:#3FB950" title="#3FB950"></span><span class="sw" style="background:#58A6FF" title="#58A6FF"></span><span class="sw" style="background:#A3CEFF" title="#A3CEFF"></span><span class="sw" style="background:#8C8E91" title="#8C8E91"></span></div>
+        <p class="meta">kpi-wall · procedural, remotion · 124 bpm · percussive</p>
+        <div class="tags"><span class="tag">kpi</span><span class="tag">numbers</span><span class="tag">dashboard</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="line-signal line signal dataviz a line chart drawn in real time on a dark grid. line trend dark trend story finance explainer procedural remotion analytical scanline mono grid">
+      <img src="../previews/line-signal.png" alt="Line Signal style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>Line Signal</h2>
+        <p class="sum">A line chart drawn in real time on a dark grid.</p>
+        <div class="swatches"><span class="sw" style="background:#0E1417" title="#0E1417"></span><span class="sw" style="background:#E8F0F2" title="#E8F0F2"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#868D8F" title="#868D8F"></span></div>
+        <p class="meta">line-signal · procedural, remotion · 100 bpm · percussive</p>
+        <div class="tags"><span class="tag">line</span><span class="tag">trend</span><span class="tag">dark</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="pie-split pie split dataviz donut segments opening like a shutter on one share. donut share parts share of total budget story procedural remotion clear none sans grid">
+      <img src="../previews/pie-split.png" alt="Pie Split style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>Pie Split</h2>
+        <p class="sum">Donut segments opening like a shutter on one share.</p>
+        <div class="swatches"><span class="sw" style="background:#F4F1E8" title="#F4F1E8"></span><span class="sw" style="background:#20201D" title="#20201D"></span><span class="sw" style="background:#D97742" title="#D97742"></span><span class="sw" style="background:#3F6B7A" title="#3F6B7A"></span><span class="sw" style="background:#95AEB6" title="#95AEB6"></span><span class="sw" style="background:#7F7E78" title="#7F7E78"></span></div>
+        <p class="meta">pie-split · procedural, remotion · 104 bpm · percussive</p>
+        <div class="tags"><span class="tag">donut</span><span class="tag">share</span><span class="tag">parts</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="scatter-field scatter field dataviz thousands of points, one highlighted cluster, soft depth. scatter cluster points research story correlation procedural remotion exploratory none sans grid">
+      <img src="../previews/scatter-field.png" alt="Scatter Field style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>Scatter Field</h2>
+        <p class="sum">Thousands of points, one highlighted cluster, soft depth.</p>
+        <div class="swatches"><span class="sw" style="background:#111318" title="#111318"></span><span class="sw" style="background:#E9EDF2" title="#E9EDF2"></span><span class="sw" style="background:#8E6BD8" title="#8E6BD8"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#9EEADF" title="#9EEADF"></span><span class="sw" style="background:#888B90" title="#888B90"></span></div>
+        <p class="meta">scatter-field · procedural, remotion · 96 bpm · percussive</p>
+        <div class="tags"><span class="tag">scatter</span><span class="tag">cluster</span><span class="tag">points</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="dataviz" data-text="treemap-city treemap city dataviz a treemap drawn as a city seen from above. treemap city hierarchy market map budget breakdown procedural remotion structural none sans grid">
+      <img src="../previews/treemap-city.png" alt="Treemap City style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Data Visualisation</span>
+        <h2>Treemap City</h2>
+        <p class="sum">A treemap drawn as a city seen from above.</p>
+        <div class="swatches"><span class="sw" style="background:#E9EDF0" title="#E9EDF0"></span><span class="sw" style="background:#1B2126" title="#1B2126"></span><span class="sw" style="background:#2F8F83" title="#2F8F83"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#787D81" title="#787D81"></span></div>
+        <p class="meta">treemap-city · procedural, remotion · 90 bpm · percussive</p>
+        <div class="tags"><span class="tag">treemap</span><span class="tag">city</span><span class="tag">hierarchy</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="city-ledger city ledger documentary urban documentary in slate and taxi yellow, built from columns and grids. city urban grid urban documentary civic explainer footage procedural restless grain sans lower-third">
+      <img src="../previews/city-ledger.png" alt="City Ledger style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>City Ledger</h2>
+        <p class="sum">Urban documentary in slate and taxi yellow, built from columns and grids.</p>
+        <div class="swatches"><span class="sw" style="background:#1D2226" title="#1D2226"></span><span class="sw" style="background:#EDEDE6" title="#EDEDE6"></span><span class="sw" style="background:#C9A227" title="#C9A227"></span><span class="sw" style="background:#5E8AA8" title="#5E8AA8"></span><span class="sw" style="background:#A6BFCF" title="#A6BFCF"></span><span class="sw" style="background:#8F9290" title="#8F9290"></span></div>
+        <p class="meta">city-ledger · footage, procedural · 96 bpm · warm</p>
+        <div class="tags"><span class="tag">city</span><span class="tag">urban</span><span class="tag">grid</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="cold-open-archival cold open archival documentary navy cold open, white dossier type, one decisive red stamp. dossier cold-open navy investigation cold open footage procedural deliberate grain mono lower-third">
+      <img src="../previews/cold-open-archival.png" alt="Cold Open Archival style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Cold Open Archival</h2>
+        <p class="sum">Navy cold open, white dossier type, one decisive red stamp.</p>
+        <div class="swatches"><span class="sw" style="background:#0E1A26" title="#0E1A26"></span><span class="sw" style="background:#F2F4F5" title="#F2F4F5"></span><span class="sw" style="background:#2E6E8E" title="#2E6E8E"></span><span class="sw" style="background:#C8442E" title="#C8442E"></span><span class="sw" style="background:#E1988C" title="#E1988C"></span><span class="sw" style="background:#8B9298" title="#8B9298"></span></div>
+        <p class="meta">cold-open-archival · footage, procedural · 80 bpm · warm</p>
+        <div class="tags"><span class="tag">dossier</span><span class="tag">cold-open</span><span class="tag">navy</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="dust-and-paper dust and paper documentary grainy archive plates, a typewriter voice and a slow archival push. archive history grain sepi historical documentary archive-led essay footage procedural elegiac grain serif lower-third">
+      <img src="../previews/dust-and-paper.png" alt="Dust and Paper style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Dust and Paper</h2>
+        <p class="sum">Grainy archive plates, a typewriter voice and a slow archival push.</p>
+        <div class="swatches"><span class="sw" style="background:#15120F" title="#15120F"></span><span class="sw" style="background:#F1E7D3" title="#F1E7D3"></span><span class="sw" style="background:#C39A4E" title="#C39A4E"></span><span class="sw" style="background:#8A5A32" title="#8A5A32"></span><span class="sw" style="background:#BFA48E" title="#BFA48E"></span><span class="sw" style="background:#8E877B" title="#8E877B"></span></div>
+        <p class="meta">dust-and-paper · footage, procedural · 72 bpm · warm</p>
+        <div class="tags"><span class="tag">archive</span><span class="tag">history</span><span class="tag">grain</span><span class="tag">sepi</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="field-notes field notes documentary naturalist documentary: cream paper, fern green, specimen labels. nature science paper nature documentary field science footage procedural patient paper serif editorial">
+      <img src="../previews/field-notes.png" alt="Field Notes style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Field Notes</h2>
+        <p class="sum">Naturalist documentary: cream paper, fern green, specimen labels.</p>
+        <div class="swatches"><span class="sw" style="background:#F2EDE1" title="#F2EDE1"></span><span class="sw" style="background:#23281F" title="#23281F"></span><span class="sw" style="background:#3F6B44" title="#3F6B44"></span><span class="sw" style="background:#B5763A" title="#B5763A"></span><span class="sw" style="background:#D6B493" title="#D6B493"></span><span class="sw" style="background:#808176" title="#808176"></span></div>
+        <p class="meta">field-notes · footage, procedural · 76 bpm · warm</p>
+        <div class="tags"><span class="tag">nature</span><span class="tag">science</span><span class="tag">paper</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="frontline-radio frontline radio documentary olive dispatch, red alerts and a radio-tower silhouette. war radio signal conflict history dispatch story footage procedural tense scanline mono lower-third">
+      <img src="../previews/frontline-radio.png" alt="Frontline Radio style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Frontline Radio</h2>
+        <p class="sum">Olive dispatch, red alerts and a radio-tower silhouette.</p>
+        <div class="swatches"><span class="sw" style="background:#22241A" title="#22241A"></span><span class="sw" style="background:#EAE6D6" title="#EAE6D6"></span><span class="sw" style="background:#7C8A4A" title="#7C8A4A"></span><span class="sw" style="background:#C0392B" title="#C0392B"></span><span class="sw" style="background:#DC928A" title="#DC928A"></span><span class="sw" style="background:#908F81" title="#908F81"></span></div>
+        <p class="meta">frontline-radio · footage, procedural · 100 bpm · warm</p>
+        <div class="tags"><span class="tag">war</span><span class="tag">radio</span><span class="tag">signal</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="night-newsreel night newsreel documentary monochrome newsreel with hard titles and projector flicker. newsreel mono flicker news recap retro report footage procedural urgent scanline display lower-third">
+      <img src="../previews/night-newsreel.png" alt="Night Newsreel style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Night Newsreel</h2>
+        <p class="sum">Monochrome newsreel with hard titles and projector flicker.</p>
+        <div class="swatches"><span class="sw" style="background:#0B0B0C" title="#0B0B0C"></span><span class="sw" style="background:#F4F4F0" title="#F4F4F0"></span><span class="sw" style="background:#B9B9B2" title="#B9B9B2"></span><span class="sw" style="background:#E0C36A" title="#E0C36A"></span><span class="sw" style="background:#EEDEAD" title="#EEDEAD"></span><span class="sw" style="background:#8B8B89" title="#8B8B89"></span></div>
+        <p class="meta">night-newsreel · footage, procedural · 84 bpm · warm</p>
+        <div class="tags"><span class="tag">newsreel</span><span class="tag">mono</span><span class="tag">flicker</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="river-chronicle river chronicle documentary long-form documentary in river blues and sand, wide and unhurried. water longform calm geography essay environmental documentary footage procedural flowing none sans lower-third">
+      <img src="../previews/river-chronicle.png" alt="River Chronicle style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>River Chronicle</h2>
+        <p class="sum">Long-form documentary in river blues and sand, wide and unhurried.</p>
+        <div class="swatches"><span class="sw" style="background:#10222B" title="#10222B"></span><span class="sw" style="background:#E9EFEA" title="#E9EFEA"></span><span class="sw" style="background:#4C8FA8" title="#4C8FA8"></span><span class="sw" style="background:#D9B382" title="#D9B382"></span><span class="sw" style="background:#EAD5BA" title="#EAD5BA"></span><span class="sw" style="background:#879394" title="#879394"></span></div>
+        <p class="meta">river-chronicle · footage, procedural · 68 bpm · warm</p>
+        <div class="tags"><span class="tag">water</span><span class="tag">longform</span><span class="tag">calm</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="documentary" data-text="testimony testimony documentary charcoal interview frames lit by one amber lamp. interview portrait warm interview-led film oral history footage procedural intimate noise serif lower-third">
+      <img src="../previews/testimony.png" alt="Testimony style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Documentary</span>
+        <h2>Testimony</h2>
+        <p class="sum">Charcoal interview frames lit by one amber lamp.</p>
+        <div class="swatches"><span class="sw" style="background:#191715" title="#191715"></span><span class="sw" style="background:#EDE6DC" title="#EDE6DC"></span><span class="sw" style="background:#A65E3A" title="#A65E3A"></span><span class="sw" style="background:#E0A458" title="#E0A458"></span><span class="sw" style="background:#EECDA3" title="#EECDA3"></span><span class="sw" style="background:#8E8982" title="#8E8982"></span></div>
+        <p class="meta">testimony · footage, procedural · 70 bpm · warm</p>
+        <div class="tags"><span class="tag">interview</span><span class="tag">portrait</span><span class="tag">warm</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="canyon-flythrough canyon flythrough environment red canyon walls passing a moving camera in deep perspective. canyon flythrough red landscape film travel threejs procedural sweeping grain display full-bleed">
+      <img src="../previews/canyon-flythrough.png" alt="Canyon Flythrough style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Canyon Flythrough</h2>
+        <p class="sum">Red canyon walls passing a moving camera in deep perspective.</p>
+        <div class="swatches"><span class="sw" style="background:#8C3B2A" title="#8C3B2A"></span><span class="sw" style="background:#F2D6B8" title="#F2D6B8"></span><span class="sw" style="background:#D97742" title="#D97742"></span><span class="sw" style="background:#F2B872" title="#F2B872"></span><span class="sw" style="background:#F8D8B1" title="#F8D8B1"></span><span class="sw" style="background:#C49078" title="#C49078"></span></div>
+        <p class="meta">canyon-flythrough · threejs, procedural · 82 bpm · ambient</p>
+        <div class="tags"><span class="tag">canyon</span><span class="tag">flythrough</span><span class="tag">red</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="low-poly-valley low poly valley environment faceted low-poly valley with flat shading and long shadows. lowpoly valley 3d world flythrough game pitch threejs procedural open none sans full-bleed">
+      <img src="../previews/low-poly-valley.png" alt="Low Poly Valley style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Low Poly Valley</h2>
+        <p class="sum">Faceted low-poly valley with flat shading and long shadows.</p>
+        <div class="swatches"><span class="sw" style="background:#BBD9E8" title="#BBD9E8"></span><span class="sw" style="background:#25303A" title="#25303A"></span><span class="sw" style="background:#5C8F6A" title="#5C8F6A"></span><span class="sw" style="background:#D9A05B" title="#D9A05B"></span><span class="sw" style="background:#EACBA5" title="#EACBA5"></span><span class="sw" style="background:#687C88" title="#687C88"></span></div>
+        <p class="meta">low-poly-valley · threejs, procedural · 84 bpm · ambient</p>
+        <div class="tags"><span class="tag">lowpoly</span><span class="tag">valley</span><span class="tag">3d</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="orbital-station orbital station environment station interior in cold white, orbit blue and warning amber. space station orbit space explainer sci-fi scene threejs procedural clinical none sans full-bleed">
+      <img src="../previews/orbital-station.png" alt="Orbital Station style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Orbital Station</h2>
+        <p class="sum">Station interior in cold white, orbit blue and warning amber.</p>
+        <div class="swatches"><span class="sw" style="background:#0A0F14" title="#0A0F14"></span><span class="sw" style="background:#E7EDF2" title="#E7EDF2"></span><span class="sw" style="background:#4C8FD9" title="#4C8FD9"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#84898E" title="#84898E"></span></div>
+        <p class="meta">orbital-station · threejs, procedural · 76 bpm · ambient</p>
+        <div class="tags"><span class="tag">space</span><span class="tag">station</span><span class="tag">orbit</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="painted-village painted village environment painted 3d village: textured walls, ink lines, warm windows. village painted storybook story setting world reveal threejs procedural homely canvas sans full-bleed">
+      <img src="../previews/painted-village.png" alt="Painted Village style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Painted Village</h2>
+        <p class="sum">Painted 3D village: textured walls, ink lines, warm windows.</p>
+        <div class="swatches"><span class="sw" style="background:#9CC4DF" title="#9CC4DF"></span><span class="sw" style="background:#241726" title="#241726"></span><span class="sw" style="background:#D98C4A" title="#D98C4A"></span><span class="sw" style="background:#4F7A5C" title="#4F7A5C"></span><span class="sw" style="background:#9EB6A5" title="#9EB6A5"></span><span class="sw" style="background:#5A6579" title="#5A6579"></span></div>
+        <p class="meta">painted-village · threejs, procedural · 92 bpm · ambient</p>
+        <div class="tags"><span class="tag">village</span><span class="tag">painted</span><span class="tag">storybook</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="rainforest-canopy rainforest canopy environment layered jungle canopy with dappled light and humid green depth. jungle green layers nature film ecology threejs procedural alive noise sans full-bleed">
+      <img src="../previews/rainforest-canopy.png" alt="Rainforest Canopy style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Rainforest Canopy</h2>
+        <p class="sum">Layered jungle canopy with dappled light and humid green depth.</p>
+        <div class="swatches"><span class="sw" style="background:#0F2418" title="#0F2418"></span><span class="sw" style="background:#E4EFD9" title="#E4EFD9"></span><span class="sw" style="background:#4F9B5C" title="#4F9B5C"></span><span class="sw" style="background:#C9D96B" title="#C9D96B"></span><span class="sw" style="background:#E1EAAE" title="#E1EAAE"></span><span class="sw" style="background:#849482" title="#849482"></span></div>
+        <p class="meta">rainforest-canopy · threejs, procedural · 74 bpm · ambient</p>
+        <div class="tags"><span class="tag">jungle</span><span class="tag">green</span><span class="tag">layers</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="environment" data-text="underwater-reef underwater reef environment reef blues with caustic light and slow drifting particles. ocean reef blue marine science calm story threejs procedural weightless watercolor sans full-bleed">
+      <img src="../previews/underwater-reef.png" alt="Underwater Reef style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">2D &amp; 3D Worlds</span>
+        <h2>Underwater Reef</h2>
+        <p class="sum">Reef blues with caustic light and slow drifting particles.</p>
+        <div class="swatches"><span class="sw" style="background:#0A3A4A" title="#0A3A4A"></span><span class="sw" style="background:#E6F4F1" title="#E6F4F1"></span><span class="sw" style="background:#2E9CA8" title="#2E9CA8"></span><span class="sw" style="background:#E8B04A" title="#E8B04A"></span><span class="sw" style="background:#F2D49B" title="#F2D49B"></span><span class="sw" style="background:#83A0A6" title="#83A0A6"></span></div>
+        <p class="meta">underwater-reef · threejs, procedural · 68 bpm · ambient</p>
+        <div class="tags"><span class="tag">ocean</span><span class="tag">reef</span><span class="tag">blue</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="datamosh-ghost datamosh ghost experimental broken codec motion dragging colour where the picture was. datamosh glitch codec music video abstract short procedural hyperframes unstable dither mono full-bleed">
+      <img src="../previews/datamosh-ghost.png" alt="Datamosh Ghost style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Datamosh Ghost</h2>
+        <p class="sum">Broken codec motion dragging colour where the picture was.</p>
+        <div class="swatches"><span class="sw" style="background:#0A0A0C" title="#0A0A0C"></span><span class="sw" style="background:#F2F2F2" title="#F2F2F2"></span><span class="sw" style="background:#E2571E" title="#E2571E"></span><span class="sw" style="background:#3F8C86" title="#3F8C86"></span><span class="sw" style="background:#95C0BC" title="#95C0BC"></span><span class="sw" style="background:#8A8A8A" title="#8A8A8A"></span></div>
+        <p class="meta">datamosh-ghost · procedural, hyperframes · 126 bpm · dense</p>
+        <div class="tags"><span class="tag">datamosh</span><span class="tag">glitch</span><span class="tag">codec</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="feedback-loop feedback loop experimental camera pointed at its own output until a tunnel forms. feedback tunnel crt abstract intro psychology procedural hyperframes recursive crt mono full-bleed">
+      <img src="../previews/feedback-loop.png" alt="Feedback Loop style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Feedback Loop</h2>
+        <p class="sum">Camera pointed at its own output until a tunnel forms.</p>
+        <div class="swatches"><span class="sw" style="background:#05070A" title="#05070A"></span><span class="sw" style="background:#E8F0F2" title="#E8F0F2"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#8E6BD8" title="#8E6BD8"></span><span class="sw" style="background:#C1AEEA" title="#C1AEEA"></span><span class="sw" style="background:#82878A" title="#82878A"></span></div>
+        <p class="meta">feedback-loop · procedural, hyperframes · 90 bpm · dense</p>
+        <div class="tags"><span class="tag">feedback</span><span class="tag">tunnel</span><span class="tag">crt</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="halftone-bloom halftone bloom experimental giant halftone dots blooming into a photograph. halftone dots print poster film print story procedural hyperframes graphic halftone display full-bleed">
+      <img src="../previews/halftone-bloom.png" alt="Halftone Bloom style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Halftone Bloom</h2>
+        <p class="sum">Giant halftone dots blooming into a photograph.</p>
+        <div class="swatches"><span class="sw" style="background:#F4EFE3" title="#F4EFE3"></span><span class="sw" style="background:#171717" title="#171717"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#2A6FA8" title="#2A6FA8"></span><span class="sw" style="background:#8AB0CF" title="#8AB0CF"></span><span class="sw" style="background:#7A7873" title="#7A7873"></span></div>
+        <p class="meta">halftone-bloom · procedural, hyperframes · 112 bpm · dense</p>
+        <div class="tags"><span class="tag">halftone</span><span class="tag">dots</span><span class="tag">print</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="scanner-bed scanner bed experimental objects pressed on glass, scanned line by line in the dark. scanner objects flatbed object story craft procedural hyperframes intimate noise mono full-bleed">
+      <img src="../previews/scanner-bed.png" alt="Scanner Bed style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Scanner Bed</h2>
+        <p class="sum">Objects pressed on glass, scanned line by line in the dark.</p>
+        <div class="swatches"><span class="sw" style="background:#0B0B0B" title="#0B0B0B"></span><span class="sw" style="background:#F2F2F2" title="#F2F2F2"></span><span class="sw" style="background:#C0C0C0" title="#C0C0C0"></span><span class="sw" style="background:#E2571E" title="#E2571E"></span><span class="sw" style="background:#EFA383" title="#EFA383"></span><span class="sw" style="background:#8A8A8A" title="#8A8A8A"></span></div>
+        <p class="meta">scanner-bed · procedural, hyperframes · 74 bpm · dense</p>
+        <div class="tags"><span class="tag">scanner</span><span class="tag">objects</span><span class="tag">flatbed</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="signal-decay signal decay experimental a transmission losing itself: dropouts, tearing, colour bleed. glitch signal decay warning film tech horror procedural hyperframes degraded crt mono full-bleed">
+      <img src="../previews/signal-decay.png" alt="Signal Decay style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Signal Decay</h2>
+        <p class="sum">A transmission losing itself: dropouts, tearing, colour bleed.</p>
+        <div class="swatches"><span class="sw" style="background:#0B0D10" title="#0B0D10"></span><span class="sw" style="background:#EDF2F5" title="#EDF2F5"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#4C8FD9" title="#4C8FD9"></span><span class="sw" style="background:#9DC1EA" title="#9DC1EA"></span><span class="sw" style="background:#878B8E" title="#878B8E"></span></div>
+        <p class="meta">signal-decay · procedural, hyperframes · 118 bpm · dense</p>
+        <div class="tags"><span class="tag">glitch</span><span class="tag">signal</span><span class="tag">decay</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="experimental" data-text="slit-scan slit scan experimental time smeared into vertical bands, one pixel column at a time. slitscan time bands time story ident procedural hyperframes temporal scanline display full-bleed">
+      <img src="../previews/slit-scan.png" alt="Slit Scan style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Experimental</span>
+        <h2>Slit Scan</h2>
+        <p class="sum">Time smeared into vertical bands, one pixel column at a time.</p>
+        <div class="swatches"><span class="sw" style="background:#111014" title="#111014"></span><span class="sw" style="background:#F4F0EA" title="#F4F0EA"></span><span class="sw" style="background:#D93A8C" title="#D93A8C"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#9EEADF" title="#9EEADF"></span><span class="sw" style="background:#8E8B8A" title="#8E8B8A"></span></div>
+        <p class="meta">slit-scan · procedural, hyperframes · 120 bpm · dense</p>
+        <div class="tags"><span class="tag">slitscan</span><span class="tag">time</span><span class="tag">bands</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="botanical-plate botanical plate illustration scientific botanical plate: fine hatching, latin labels, aged cream. botanical science plate plant science natural history procedural remotion exact paper serif editorial">
+      <img src="../previews/botanical-plate.png" alt="Botanical Plate style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Botanical Plate</h2>
+        <p class="sum">Scientific botanical plate: fine hatching, Latin labels, aged cream.</p>
+        <div class="swatches"><span class="sw" style="background:#F4EEDC" title="#F4EEDC"></span><span class="sw" style="background:#2B3327" title="#2B3327"></span><span class="sw" style="background:#4F6B3A" title="#4F6B3A"></span><span class="sw" style="background:#8E6B4A" title="#8E6B4A"></span><span class="sw" style="background:#C1AE9B" title="#C1AE9B"></span><span class="sw" style="background:#858778" title="#858778"></span></div>
+        <p class="meta">botanical-plate · procedural, remotion · 64 bpm · warm</p>
+        <div class="tags"><span class="tag">botanical</span><span class="tag">science</span><span class="tag">plate</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="linocut-field linocut field illustration rough linocut field: carved texture, earthen ink, heavy pressure. linocut print earth rural story craft film procedural remotion earthy inkbleed serif editorial">
+      <img src="../previews/linocut-field.png" alt="Linocut Field style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Linocut Field</h2>
+        <p class="sum">Rough linocut field: carved texture, earthen ink, heavy pressure.</p>
+        <div class="swatches"><span class="sw" style="background:#E9DFC9" title="#E9DFC9"></span><span class="sw" style="background:#1C1A17" title="#1C1A17"></span><span class="sw" style="background:#5A4A32" title="#5A4A32"></span><span class="sw" style="background:#9E4B2C" title="#9E4B2C"></span><span class="sw" style="background:#CA9C8B" title="#CA9C8B"></span><span class="sw" style="background:#787367" title="#787367"></span></div>
+        <p class="meta">linocut-field · procedural, remotion · 68 bpm · warm</p>
+        <div class="tags"><span class="tag">linocut</span><span class="tag">print</span><span class="tag">earth</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="paper-cut-scene paper cut scene illustration layered paper cut-outs with soft drop shadows and deep stacks. paper layers craft storybook craft explainer procedural remotion crafted paper sans editorial">
+      <img src="../previews/paper-cut-scene.png" alt="Paper Cut Scene style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Paper Cut Scene</h2>
+        <p class="sum">Layered paper cut-outs with soft drop shadows and deep stacks.</p>
+        <div class="swatches"><span class="sw" style="background:#F5EDE0" title="#F5EDE0"></span><span class="sw" style="background:#22201E" title="#22201E"></span><span class="sw" style="background:#3E6B7A" title="#3E6B7A"></span><span class="sw" style="background:#D98C4A" title="#D98C4A"></span><span class="sw" style="background:#EAC09B" title="#EAC09B"></span><span class="sw" style="background:#817C75" title="#817C75"></span></div>
+        <p class="meta">paper-cut-scene · procedural, remotion · 74 bpm · warm</p>
+        <div class="tags"><span class="tag">paper</span><span class="tag">layers</span><span class="tag">craft</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="retro-ad retro ad illustration mid-century advertising: flat shapes, limited ink, confident slogan. retro advertising midcentury brand story retro spoof procedural remotion optimistic halftone display editorial">
+      <img src="../previews/retro-ad.png" alt="Retro Ad style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Retro Ad</h2>
+        <p class="sum">Mid-century advertising: flat shapes, limited ink, confident slogan.</p>
+        <div class="swatches"><span class="sw" style="background:#EFE3C8" title="#EFE3C8"></span><span class="sw" style="background:#24303A" title="#24303A"></span><span class="sw" style="background:#D24B3E" title="#D24B3E"></span><span class="sw" style="background:#2E7C8C" title="#2E7C8C"></span><span class="sw" style="background:#8CB7C0" title="#8CB7C0"></span><span class="sw" style="background:#7F817A" title="#7F817A"></span></div>
+        <p class="meta">retro-ad · procedural, remotion · 108 bpm · warm</p>
+        <div class="tags"><span class="tag">retro</span><span class="tag">advertising</span><span class="tag">midcentury</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="stencil-poster stencil poster illustration screenprint stencil: two inks, slight misregistration, bold silhouette. stencil poster print campaign history of dissent procedural remotion protest riso display editorial">
+      <img src="../previews/stencil-poster.png" alt="Stencil Poster style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Stencil Poster</h2>
+        <p class="sum">Screenprint stencil: two inks, slight misregistration, bold silhouette.</p>
+        <div class="swatches"><span class="sw" style="background:#E8DCC8" title="#E8DCC8"></span><span class="sw" style="background:#171717" title="#171717"></span><span class="sw" style="background:#C63C2F" title="#C63C2F"></span><span class="sw" style="background:#2C6E63" title="#2C6E63"></span><span class="sw" style="background:#8BAFA9" title="#8BAFA9"></span><span class="sw" style="background:#757067" title="#757067"></span></div>
+        <p class="meta">stencil-poster · procedural, remotion · 96 bpm · warm</p>
+        <div class="tags"><span class="tag">stencil</span><span class="tag">poster</span><span class="tag">print</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="storybook-gouache storybook gouache illustration children&#x27;s book gouache: rounded shapes, warm cream, gentle wonder. storybook children warm children&#x27;s story fable procedural remotion wonder canvas serif editorial">
+      <img src="../previews/storybook-gouache.png" alt="Storybook Gouache style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Storybook Gouache</h2>
+        <p class="sum">Children&#x27;s book gouache: rounded shapes, warm cream, gentle wonder.</p>
+        <div class="swatches"><span class="sw" style="background:#FBF1D9" title="#FBF1D9"></span><span class="sw" style="background:#2E2A26" title="#2E2A26"></span><span class="sw" style="background:#D97742" title="#D97742"></span><span class="sw" style="background:#5C8D6A" title="#5C8D6A"></span><span class="sw" style="background:#A5C0AD" title="#A5C0AD"></span><span class="sw" style="background:#8A8477" title="#8A8477"></span></div>
+        <p class="meta">storybook-gouache · procedural, remotion · 88 bpm · warm</p>
+        <div class="tags"><span class="tag">storybook</span><span class="tag">children</span><span class="tag">warm</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="illustration" data-text="woodcut-tale woodcut tale illustration carved woodcut lines, black ink, one rust-red plate. woodcut folk print folk tale legend procedural remotion folk inkbleed serif editorial">
+      <img src="../previews/woodcut-tale.png" alt="Woodcut Tale style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Illustration</span>
+        <h2>Woodcut Tale</h2>
+        <p class="sum">Carved woodcut lines, black ink, one rust-red plate.</p>
+        <div class="swatches"><span class="sw" style="background:#EFE7D6" title="#EFE7D6"></span><span class="sw" style="background:#141210" title="#141210"></span><span class="sw" style="background:#141210" title="#141210"></span><span class="sw" style="background:#A6402C" title="#A6402C"></span><span class="sw" style="background:#CE968B" title="#CE968B"></span><span class="sw" style="background:#777269" title="#777269"></span></div>
+        <p class="meta">woodcut-tale · procedural, remotion · 70 bpm · warm</p>
+        <div class="tags"><span class="tag">woodcut</span><span class="tag">folk</span><span class="tag">print</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="atlas-route atlas route map an aged atlas with a drawn route and distance marks. map atlas route journey film history of travel procedural remotion exploratory paper serif full-bleed">
+      <img src="../previews/atlas-route.png" alt="Atlas Route style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>Atlas Route</h2>
+        <p class="sum">An aged atlas with a drawn route and distance marks.</p>
+        <div class="swatches"><span class="sw" style="background:#EFE6D2" title="#EFE6D2"></span><span class="sw" style="background:#2B2A26" title="#2B2A26"></span><span class="sw" style="background:#B5653C" title="#B5653C"></span><span class="sw" style="background:#3F6B7A" title="#3F6B7A"></span><span class="sw" style="background:#95AEB6" title="#95AEB6"></span><span class="sw" style="background:#837F73" title="#837F73"></span></div>
+        <p class="meta">atlas-route · procedural, remotion · 72 bpm · sparse</p>
+        <div class="tags"><span class="tag">map</span><span class="tag">atlas</span><span class="tag">route</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="contour-relief contour relief map topographic contours stacked into a relief you can read. topography relief terrain geography landscape science procedural remotion precise none sans full-bleed">
+      <img src="../previews/contour-relief.png" alt="Contour Relief style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>Contour Relief</h2>
+        <p class="sum">Topographic contours stacked into a relief you can read.</p>
+        <div class="swatches"><span class="sw" style="background:#E9E3D2" title="#E9E3D2"></span><span class="sw" style="background:#2A2C25" title="#2A2C25"></span><span class="sw" style="background:#7A8C4A" title="#7A8C4A"></span><span class="sw" style="background:#B5653C" title="#B5653C"></span><span class="sw" style="background:#D6AA94" title="#D6AA94"></span><span class="sw" style="background:#807E73" title="#807E73"></span></div>
+        <p class="meta">contour-relief · procedural, remotion · 68 bpm · sparse</p>
+        <div class="tags"><span class="tag">topography</span><span class="tag">relief</span><span class="tag">terrain</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="satellite-sweep satellite sweep map satellite imagery scanning across terrain with grid overlays. satellite imagery scan environmental monitoring geopolitics procedural remotion watchful noise mono full-bleed">
+      <img src="../previews/satellite-sweep.png" alt="Satellite Sweep style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>Satellite Sweep</h2>
+        <p class="sum">Satellite imagery scanning across terrain with grid overlays.</p>
+        <div class="swatches"><span class="sw" style="background:#0B1A16" title="#0B1A16"></span><span class="sw" style="background:#DFE9E2" title="#DFE9E2"></span><span class="sw" style="background:#4F8F6A" title="#4F8F6A"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#808C86" title="#808C86"></span></div>
+        <p class="meta">satellite-sweep · procedural, remotion · 86 bpm · sparse</p>
+        <div class="tags"><span class="tag">satellite</span><span class="tag">imagery</span><span class="tag">scan</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="transit-lines transit lines map transit diagram: coloured lines, station dots, clean geometry. transit network diagram city explainer network story procedural remotion systematic none sans full-bleed">
+      <img src="../previews/transit-lines.png" alt="Transit Lines style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>Transit Lines</h2>
+        <p class="sum">Transit diagram: coloured lines, station dots, clean geometry.</p>
+        <div class="swatches"><span class="sw" style="background:#F5F5F0" title="#F5F5F0"></span><span class="sw" style="background:#1A1A1A" title="#1A1A1A"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#2A6FA8" title="#2A6FA8"></span><span class="sw" style="background:#8AB0CF" title="#8AB0CF"></span><span class="sw" style="background:#7D7D7A" title="#7D7D7A"></span></div>
+        <p class="meta">transit-lines · procedural, remotion · 116 bpm · sparse</p>
+        <div class="tags"><span class="tag">transit</span><span class="tag">network</span><span class="tag">diagram</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="vintage-chart vintage chart map hand-coloured vintage chart with sea monsters in the margin. vintage chart exploration age of exploration myth procedural remotion romantic paper serif full-bleed">
+      <img src="../previews/vintage-chart.png" alt="Vintage Chart style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>Vintage Chart</h2>
+        <p class="sum">Hand-coloured vintage chart with sea monsters in the margin.</p>
+        <div class="swatches"><span class="sw" style="background:#E8D9B8" title="#E8D9B8"></span><span class="sw" style="background:#2B2118" title="#2B2118"></span><span class="sw" style="background:#8C3B2A" title="#8C3B2A"></span><span class="sw" style="background:#3F5F7A" title="#3F5F7A"></span><span class="sw" style="background:#95A7B6" title="#95A7B6"></span><span class="sw" style="background:#807460" title="#807460"></span></div>
+        <p class="meta">vintage-chart · procedural, remotion · 60 bpm · sparse</p>
+        <div class="tags"><span class="tag">vintage</span><span class="tag">chart</span><span class="tag">exploration</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="map" data-text="war-room-map war room map map ops-room map table with markers, arrows and cold light. operations strategy map conflict analysis strategy explainer procedural remotion tense grain mono full-bleed">
+      <img src="../previews/war-room-map.png" alt="War Room Map style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Maps &amp; Geography</span>
+        <h2>War Room Map</h2>
+        <p class="sum">Ops-room map table with markers, arrows and cold light.</p>
+        <div class="swatches"><span class="sw" style="background:#14201C" title="#14201C"></span><span class="sw" style="background:#E6E2D2" title="#E6E2D2"></span><span class="sw" style="background:#C0392B" title="#C0392B"></span><span class="sw" style="background:#8C9A4A" title="#8C9A4A"></span><span class="sw" style="background:#C0C79B" title="#C0C79B"></span><span class="sw" style="background:#888B80" title="#888B80"></span></div>
+        <p class="meta">war-room-map · procedural, remotion · 92 bpm · sparse</p>
+        <div class="tags"><span class="tag">operations</span><span class="tag">strategy</span><span class="tag">map</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="dollhouse-cutaway dollhouse cutaway miniature a cutaway house with lit rooms and lives inside. dollhouse cutaway rooms family story architecture threejs procedural curious paper sans full-bleed">
+      <img src="../previews/dollhouse-cutaway.png" alt="Dollhouse Cutaway style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Dollhouse Cutaway</h2>
+        <p class="sum">A cutaway house with lit rooms and lives inside.</p>
+        <div class="swatches"><span class="sw" style="background:#F0E0C8" title="#F0E0C8"></span><span class="sw" style="background:#2B2118" title="#2B2118"></span><span class="sw" style="background:#B5603C" title="#B5603C"></span><span class="sw" style="background:#3F6B7A" title="#3F6B7A"></span><span class="sw" style="background:#95AEB6" title="#95AEB6"></span><span class="sw" style="background:#847767" title="#847767"></span></div>
+        <p class="meta">dollhouse-cutaway · threejs, procedural · 80 bpm · warm</p>
+        <div class="tags"><span class="tag">dollhouse</span><span class="tag">cutaway</span><span class="tag">rooms</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="matchbox-city matchbox city miniature matchbox-scale streets with tiny cars and paper buildings. matchbox city toy kids explainer city planning threejs procedural playful paper sans full-bleed">
+      <img src="../previews/matchbox-city.png" alt="Matchbox City style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Matchbox City</h2>
+        <p class="sum">Matchbox-scale streets with tiny cars and paper buildings.</p>
+        <div class="swatches"><span class="sw" style="background:#EFE4CE" title="#EFE4CE"></span><span class="sw" style="background:#232019" title="#232019"></span><span class="sw" style="background:#C0392B" title="#C0392B"></span><span class="sw" style="background:#2E7C8C" title="#2E7C8C"></span><span class="sw" style="background:#8CB7C0" title="#8CB7C0"></span><span class="sw" style="background:#7F786A" title="#7F786A"></span></div>
+        <p class="meta">matchbox-city · threejs, procedural · 104 bpm · warm</p>
+        <div class="tags"><span class="tag">matchbox</span><span class="tag">city</span><span class="tag">toy</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="model-railway model railway miniature model railway countryside with painted hills and tiny signals. railway model countryside journey story history of rail threejs procedural nostalgic canvas serif full-bleed">
+      <img src="../previews/model-railway.png" alt="Model Railway style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Model Railway</h2>
+        <p class="sum">Model railway countryside with painted hills and tiny signals.</p>
+        <div class="swatches"><span class="sw" style="background:#C9DCC4" title="#C9DCC4"></span><span class="sw" style="background:#25301F" title="#25301F"></span><span class="sw" style="background:#8C5A3C" title="#8C5A3C"></span><span class="sw" style="background:#C0392B" title="#C0392B"></span><span class="sw" style="background:#DC928A" title="#DC928A"></span><span class="sw" style="background:#6F7D69" title="#6F7D69"></span></div>
+        <p class="meta">model-railway · threejs, procedural · 96 bpm · warm</p>
+        <div class="tags"><span class="tag">railway</span><span class="tag">model</span><span class="tag">countryside</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="snow-globe snow globe miniature a scene inside glass: falling snow, curved highlights, quiet. snowglobe glass quiet holiday story memory threejs procedural wistful frost serif full-bleed">
+      <img src="../previews/snow-globe.png" alt="Snow Globe style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Snow Globe</h2>
+        <p class="sum">A scene inside glass: falling snow, curved highlights, quiet.</p>
+        <div class="swatches"><span class="sw" style="background:#DCE8F2" title="#DCE8F2"></span><span class="sw" style="background:#243244" title="#243244"></span><span class="sw" style="background:#7FA8C9" title="#7FA8C9"></span><span class="sw" style="background:#E8EDF2" title="#E8EDF2"></span><span class="sw" style="background:#F2F5F8" title="#F2F5F8"></span><span class="sw" style="background:#778492" title="#778492"></span></div>
+        <p class="meta">snow-globe · threejs, procedural · 62 bpm · warm</p>
+        <div class="tags"><span class="tag">snowglobe</span><span class="tag">glass</span><span class="tag">quiet</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="tabletop-diorama tabletop diorama miniature a diorama on a wooden table with studio light and visible craft. diorama table model concept story history scene threejs procedural crafted grain sans full-bleed">
+      <img src="../previews/tabletop-diorama.png" alt="Tabletop Diorama style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Tabletop Diorama</h2>
+        <p class="sum">A diorama on a wooden table with studio light and visible craft.</p>
+        <div class="swatches"><span class="sw" style="background:#D9C4A5" title="#D9C4A5"></span><span class="sw" style="background:#2A241D" title="#2A241D"></span><span class="sw" style="background:#B5653C" title="#B5653C"></span><span class="sw" style="background:#4F7A63" title="#4F7A63"></span><span class="sw" style="background:#9EB6A9" title="#9EB6A9"></span><span class="sw" style="background:#796C5A" title="#796C5A"></span></div>
+        <p class="meta">tabletop-diorama · threejs, procedural · 86 bpm · warm</p>
+        <div class="tags"><span class="tag">diorama</span><span class="tag">table</span><span class="tag">model</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="miniature" data-text="tilt-shift-town tilt shift town miniature a real town shrunk by tilt-shift focus and saturated colour. tiltshift town miniature city story whimsical explainer threejs procedural toylike none sans full-bleed">
+      <img src="../previews/tilt-shift-town.png" alt="Tilt Shift Town style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Miniature</span>
+        <h2>Tilt Shift Town</h2>
+        <p class="sum">A real town shrunk by tilt-shift focus and saturated colour.</p>
+        <div class="swatches"><span class="sw" style="background:#C7D9E2" title="#C7D9E2"></span><span class="sw" style="background:#2A2E33" title="#2A2E33"></span><span class="sw" style="background:#D98C4A" title="#D98C4A"></span><span class="sw" style="background:#5C8F6A" title="#5C8F6A"></span><span class="sw" style="background:#A5C1AD" title="#A5C1AD"></span><span class="sw" style="background:#717B82" title="#717B82"></span></div>
+        <p class="meta">tilt-shift-town · threejs, procedural · 90 bpm · warm</p>
+        <div class="tags"><span class="tag">tiltshift</span><span class="tag">town</span><span class="tag">miniature</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="bauhaus-blocks bauhaus blocks motion-graphics primary shapes in primary colours, arranged like a poster that moves. bauhaus shapes primary design story art explainer procedural remotion hyperframes constructive paper sans grid">
+      <img src="../previews/bauhaus-blocks.png" alt="Bauhaus Blocks style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Bauhaus Blocks</h2>
+        <p class="sum">Primary shapes in primary colours, arranged like a poster that moves.</p>
+        <div class="swatches"><span class="sw" style="background:#F0E9D8" title="#F0E9D8"></span><span class="sw" style="background:#1A1A1A" title="#1A1A1A"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#1F5FA8" title="#1F5FA8"></span><span class="sw" style="background:#84A7CF" title="#84A7CF"></span><span class="sw" style="background:#7A776F" title="#7A776F"></span></div>
+        <p class="meta">bauhaus-blocks · procedural, remotion, hyperframes · 116 bpm · percussive</p>
+        <div class="tags"><span class="tag">bauhaus</span><span class="tag">shapes</span><span class="tag">primary</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="glass-interface glass interface motion-graphics frosted panels over a soft gradient, product-ui clean. ui glass product product demo app explainer procedural remotion hyperframes modern frost sans grid">
+      <img src="../previews/glass-interface.png" alt="Glass Interface style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Glass Interface</h2>
+        <p class="sum">Frosted panels over a soft gradient, product-UI clean.</p>
+        <div class="swatches"><span class="sw" style="background:#E8EEF7" title="#E8EEF7"></span><span class="sw" style="background:#17202A" title="#17202A"></span><span class="sw" style="background:#3B7DD8" title="#3B7DD8"></span><span class="sw" style="background:#8E6BD8" title="#8E6BD8"></span><span class="sw" style="background:#C1AEEA" title="#C1AEEA"></span><span class="sw" style="background:#757D86" title="#757D86"></span></div>
+        <p class="meta">glass-interface · procedural, remotion, hyperframes · 110 bpm · percussive</p>
+        <div class="tags"><span class="tag">ui</span><span class="tag">glass</span><span class="tag">product</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="iso-flow iso flow motion-graphics isometric diagram blocks connected by animated routes. isometric diagram process system explainer architecture procedural remotion hyperframes systematic none sans grid">
+      <img src="../previews/iso-flow.png" alt="Iso Flow style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Iso Flow</h2>
+        <p class="sum">Isometric diagram blocks connected by animated routes.</p>
+        <div class="swatches"><span class="sw" style="background:#F4F6F2" title="#F4F6F2"></span><span class="sw" style="background:#1E2A26" title="#1E2A26"></span><span class="sw" style="background:#2F8F83" title="#2F8F83"></span><span class="sw" style="background:#E0A03A" title="#E0A03A"></span><span class="sw" style="background:#EECB93" title="#EECB93"></span><span class="sw" style="background:#7E8682" title="#7E8682"></span></div>
+        <p class="meta">iso-flow · procedural, remotion, hyperframes · 100 bpm · percussive</p>
+        <div class="tags"><span class="tag">isometric</span><span class="tag">diagram</span><span class="tag">process</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="kinetic-stack kinetic stack motion-graphics stacked words snapping into place, one idea per beat. kinetic type beat stack manifesto social hook procedural hyperframes remotion driving none sans grid">
+      <img src="../previews/kinetic-stack.png" alt="Kinetic Stack style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Kinetic Stack</h2>
+        <p class="sum">Stacked words snapping into place, one idea per beat.</p>
+        <div class="swatches"><span class="sw" style="background:#0F0F12" title="#0F0F12"></span><span class="sw" style="background:#F7F7F2" title="#F7F7F2"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#F2C14E" title="#F2C14E"></span><span class="sw" style="background:#F8DD9E" title="#F8DD9E"></span><span class="sw" style="background:#8F8F8D" title="#8F8F8D"></span></div>
+        <p class="meta">kinetic-stack · procedural, hyperframes, remotion · 124 bpm · percussive</p>
+        <div class="tags"><span class="tag">kinetic type</span><span class="tag">beat</span><span class="tag">stack</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="paper-fold paper fold motion-graphics flat paper panels folding to reveal the next idea. paper fold reveal explainer invitation procedural remotion hyperframes crafted paper sans grid">
+      <img src="../previews/paper-fold.png" alt="Paper Fold style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Paper Fold</h2>
+        <p class="sum">Flat paper panels folding to reveal the next idea.</p>
+        <div class="swatches"><span class="sw" style="background:#F6F1E7" title="#F6F1E7"></span><span class="sw" style="background:#22201D" title="#22201D"></span><span class="sw" style="background:#C96F3E" title="#C96F3E"></span><span class="sw" style="background:#4B7A6B" title="#4B7A6B"></span><span class="sw" style="background:#9CB6AE" title="#9CB6AE"></span><span class="sw" style="background:#817E78" title="#817E78"></span></div>
+        <p class="meta">paper-fold · procedural, remotion, hyperframes · 94 bpm · percussive</p>
+        <div class="tags"><span class="tag">paper</span><span class="tag">fold</span><span class="tag">reveal</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="signal-bars signal bars motion-graphics equaliser bars and waveforms driving the frame. audio bars data music visual metrics story procedural remotion hyperframes pulsing scanline mono grid">
+      <img src="../previews/signal-bars.png" alt="Signal Bars style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Signal Bars</h2>
+        <p class="sum">Equaliser bars and waveforms driving the frame.</p>
+        <div class="swatches"><span class="sw" style="background:#0D1117" title="#0D1117"></span><span class="sw" style="background:#E6EDF3" title="#E6EDF3"></span><span class="sw" style="background:#3FB950" title="#3FB950"></span><span class="sw" style="background:#58A6FF" title="#58A6FF"></span><span class="sw" style="background:#A3CEFF" title="#A3CEFF"></span><span class="sw" style="background:#848A90" title="#848A90"></span></div>
+        <p class="meta">signal-bars · procedural, remotion, hyperframes · 128 bpm · percussive</p>
+        <div class="tags"><span class="tag">audio</span><span class="tag">bars</span><span class="tag">data</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="motion-graphics" data-text="swiss-grid swiss grid motion-graphics twelve columns, one signal red, every element on the baseline. swiss grid minimal corporate explainer data story procedural remotion hyperframes rational none sans grid">
+      <img src="../previews/swiss-grid.png" alt="Swiss Grid style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Motion Graphics</span>
+        <h2>Swiss Grid</h2>
+        <p class="sum">Twelve columns, one signal red, every element on the baseline.</p>
+        <div class="swatches"><span class="sw" style="background:#F2F0EA" title="#F2F0EA"></span><span class="sw" style="background:#111111" title="#111111"></span><span class="sw" style="background:#D8261C" title="#D8261C"></span><span class="sw" style="background:#111111" title="#111111"></span><span class="sw" style="background:#7C7C7C" title="#7C7C7C"></span><span class="sw" style="background:#767573" title="#767573"></span></div>
+        <p class="meta">swiss-grid · procedural, remotion, hyperframes · 120 bpm · percussive</p>
+        <div class="tags"><span class="tag">swiss</span><span class="tag">grid</span><span class="tag">minimal</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="fresco-wall fresco wall painting cracked fresco plaster, terracotta pigment, aged by centuries. fresco history plaster history explainer myth procedural ancient paper serif poster">
+      <img src="../previews/fresco-wall.png" alt="Fresco Wall style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Fresco Wall</h2>
+        <p class="sum">Cracked fresco plaster, terracotta pigment, aged by centuries.</p>
+        <div class="swatches"><span class="sw" style="background:#E4CDA9" title="#E4CDA9"></span><span class="sw" style="background:#3B2A1E" title="#3B2A1E"></span><span class="sw" style="background:#A65A34" title="#A65A34"></span><span class="sw" style="background:#6E7B4B" title="#6E7B4B"></span><span class="sw" style="background:#AFB69C" title="#AFB69C"></span><span class="sw" style="background:#87735D" title="#87735D"></span></div>
+        <p class="meta">fresco-wall · procedural · 62 bpm · ambient</p>
+        <div class="tags"><span class="tag">fresco</span><span class="tag">history</span><span class="tag">plaster</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="gouache-market gouache market painting opaque gouache market: coral awnings, chalky light, flat colour blocks. gouache market warm food film travel illustration procedural lively canvas sans poster">
+      <img src="../previews/gouache-market.png" alt="Gouache Market style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Gouache Market</h2>
+        <p class="sum">Opaque gouache market: coral awnings, chalky light, flat colour blocks.</p>
+        <div class="swatches"><span class="sw" style="background:#F1E4CF" title="#F1E4CF"></span><span class="sw" style="background:#2B2119" title="#2B2119"></span><span class="sw" style="background:#DB6B4B" title="#DB6B4B"></span><span class="sw" style="background:#3F8C86" title="#3F8C86"></span><span class="sw" style="background:#95C0BC" title="#95C0BC"></span><span class="sw" style="background:#84796B" title="#84796B"></span></div>
+        <p class="meta">gouache-market · procedural · 92 bpm · ambient</p>
+        <div class="tags"><span class="tag">gouache</span><span class="tag">market</span><span class="tag">warm</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="ink-mountain ink mountain painting sumi ink mountains with one red seal and a paper-white sky. ink mountain east fable meditation landscape procedural contemplative inkbleed serif poster">
+      <img src="../previews/ink-mountain.png" alt="Ink Mountain style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Ink Mountain</h2>
+        <p class="sum">Sumi ink mountains with one red seal and a paper-white sky.</p>
+        <div class="swatches"><span class="sw" style="background:#F6F3EB" title="#F6F3EB"></span><span class="sw" style="background:#121212" title="#121212"></span><span class="sw" style="background:#3A3A3A" title="#3A3A3A"></span><span class="sw" style="background:#B23A2B" title="#B23A2B"></span><span class="sw" style="background:#D5938A" title="#D5938A"></span><span class="sw" style="background:#797774" title="#797774"></span></div>
+        <p class="meta">ink-mountain · procedural · 52 bpm · ambient</p>
+        <div class="tags"><span class="tag">ink</span><span class="tag">mountain</span><span class="tag">east</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="oil-harbor oil harbor painting thick oil impasto: harbour blues, ochre docks, palette-knife light. oil harbour texture maritime story art-led film procedural saltlit canvas serif poster">
+      <img src="../previews/oil-harbor.png" alt="Oil Harbor style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Oil Harbor</h2>
+        <p class="sum">Thick oil impasto: harbour blues, ochre docks, palette-knife light.</p>
+        <div class="swatches"><span class="sw" style="background:#1B2A36" title="#1B2A36"></span><span class="sw" style="background:#EFE6D2" title="#EFE6D2"></span><span class="sw" style="background:#3F6C86" title="#3F6C86"></span><span class="sw" style="background:#D9A05B" title="#D9A05B"></span><span class="sw" style="background:#EACBA5" title="#EACBA5"></span><span class="sw" style="background:#90918C" title="#90918C"></span></div>
+        <p class="meta">oil-harbor · procedural · 66 bpm · ambient</p>
+        <div class="tags"><span class="tag">oil</span><span class="tag">harbour</span><span class="tag">texture</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="palette-knife palette knife painting abstract impasto slabs with hard edges and saturated colour. abstract impasto colour art film title sequence procedural bold canvas display poster">
+      <img src="../previews/palette-knife.png" alt="Palette Knife style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Palette Knife</h2>
+        <p class="sum">Abstract impasto slabs with hard edges and saturated colour.</p>
+        <div class="swatches"><span class="sw" style="background:#22201F" title="#22201F"></span><span class="sw" style="background:#F2EDE4" title="#F2EDE4"></span><span class="sw" style="background:#E0533B" title="#E0533B"></span><span class="sw" style="background:#2E86AB" title="#2E86AB"></span><span class="sw" style="background:#8CBCD1" title="#8CBCD1"></span><span class="sw" style="background:#94918B" title="#94918B"></span></div>
+        <p class="meta">palette-knife · procedural · 100 bpm · ambient</p>
+        <div class="tags"><span class="tag">abstract</span><span class="tag">impasto</span><span class="tag">colour</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="pastel-dawn pastel dawn painting soft pastel dawn: peach, lavender and a low blurred sun. pastel dawn soft wellness children calm procedural tender paper sans poster">
+      <img src="../previews/pastel-dawn.png" alt="Pastel Dawn style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Pastel Dawn</h2>
+        <p class="sum">Soft pastel dawn: peach, lavender and a low blurred sun.</p>
+        <div class="swatches"><span class="sw" style="background:#F3E6EF" title="#F3E6EF"></span><span class="sw" style="background:#3B3040" title="#3B3040"></span><span class="sw" style="background:#E39AA8" title="#E39AA8"></span><span class="sw" style="background:#8E7CC3" title="#8E7CC3"></span><span class="sw" style="background:#C1B7DE" title="#C1B7DE"></span><span class="sw" style="background:#8E828F" title="#8E828F"></span></div>
+        <p class="meta">pastel-dawn · procedural · 60 bpm · ambient</p>
+        <div class="tags"><span class="tag">pastel</span><span class="tag">dawn</span><span class="tag">soft</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="painting" data-text="wet-forest wet forest painting watercolour woodland: bleeding greens, wet edges, paper breathing through. watercolor forest soft nature story gentle explainer procedural verdant watercolor serif poster">
+      <img src="../previews/wet-forest.png" alt="Wet Forest style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Watercolour &amp; Painting</span>
+        <h2>Wet Forest</h2>
+        <p class="sum">Watercolour woodland: bleeding greens, wet edges, paper breathing through.</p>
+        <div class="swatches"><span class="sw" style="background:#F7F3E8" title="#F7F3E8"></span><span class="sw" style="background:#20372C" title="#20372C"></span><span class="sw" style="background:#4E7D5A" title="#4E7D5A"></span><span class="sw" style="background:#A8C686" title="#A8C686"></span><span class="sw" style="background:#CFE0BC" title="#CFE0BC"></span><span class="sw" style="background:#818C81" title="#818C81"></span></div>
+        <p class="meta">wet-forest · procedural · 70 bpm · ambient</p>
+        <div class="tags"><span class="tag">watercolor</span><span class="tag">forest</span><span class="tag">soft</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="anatomical-plate anatomical plate scientific engraved anatomy plate: fine line, sepia paper, numbered parts. anatomy engraving medicine medical explainer history of science procedural remotion studious paper serif editorial">
+      <img src="../previews/anatomical-plate.png" alt="Anatomical Plate style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Anatomical Plate</h2>
+        <p class="sum">Engraved anatomy plate: fine line, sepia paper, numbered parts.</p>
+        <div class="swatches"><span class="sw" style="background:#EFE4CC" title="#EFE4CC"></span><span class="sw" style="background:#221C15" title="#221C15"></span><span class="sw" style="background:#7A4A32" title="#7A4A32"></span><span class="sw" style="background:#3F5F6B" title="#3F5F6B"></span><span class="sw" style="background:#95A7AE" title="#95A7AE"></span><span class="sw" style="background:#7E7667" title="#7E7667"></span></div>
+        <p class="meta">anatomical-plate · procedural, remotion · 64 bpm · ambient</p>
+        <div class="tags"><span class="tag">anatomy</span><span class="tag">engraving</span><span class="tag">medicine</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="cell-atlas cell atlas scientific cells and organelles on a cool plate with fine labels. biology cells atlas biology explainer medicine procedural remotion curious none sans editorial">
+      <img src="../previews/cell-atlas.png" alt="Cell Atlas style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Cell Atlas</h2>
+        <p class="sum">Cells and organelles on a cool plate with fine labels.</p>
+        <div class="swatches"><span class="sw" style="background:#EFF3F2" title="#EFF3F2"></span><span class="sw" style="background:#1C2A2A" title="#1C2A2A"></span><span class="sw" style="background:#3F8C86" title="#3F8C86"></span><span class="sw" style="background:#C05A3E" title="#C05A3E"></span><span class="sw" style="background:#DCA495" title="#DCA495"></span><span class="sw" style="background:#7B8484" title="#7B8484"></span></div>
+        <p class="meta">cell-atlas · procedural, remotion · 78 bpm · ambient</p>
+        <div class="tags"><span class="tag">biology</span><span class="tag">cells</span><span class="tag">atlas</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="molecular-blue molecular blue scientific molecules in blueprint blue with bond angles called out. chemistry molecule blueprint chemistry explainer drug science procedural remotion precise grid mono editorial">
+      <img src="../previews/molecular-blue.png" alt="Molecular Blue style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Molecular Blue</h2>
+        <p class="sum">Molecules in blueprint blue with bond angles called out.</p>
+        <div class="swatches"><span class="sw" style="background:#0E2233" title="#0E2233"></span><span class="sw" style="background:#E6F0F7" title="#E6F0F7"></span><span class="sw" style="background:#5AB0D9" title="#5AB0D9"></span><span class="sw" style="background:#F2C879" title="#F2C879"></span><span class="sw" style="background:#F8E1B5" title="#F8E1B5"></span><span class="sw" style="background:#85939F" title="#85939F"></span></div>
+        <p class="meta">molecular-blue · procedural, remotion · 84 bpm · ambient</p>
+        <div class="tags"><span class="tag">chemistry</span><span class="tag">molecule</span><span class="tag">blueprint</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="orbital-mechanics orbital mechanics scientific orbits traced in thin arcs around a bright mass. physics orbit space physics explainer space science procedural remotion cosmic none sans editorial">
+      <img src="../previews/orbital-mechanics.png" alt="Orbital Mechanics style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Orbital Mechanics</h2>
+        <p class="sum">Orbits traced in thin arcs around a bright mass.</p>
+        <div class="swatches"><span class="sw" style="background:#070B12" title="#070B12"></span><span class="sw" style="background:#DCE6F2" title="#DCE6F2"></span><span class="sw" style="background:#4C8FD9" title="#4C8FD9"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#7C838D" title="#7C838D"></span></div>
+        <p class="meta">orbital-mechanics · procedural, remotion · 70 bpm · ambient</p>
+        <div class="tags"><span class="tag">physics</span><span class="tag">orbit</span><span class="tag">space</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="particle-shower particle shower scientific particle tracks radiating from a collision point. particles physics tracks particle physics energy story procedural remotion violent noise mono editorial">
+      <img src="../previews/particle-shower.png" alt="Particle Shower style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Particle Shower</h2>
+        <p class="sum">Particle tracks radiating from a collision point.</p>
+        <div class="swatches"><span class="sw" style="background:#080A0F" title="#080A0F"></span><span class="sw" style="background:#E8EEF5" title="#E8EEF5"></span><span class="sw" style="background:#E2571E" title="#E2571E"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#9EEADF" title="#9EEADF"></span><span class="sw" style="background:#83878E" title="#83878E"></span></div>
+        <p class="meta">particle-shower · procedural, remotion · 88 bpm · ambient</p>
+        <div class="tags"><span class="tag">particles</span><span class="tag">physics</span><span class="tag">tracks</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="scientific" data-text="seismic-trace seismic trace scientific seismic traces stacked over strata in earth tones. geology seismic earth earth science geology story procedural remotion deep grain mono editorial">
+      <img src="../previews/seismic-trace.png" alt="Seismic Trace style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Scientific</span>
+        <h2>Seismic Trace</h2>
+        <p class="sum">Seismic traces stacked over strata in earth tones.</p>
+        <div class="swatches"><span class="sw" style="background:#241E19" title="#241E19"></span><span class="sw" style="background:#F0E6D6" title="#F0E6D6"></span><span class="sw" style="background:#C97B4A" title="#C97B4A"></span><span class="sw" style="background:#7A8C4A" title="#7A8C4A"></span><span class="sw" style="background:#B6C09B" title="#B6C09B"></span><span class="sw" style="background:#948C81" title="#948C81"></span></div>
+        <p class="meta">seismic-trace · procedural, remotion · 76 bpm · ambient</p>
+        <div class="tags"><span class="tag">geology</span><span class="tag">seismic</span><span class="tag">earth</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="cellular-growth cellular growth simulation cells dividing across a grid until a pattern appears. cellular growth grid biology emergence story procedural threejs organic none mono full-bleed">
+      <img src="../previews/cellular-growth.png" alt="Cellular Growth style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Cellular Growth</h2>
+        <p class="sum">Cells dividing across a grid until a pattern appears.</p>
+        <div class="swatches"><span class="sw" style="background:#101512" title="#101512"></span><span class="sw" style="background:#E8F0E6" title="#E8F0E6"></span><span class="sw" style="background:#7BD88F" title="#7BD88F"></span><span class="sw" style="background:#E8A33D" title="#E8A33D"></span><span class="sw" style="background:#F2CC94" title="#F2CC94"></span><span class="sw" style="background:#878D87" title="#878D87"></span></div>
+        <p class="meta">cellular-growth · procedural, threejs · 82 bpm · ambient</p>
+        <div class="tags"><span class="tag">cellular</span><span class="tag">growth</span><span class="tag">grid</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="crowd-dynamics crowd dynamics simulation dots as people: flows, bottlenecks and a single counter-flow. crowd agents movement urban planning behaviour science procedural threejs busy none sans full-bleed">
+      <img src="../previews/crowd-dynamics.png" alt="Crowd Dynamics style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Crowd Dynamics</h2>
+        <p class="sum">Dots as people: flows, bottlenecks and a single counter-flow.</p>
+        <div class="swatches"><span class="sw" style="background:#F2F0E9" title="#F2F0E9"></span><span class="sw" style="background:#1F1F1F" title="#1F1F1F"></span><span class="sw" style="background:#2A6FA8" title="#2A6FA8"></span><span class="sw" style="background:#D93A2B" title="#D93A2B"></span><span class="sw" style="background:#EA938A" title="#EA938A"></span><span class="sw" style="background:#7E7D7A" title="#7E7D7A"></span></div>
+        <p class="meta">crowd-dynamics · procedural, threejs · 108 bpm · ambient</p>
+        <div class="tags"><span class="tag">crowd</span><span class="tag">agents</span><span class="tag">movement</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="flow-field flow field simulation thousands of particles following a hidden vector field. flow particles field systems explainer abstract ident procedural threejs emergent none mono full-bleed">
+      <img src="../previews/flow-field.png" alt="Flow Field style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Flow Field</h2>
+        <p class="sum">Thousands of particles following a hidden vector field.</p>
+        <div class="swatches"><span class="sw" style="background:#0B0F14" title="#0B0F14"></span><span class="sw" style="background:#E6EDF3" title="#E6EDF3"></span><span class="sw" style="background:#4ED9C4" title="#4ED9C4"></span><span class="sw" style="background:#8E6BD8" title="#8E6BD8"></span><span class="sw" style="background:#C1AEEA" title="#C1AEEA"></span><span class="sw" style="background:#83898F" title="#83898F"></span></div>
+        <p class="meta">flow-field · procedural, threejs · 94 bpm · ambient</p>
+        <div class="tags"><span class="tag">flow</span><span class="tag">particles</span><span class="tag">field</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="fluid-ink fluid ink simulation ink dropped in water: curls, tendrils, slow diffusion. fluid ink diffusion abstract intro chemistry procedural threejs hypnotic watercolor serif full-bleed">
+      <img src="../previews/fluid-ink.png" alt="Fluid Ink style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Fluid Ink</h2>
+        <p class="sum">Ink dropped in water: curls, tendrils, slow diffusion.</p>
+        <div class="swatches"><span class="sw" style="background:#0A1218" title="#0A1218"></span><span class="sw" style="background:#E8F2F5" title="#E8F2F5"></span><span class="sw" style="background:#3F8C86" title="#3F8C86"></span><span class="sw" style="background:#D97742" title="#D97742"></span><span class="sw" style="background:#EAB497" title="#EAB497"></span><span class="sw" style="background:#848D92" title="#848D92"></span></div>
+        <p class="meta">fluid-ink · procedural, threejs · 66 bpm · ambient</p>
+        <div class="tags"><span class="tag">fluid</span><span class="tag">ink</span><span class="tag">diffusion</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="gravity-well gravity well simulation a lattice bent by mass, with bodies rolling into the dip. gravity spacetime lattice relativity explainer cosmology procedural threejs weighty grid mono full-bleed">
+      <img src="../previews/gravity-well.png" alt="Gravity Well style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Gravity Well</h2>
+        <p class="sum">A lattice bent by mass, with bodies rolling into the dip.</p>
+        <div class="swatches"><span class="sw" style="background:#07090E" title="#07090E"></span><span class="sw" style="background:#DCE6F2" title="#DCE6F2"></span><span class="sw" style="background:#4C8FD9" title="#4C8FD9"></span><span class="sw" style="background:#E2571E" title="#E2571E"></span><span class="sw" style="background:#EFA383" title="#EFA383"></span><span class="sw" style="background:#7C838B" title="#7C838B"></span></div>
+        <p class="meta">gravity-well · procedural, threejs · 72 bpm · ambient</p>
+        <div class="tags"><span class="tag">gravity</span><span class="tag">spacetime</span><span class="tag">lattice</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="simulation" data-text="swarm-intelligence swarm intelligence simulation a swarm finding order with no leader in sight. swarm agents order ai explainer biology procedural threejs emergent none mono full-bleed">
+      <img src="../previews/swarm-intelligence.png" alt="Swarm Intelligence style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Simulation</span>
+        <h2>Swarm Intelligence</h2>
+        <p class="sum">A swarm finding order with no leader in sight.</p>
+        <div class="swatches"><span class="sw" style="background:#0C1116" title="#0C1116"></span><span class="sw" style="background:#E6F0EC" title="#E6F0EC"></span><span class="sw" style="background:#7BD88F" title="#7BD88F"></span><span class="sw" style="background:#58A6FF" title="#58A6FF"></span><span class="sw" style="background:#A3CEFF" title="#A3CEFF"></span><span class="sw" style="background:#848C8C" title="#848C8C"></span></div>
+        <p class="meta">swarm-intelligence · procedural, threejs · 98 bpm · ambient</p>
+        <div class="tags"><span class="tag">swarm</span><span class="tag">agents</span><span class="tag">order</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="blueprint-desk blueprint desk sketch cyanotype blueprint with white technical lines and dimension marks. blueprint technical plan architecture engineering procedural remotion precise grid mono editorial">
+      <img src="../previews/blueprint-desk.png" alt="Blueprint Desk style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Blueprint Desk</h2>
+        <p class="sum">Cyanotype blueprint with white technical lines and dimension marks.</p>
+        <div class="swatches"><span class="sw" style="background:#123A5C" title="#123A5C"></span><span class="sw" style="background:#E8F1F5" title="#E8F1F5"></span><span class="sw" style="background:#87C5E0" title="#87C5E0"></span><span class="sw" style="background:#F2C879" title="#F2C879"></span><span class="sw" style="background:#F8E1B5" title="#F8E1B5"></span><span class="sw" style="background:#889FB0" title="#889FB0"></span></div>
+        <p class="meta">blueprint-desk · procedural, remotion · 78 bpm · sparse</p>
+        <div class="tags"><span class="tag">blueprint</span><span class="tag">technical</span><span class="tag">plan</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="chalk-lesson chalk lesson sketch green board, chalk dust, a lesson written by hand. chalk classroom board lesson maths explainer procedural remotion scholarly chalk hand editorial">
+      <img src="../previews/chalk-lesson.png" alt="Chalk Lesson style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Chalk Lesson</h2>
+        <p class="sum">Green board, chalk dust, a lesson written by hand.</p>
+        <div class="swatches"><span class="sw" style="background:#1F332B" title="#1F332B"></span><span class="sw" style="background:#F1EFE4" title="#F1EFE4"></span><span class="sw" style="background:#D9D3B8" title="#D9D3B8"></span><span class="sw" style="background:#E3B04B" title="#E3B04B"></span><span class="sw" style="background:#F0D49C" title="#F0D49C"></span><span class="sw" style="background:#929A91" title="#929A91"></span></div>
+        <p class="meta">chalk-lesson · procedural, remotion · 84 bpm · sparse</p>
+        <div class="tags"><span class="tag">chalk</span><span class="tag">classroom</span><span class="tag">board</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="marker-wall marker wall sketch bold marker on kraft paper, highlighter yellow, fast confidence. marker workshop bold workshop ideation procedural remotion energetic paper hand editorial">
+      <img src="../previews/marker-wall.png" alt="Marker Wall style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Marker Wall</h2>
+        <p class="sum">Bold marker on kraft paper, highlighter yellow, fast confidence.</p>
+        <div class="swatches"><span class="sw" style="background:#D8C3A0" title="#D8C3A0"></span><span class="sw" style="background:#23201C" title="#23201C"></span><span class="sw" style="background:#D94F2B" title="#D94F2B"></span><span class="sw" style="background:#F2C230" title="#F2C230"></span><span class="sw" style="background:#F8DD8D" title="#F8DD8D"></span><span class="sw" style="background:#746957" title="#746957"></span></div>
+        <p class="meta">marker-wall · procedural, remotion · 104 bpm · sparse</p>
+        <div class="tags"><span class="tag">marker</span><span class="tag">workshop</span><span class="tag">bold</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="one-line-story one line story sketch a single unbroken line telling the whole story on warm white. line minimal drawing short story poetic explainer procedural remotion playful none hand editorial">
+      <img src="../previews/one-line-story.png" alt="One Line Story style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>One Line Story</h2>
+        <p class="sum">A single unbroken line telling the whole story on warm white.</p>
+        <div class="swatches"><span class="sw" style="background:#FBF8F1" title="#FBF8F1"></span><span class="sw" style="background:#1A1A1A" title="#1A1A1A"></span><span class="sw" style="background:#1A1A1A" title="#1A1A1A"></span><span class="sw" style="background:#D46A4C" title="#D46A4C"></span><span class="sw" style="background:#E7AD9D" title="#E7AD9D"></span><span class="sw" style="background:#7F7E7B" title="#7F7E7B"></span></div>
+        <p class="meta">one-line-story · procedural, remotion · 72 bpm · sparse</p>
+        <div class="tags"><span class="tag">line</span><span class="tag">minimal</span><span class="tag">drawing</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="pencil-margin pencil margin sketch graphite notes in a paper margin, smudged and corrected. pencil notes sketch process explainer notebook story procedural remotion studious paper hand editorial">
+      <img src="../previews/pencil-margin.png" alt="Pencil Margin style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Pencil Margin</h2>
+        <p class="sum">Graphite notes in a paper margin, smudged and corrected.</p>
+        <div class="swatches"><span class="sw" style="background:#F4F1E9" title="#F4F1E9"></span><span class="sw" style="background:#2C2C2C" title="#2C2C2C"></span><span class="sw" style="background:#6B6B6B" title="#6B6B6B"></span><span class="sw" style="background:#C05A3E" title="#C05A3E"></span><span class="sw" style="background:#DCA495" title="#DCA495"></span><span class="sw" style="background:#868581" title="#868581"></span></div>
+        <p class="meta">pencil-margin · procedural, remotion · 76 bpm · sparse</p>
+        <div class="tags"><span class="tag">pencil</span><span class="tag">notes</span><span class="tag">sketch</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="sketchbook-travel sketchbook travel sketch ink and wash travel notes with a stamp and a torn edge. travel sketchbook wash travelogue diary procedural remotion wandering watercolor hand editorial">
+      <img src="../previews/sketchbook-travel.png" alt="Sketchbook Travel style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Sketchbook Travel</h2>
+        <p class="sum">Ink and wash travel notes with a stamp and a torn edge.</p>
+        <div class="swatches"><span class="sw" style="background:#F2EBDC" title="#F2EBDC"></span><span class="sw" style="background:#2A2B2E" title="#2A2B2E"></span><span class="sw" style="background:#4B6E8A" title="#4B6E8A"></span><span class="sw" style="background:#B4553B" title="#B4553B"></span><span class="sw" style="background:#D6A293" title="#D6A293"></span><span class="sw" style="background:#84817C" title="#84817C"></span></div>
+        <p class="meta">sketchbook-travel · procedural, remotion · 82 bpm · sparse</p>
+        <div class="tags"><span class="tag">travel</span><span class="tag">sketchbook</span><span class="tag">wash</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="sketch" data-text="whiteboard-room whiteboard room sketch marker on whiteboard, blue and black, drawn stroke by stroke. whiteboard explainer marker explainer teaching procedural remotion friendly none hand editorial">
+      <img src="../previews/whiteboard-room.png" alt="Whiteboard Room style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Sketch &amp; Whiteboard</span>
+        <h2>Whiteboard Room</h2>
+        <p class="sum">Marker on whiteboard, blue and black, drawn stroke by stroke.</p>
+        <div class="swatches"><span class="sw" style="background:#FAFAF8" title="#FAFAF8"></span><span class="sw" style="background:#1F2933" title="#1F2933"></span><span class="sw" style="background:#2B6CB0" title="#2B6CB0"></span><span class="sw" style="background:#E53E3E" title="#E53E3E"></span><span class="sw" style="background:#F19595" title="#F19595"></span><span class="sw" style="background:#82878C" title="#82878C"></span></div>
+        <p class="meta">whiteboard-room · procedural, remotion · 90 bpm · sparse</p>
+        <div class="tags"><span class="tag">whiteboard</span><span class="tag">explainer</span><span class="tag">marker</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="editorial-serif editorial serif typography magazine spread: high-contrast serif, drop caps, generous leading. magazine serif editorial essay film interview procedural remotion hyperframes considered paper serif centered">
+      <img src="../previews/editorial-serif.png" alt="Editorial Serif style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Editorial Serif</h2>
+        <p class="sum">Magazine spread: high-contrast serif, drop caps, generous leading.</p>
+        <div class="swatches"><span class="sw" style="background:#FBF7EF" title="#FBF7EF"></span><span class="sw" style="background:#1D1C1A" title="#1D1C1A"></span><span class="sw" style="background:#8C2F26" title="#8C2F26"></span><span class="sw" style="background:#3B5A6B" title="#3B5A6B"></span><span class="sw" style="background:#93A4AE" title="#93A4AE"></span><span class="sw" style="background:#817F7A" title="#817F7A"></span></div>
+        <p class="meta">editorial-serif · procedural, remotion, hyperframes · 72 bpm · sparse</p>
+        <div class="tags"><span class="tag">magazine</span><span class="tag">serif</span><span class="tag">editorial</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="mono-brief mono brief typography terminal monospace briefing, one accent, zero decoration. mono terminal brief technical explainer dev story procedural remotion clinical scanline mono centered">
+      <img src="../previews/mono-brief.png" alt="Mono Brief style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Mono Brief</h2>
+        <p class="sum">Terminal monospace briefing, one accent, zero decoration.</p>
+        <div class="swatches"><span class="sw" style="background:#0C0C0D" title="#0C0C0D"></span><span class="sw" style="background:#EDEDE8" title="#EDEDE8"></span><span class="sw" style="background:#7BD88F" title="#7BD88F"></span><span class="sw" style="background:#E5C07B" title="#E5C07B"></span><span class="sw" style="background:#F1DCB6" title="#F1DCB6"></span><span class="sw" style="background:#888885" title="#888885"></span></div>
+        <p class="meta">mono-brief · procedural, remotion · 96 bpm · sparse</p>
+        <div class="tags"><span class="tag">mono</span><span class="tag">terminal</span><span class="tag">brief</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="neon-sign neon sign typography bent neon lettering glowing against wet brick. neon sign glow nightlife music promo procedural remotion hyperframes nocturnal bloom display centered">
+      <img src="../previews/neon-sign.png" alt="Neon Sign style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Neon Sign</h2>
+        <p class="sum">Bent neon lettering glowing against wet brick.</p>
+        <div class="swatches"><span class="sw" style="background:#120B10" title="#120B10"></span><span class="sw" style="background:#FDEFF4" title="#FDEFF4"></span><span class="sw" style="background:#F23C8F" title="#F23C8F"></span><span class="sw" style="background:#38D6E0" title="#38D6E0"></span><span class="sw" style="background:#92E8EE" title="#92E8EE"></span><span class="sw" style="background:#93888D" title="#93888D"></span></div>
+        <p class="meta">neon-sign · procedural, remotion, hyperframes · 114 bpm · sparse</p>
+        <div class="tags"><span class="tag">neon</span><span class="tag">sign</span><span class="tag">glow</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="poster-shout poster shout typography one enormous word per frame, cropped and unmissable. poster loud big type launch social ad procedural remotion hyperframes loud none display centered">
+      <img src="../previews/poster-shout.png" alt="Poster Shout style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Poster Shout</h2>
+        <p class="sum">One enormous word per frame, cropped and unmissable.</p>
+        <div class="swatches"><span class="sw" style="background:#E8462C" title="#E8462C"></span><span class="sw" style="background:#111111" title="#111111"></span><span class="sw" style="background:#F6E9D8" title="#F6E9D8"></span><span class="sw" style="background:#111111" title="#111111"></span><span class="sw" style="background:#7C7C7C" title="#7C7C7C"></span><span class="sw" style="background:#72291D" title="#72291D"></span></div>
+        <p class="meta">poster-shout · procedural, remotion, hyperframes · 132 bpm · sparse</p>
+        <div class="tags"><span class="tag">poster</span><span class="tag">loud</span><span class="tag">big type</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="slab-headline slab headline typography heavy slab headlines stamped on newsprint. slab newsprint headline news story sports procedural remotion hyperframes authoritative halftone serif centered">
+      <img src="../previews/slab-headline.png" alt="Slab Headline style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Slab Headline</h2>
+        <p class="sum">Heavy slab headlines stamped on newsprint.</p>
+        <div class="swatches"><span class="sw" style="background:#EFEAE0" title="#EFEAE0"></span><span class="sw" style="background:#161514" title="#161514"></span><span class="sw" style="background:#1F3A5F" title="#1F3A5F"></span><span class="sw" style="background:#A33B2A" title="#A33B2A"></span><span class="sw" style="background:#CC938A" title="#CC938A"></span><span class="sw" style="background:#787570" title="#787570"></span></div>
+        <p class="meta">slab-headline · procedural, remotion, hyperframes · 88 bpm · sparse</p>
+        <div class="tags"><span class="tag">slab</span><span class="tag">newsprint</span><span class="tag">headline</span></div>
+      </div>
+    </article>
+    <article class="card" data-category="typography" data-text="type-only-drift type only drift typography words drifting through depth, no imagery at all. type minimal depth poetry film title sequence procedural remotion hyperframes drifting grain sans centered">
+      <img src="../previews/type-only-drift.png" alt="Type Only Drift style preview" loading="lazy" width="960" height="540">
+      <div class="body">
+        <span class="cat">Typography</span>
+        <h2>Type Only Drift</h2>
+        <p class="sum">Words drifting through depth, no imagery at all.</p>
+        <div class="swatches"><span class="sw" style="background:#101418" title="#101418"></span><span class="sw" style="background:#E8EEF2" title="#E8EEF2"></span><span class="sw" style="background:#8FA9B8" title="#8FA9B8"></span><span class="sw" style="background:#D9A05B" title="#D9A05B"></span><span class="sw" style="background:#EACBA5" title="#EACBA5"></span><span class="sw" style="background:#878C90" title="#878C90"></span></div>
+        <p class="meta">type-only-drift · procedural, remotion, hyperframes · 78 bpm · sparse</p>
+        <div class="tags"><span class="tag">type</span><span class="tag">minimal</span><span class="tag">depth</span></div>
+      </div>
+    </article>
+</main>
+<footer>Generated 2026-12-01 22:29 UTC by <code>core/aiof/styles/gallery.py</code>. Previews are 960×540 PNG rendered locally with Pillow; no network, no API, no cost.</footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];
+const search=document.getElementById('q');
+const chips=[...document.querySelectorAll('[data-cat]')];
+const count=document.getElementById('count');
+let cat='all';
+function apply(){
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  for(const card of cards){
+    const hay=card.dataset.text;
+    const okCat=cat==='all'||card.dataset.category===cat;
+    const okQ=!q||hay.includes(q);
+    const ok=okCat&&okQ;
+    card.hidden=!ok;
+    if(ok)shown++;
+  }
+  count.textContent=shown+' of '+cards.length+' styles';
+}
+for(const chip of chips){
+  chip.addEventListener('click',()=>{
+    cat=chip.dataset.cat;
+    for(const other of chips)other.setAttribute('aria-pressed',String(other===chip));
+    apply();
+  });
+}
+search.addEventListener('input',apply);
+apply();
+</script>
+</body>
+</html>

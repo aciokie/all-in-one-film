@@ -1,0 +1,88 @@
+{
+  "id": "scatter-field",
+  "name": "Scatter Field",
+  "version": 1,
+  "category": "dataviz",
+  "tags": [
+    "scatter",
+    "cluster",
+    "points"
+  ],
+  "summary": "Thousands of points, one highlighted cluster, soft depth.",
+  "best_for": [
+    "research story",
+    "correlation"
+  ],
+  "palette": {
+    "background": "#111318",
+    "ink": "#E9EDF2",
+    "primary": "#8E6BD8",
+    "accent": "#4ED9C4",
+    "highlight": "#9EEADF",
+    "muted": "#888B90"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.1
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.6,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "dataviz-scatter"
+  },
+  "audio": {
+    "mood": "exploratory",
+    "bpm": 96,
+    "instruments": [
+      "clicks",
+      "marimba",
+      "bass"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Scatter Field",
+    "subhead": "Thousands of points, one highlighted cluster, soft depth.",
+    "motif": "scatter"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

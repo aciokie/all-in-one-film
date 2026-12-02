@@ -1,0 +1,54 @@
+{
+  "brief": "a bright rubber-hose cartoon about a dancing teapot, cheerful and energetic",
+  "style_id": "rubber-hose",
+  "preset": "draft",
+  "duration_seconds": 6.0,
+  "final_path": "D:\\New folder (2)\\all-in-one-film\\demo\\demo-final.mp4",
+  "ffprobe": {
+    "duration": 6.0,
+    "size_bytes": 4828643,
+    "bit_rate": 6438190,
+    "streams": 2,
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "15/1",
+      "duration": "6.000000"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "duration": "5.990748"
+    }
+  },
+  "loudness_lufs": -15.1,
+  "audio_not_silent": true,
+  "narration_has_content": true,
+  "qa_passed": true,
+  "qa_issues": [],
+  "engine_stages": [
+    "intelligence",
+    "style_selection",
+    "hardware",
+    "policy",
+    "scene_plan",
+    "narration",
+    "music",
+    "sfx",
+    "audio_mix",
+    "subtitles",
+    "render",
+    "qa"
+  ],
+  "engine_notes": [],
+  "assets": {
+    "narration": "D:\\New folder (2)\\all-in-one-film\\projects\\a-bright-rubber-hose-cartoon-about-a-dancing-teapot-cheerful-and-energetic\\audio\\narration.wav",
+    "music": "D:\\New folder (2)\\all-in-one-film\\projects\\a-bright-rubber-hose-cartoon-about-a-dancing-teapot-cheerful-and-energetic\\audio\\music.wav",
+    "sound_effects": "D:\\New folder (2)\\all-in-one-film\\projects\\a-bright-rubber-hose-cartoon-about-a-dancing-teapot-cheerful-and-energetic\\audio\\sound-effects.wav",
+    "final_mix": "D:\\New folder (2)\\all-in-one-film\\projects\\a-bright-rubber-hose-cartoon-about-a-dancing-teapot-cheerful-and-energetic\\audio\\final-mix.wav",
+    "subtitles": "D:\\New folder (2)\\all-in-one-film\\projects\\a-bright-rubber-hose-cartoon-about-a-dancing-teapot-cheerful-and-energetic\\audio\\subtitles.srt"
+  }
+}

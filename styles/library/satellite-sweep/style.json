@@ -1,0 +1,88 @@
+{
+  "id": "satellite-sweep",
+  "name": "Satellite Sweep",
+  "version": 1,
+  "category": "map",
+  "tags": [
+    "satellite",
+    "imagery",
+    "scan"
+  ],
+  "summary": "Satellite imagery scanning across terrain with grid overlays.",
+  "best_for": [
+    "environmental monitoring",
+    "geopolitics"
+  ],
+  "palette": {
+    "background": "#0B1A16",
+    "ink": "#DFE9E2",
+    "primary": "#4F8F6A",
+    "accent": "#E8A33D",
+    "highlight": "#F2CC94",
+    "muted": "#808C86"
+  },
+  "texture": {
+    "kind": "noise",
+    "strength": 0.25,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "wipe",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.45,
+    "margin": 0.06,
+    "border": 0.01
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "map-grid"
+  },
+  "audio": {
+    "mood": "watchful",
+    "bpm": 86,
+    "instruments": [
+      "pulse",
+      "strings",
+      "ticks"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Satellite Sweep",
+    "subhead": "Satellite imagery scanning across terrain with grid overlays.",
+    "motif": "grid"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

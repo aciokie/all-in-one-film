@@ -1,0 +1,86 @@
+{
+  "id": "oil-harbor",
+  "name": "Oil Harbor",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "oil",
+    "harbour",
+    "texture"
+  ],
+  "summary": "Thick oil impasto: harbour blues, ochre docks, palette-knife light.",
+  "best_for": [
+    "maritime story",
+    "art-led film"
+  ],
+  "palette": {
+    "background": "#1B2A36",
+    "ink": "#EFE6D2",
+    "primary": "#3F6C86",
+    "accent": "#D9A05B",
+    "highlight": "#EACBA5",
+    "muted": "#90918C"
+  },
+  "texture": {
+    "kind": "canvas",
+    "strength": 0.65,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-waves"
+  },
+  "audio": {
+    "mood": "saltlit",
+    "bpm": 66,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Oil Harbor",
+    "subhead": "Thick oil impasto: harbour blues, ochre docks, palette-knife light.",
+    "motif": "waves"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

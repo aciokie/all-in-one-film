@@ -1,0 +1,89 @@
+{
+  "id": "kinetic-stack",
+  "name": "Kinetic Stack",
+  "version": 1,
+  "category": "motion-graphics",
+  "tags": [
+    "kinetic type",
+    "beat",
+    "stack"
+  ],
+  "summary": "Stacked words snapping into place, one idea per beat.",
+  "best_for": [
+    "manifesto",
+    "social hook"
+  ],
+  "palette": {
+    "background": "#0F0F12",
+    "ink": "#F7F7F2",
+    "primary": "#4ED9C4",
+    "accent": "#F2C14E",
+    "highlight": "#F8DD9E",
+    "muted": "#8F8F8D"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.2
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.55,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "hyperframes",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "motion-graphics-stripes"
+  },
+  "audio": {
+    "mood": "driving",
+    "bpm": 124,
+    "instruments": [
+      "synth bass",
+      "clicks",
+      "pads"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Kinetic Stack",
+    "subhead": "Stacked words snapping into place, one idea per beat.",
+    "motif": "stripes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

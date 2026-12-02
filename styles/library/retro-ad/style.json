@@ -1,0 +1,88 @@
+{
+  "id": "retro-ad",
+  "name": "Retro Ad",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "retro",
+    "advertising",
+    "midcentury"
+  ],
+  "summary": "Mid-century advertising: flat shapes, limited ink, confident slogan.",
+  "best_for": [
+    "brand story",
+    "retro spoof"
+  ],
+  "palette": {
+    "background": "#EFE3C8",
+    "ink": "#24303A",
+    "primary": "#D24B3E",
+    "accent": "#2E7C8C",
+    "highlight": "#8CB7C0",
+    "muted": "#7F817A"
+  },
+  "texture": {
+    "kind": "halftone",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-rays"
+  },
+  "audio": {
+    "mood": "optimistic",
+    "bpm": 108,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Retro Ad",
+    "subhead": "Mid-century advertising: flat shapes, limited ink, confident slogan.",
+    "motif": "rays"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

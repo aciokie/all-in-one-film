@@ -1,0 +1,89 @@
+{
+  "id": "tabletop-diorama",
+  "name": "Tabletop Diorama",
+  "version": 1,
+  "category": "miniature",
+  "tags": [
+    "diorama",
+    "table",
+    "model"
+  ],
+  "summary": "A diorama on a wooden table with studio light and visible craft.",
+  "best_for": [
+    "concept story",
+    "history scene"
+  ],
+  "palette": {
+    "background": "#D9C4A5",
+    "ink": "#2A241D",
+    "primary": "#B5653C",
+    "accent": "#4F7A63",
+    "highlight": "#9EB6A9",
+    "muted": "#796C5A"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.95
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "miniature-arch"
+  },
+  "audio": {
+    "mood": "crafted",
+    "bpm": 86,
+    "instruments": [
+      "music box",
+      "celesta",
+      "pizzicato"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Tabletop Diorama",
+    "subhead": "A diorama on a wooden table with studio light and visible craft.",
+    "motif": "arch"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "botanical-plate",
+  "name": "Botanical Plate",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "botanical",
+    "science",
+    "plate"
+  ],
+  "summary": "Scientific botanical plate: fine hatching, Latin labels, aged cream.",
+  "best_for": [
+    "plant science",
+    "natural history"
+  ],
+  "palette": {
+    "background": "#F4EEDC",
+    "ink": "#2B3327",
+    "primary": "#4F6B3A",
+    "accent": "#8E6B4A",
+    "highlight": "#C1AE9B",
+    "muted": "#858778"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.45,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-contour"
+  },
+  "audio": {
+    "mood": "exact",
+    "bpm": 64,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Botanical Plate",
+    "subhead": "Scientific botanical plate: fine hatching, Latin labels, aged cream.",
+    "motif": "contour"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

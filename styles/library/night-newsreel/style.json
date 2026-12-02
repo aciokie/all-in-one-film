@@ -1,0 +1,87 @@
+{
+  "id": "night-newsreel",
+  "name": "Night Newsreel",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "newsreel",
+    "mono",
+    "flicker"
+  ],
+  "summary": "Monochrome newsreel with hard titles and projector flicker.",
+  "best_for": [
+    "news recap",
+    "retro report"
+  ],
+  "palette": {
+    "background": "#0B0B0C",
+    "ink": "#F4F4F0",
+    "primary": "#B9B9B2",
+    "accent": "#E0C36A",
+    "highlight": "#EEDEAD",
+    "muted": "#8B8B89"
+  },
+  "texture": {
+    "kind": "scanline",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "newsreel"
+  },
+  "audio": {
+    "mood": "urgent",
+    "bpm": 84,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Night Newsreel",
+    "subhead": "Monochrome newsreel with hard titles and projector flicker.",
+    "motif": "stripes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

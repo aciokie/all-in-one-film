@@ -1,0 +1,89 @@
+{
+  "id": "tilt-shift-town",
+  "name": "Tilt Shift Town",
+  "version": 1,
+  "category": "miniature",
+  "tags": [
+    "tiltshift",
+    "town",
+    "miniature"
+  ],
+  "summary": "A real town shrunk by tilt-shift focus and saturated colour.",
+  "best_for": [
+    "city story",
+    "whimsical explainer"
+  ],
+  "palette": {
+    "background": "#C7D9E2",
+    "ink": "#2A2E33",
+    "primary": "#D98C4A",
+    "accent": "#5C8F6A",
+    "highlight": "#A5C1AD",
+    "muted": "#717B82"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 8.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.95
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "miniature-skyline"
+  },
+  "audio": {
+    "mood": "toylike",
+    "bpm": 90,
+    "instruments": [
+      "music box",
+      "celesta",
+      "pizzicato"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Tilt Shift Town",
+    "subhead": "A real town shrunk by tilt-shift focus and saturated colour.",
+    "motif": "skyline"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "cold-open-archival",
+  "name": "Cold Open Archival",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "dossier",
+    "cold-open",
+    "navy"
+  ],
+  "summary": "Navy cold open, white dossier type, one decisive red stamp.",
+  "best_for": [
+    "investigation",
+    "cold open"
+  ],
+  "palette": {
+    "background": "#0E1A26",
+    "ink": "#F2F4F5",
+    "primary": "#2E6E8E",
+    "accent": "#C8442E",
+    "highlight": "#E1988C",
+    "muted": "#8B9298"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.28,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-blueprint"
+  },
+  "audio": {
+    "mood": "deliberate",
+    "bpm": 80,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Cold Open Archival",
+    "subhead": "Navy cold open, white dossier type, one decisive red stamp.",
+    "motif": "blueprint"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

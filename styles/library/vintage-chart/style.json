@@ -1,0 +1,88 @@
+{
+  "id": "vintage-chart",
+  "name": "Vintage Chart",
+  "version": 1,
+  "category": "map",
+  "tags": [
+    "vintage",
+    "chart",
+    "exploration"
+  ],
+  "summary": "Hand-coloured vintage chart with sea monsters in the margin.",
+  "best_for": [
+    "age of exploration",
+    "myth"
+  ],
+  "palette": {
+    "background": "#E8D9B8",
+    "ink": "#2B2118",
+    "primary": "#8C3B2A",
+    "accent": "#3F5F7A",
+    "highlight": "#95A7B6",
+    "muted": "#807460"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.6,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "wipe",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.45,
+    "margin": 0.06,
+    "border": 0.01
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "map-stars"
+  },
+  "audio": {
+    "mood": "romantic",
+    "bpm": 60,
+    "instruments": [
+      "pulse",
+      "strings",
+      "ticks"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Vintage Chart",
+    "subhead": "Hand-coloured vintage chart with sea monsters in the margin.",
+    "motif": "stars"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "rubber-hose",
+  "name": "Rubber Hose",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "1930s",
+    "rubberhose",
+    "dance"
+  ],
+  "summary": "1930s rubber-hose limbs, pie-cut eyes, dancing on a beat.",
+  "best_for": [
+    "music video",
+    "retro comedy"
+  ],
+  "palette": {
+    "background": "#EDE6D6",
+    "ink": "#141414",
+    "primary": "#141414",
+    "accent": "#C0392B",
+    "highlight": "#DC928A",
+    "muted": "#76726B"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-rings"
+  },
+  "audio": {
+    "mood": "zany",
+    "bpm": 118,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Rubber Hose",
+    "subhead": "1930s rubber-hose limbs, pie-cut eyes, dancing on a beat.",
+    "motif": "rings"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

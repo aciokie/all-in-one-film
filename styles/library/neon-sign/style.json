@@ -1,0 +1,89 @@
+{
+  "id": "neon-sign",
+  "name": "Neon Sign",
+  "version": 1,
+  "category": "typography",
+  "tags": [
+    "neon",
+    "sign",
+    "glow"
+  ],
+  "summary": "Bent neon lettering glowing against wet brick.",
+  "best_for": [
+    "nightlife",
+    "music promo"
+  ],
+  "palette": {
+    "background": "#120B10",
+    "ink": "#FDEFF4",
+    "primary": "#F23C8F",
+    "accent": "#38D6E0",
+    "highlight": "#92E8EE",
+    "muted": "#93888D"
+  },
+  "texture": {
+    "kind": "bloom",
+    "strength": 0.7,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "slide-left",
+    "camera": "drift",
+    "transition": "cut",
+    "tempo": 1.3
+  },
+  "composition": {
+    "layout": "centered",
+    "density": 0.3,
+    "margin": 0.1,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "typography-typeonly"
+  },
+  "audio": {
+    "mood": "nocturnal",
+    "bpm": 114,
+    "instruments": [
+      "sub bass",
+      "hi-hat",
+      "typing"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Neon Sign",
+    "subhead": "Bent neon lettering glowing against wet brick.",
+    "motif": "typeonly"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

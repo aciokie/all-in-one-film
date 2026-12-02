@@ -1,0 +1,88 @@
+{
+  "id": "orbital-mechanics",
+  "name": "Orbital Mechanics",
+  "version": 1,
+  "category": "scientific",
+  "tags": [
+    "physics",
+    "orbit",
+    "space"
+  ],
+  "summary": "Orbits traced in thin arcs around a bright mass.",
+  "best_for": [
+    "physics explainer",
+    "space science"
+  ],
+  "palette": {
+    "background": "#070B12",
+    "ink": "#DCE6F2",
+    "primary": "#4C8FD9",
+    "accent": "#E8A33D",
+    "highlight": "#F2CC94",
+    "muted": "#7C838D"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "scientific-orbit"
+  },
+  "audio": {
+    "mood": "cosmic",
+    "bpm": 70,
+    "instruments": [
+      "drone",
+      "glass",
+      "ticks"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Orbital Mechanics",
+    "subhead": "Orbits traced in thin arcs around a bright mass.",
+    "motif": "orbit"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

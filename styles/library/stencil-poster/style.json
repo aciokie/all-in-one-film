@@ -1,0 +1,88 @@
+{
+  "id": "stencil-poster",
+  "name": "Stencil Poster",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "stencil",
+    "poster",
+    "print"
+  ],
+  "summary": "Screenprint stencil: two inks, slight misregistration, bold silhouette.",
+  "best_for": [
+    "campaign",
+    "history of dissent"
+  ],
+  "palette": {
+    "background": "#E8DCC8",
+    "ink": "#171717",
+    "primary": "#C63C2F",
+    "accent": "#2C6E63",
+    "highlight": "#8BAFA9",
+    "muted": "#757067"
+  },
+  "texture": {
+    "kind": "riso",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-blocks"
+  },
+  "audio": {
+    "mood": "protest",
+    "bpm": 96,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Stencil Poster",
+    "subhead": "Screenprint stencil: two inks, slight misregistration, bold silhouette.",
+    "motif": "blocks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

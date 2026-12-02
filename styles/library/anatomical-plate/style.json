@@ -1,0 +1,88 @@
+{
+  "id": "anatomical-plate",
+  "name": "Anatomical Plate",
+  "version": 1,
+  "category": "scientific",
+  "tags": [
+    "anatomy",
+    "engraving",
+    "medicine"
+  ],
+  "summary": "Engraved anatomy plate: fine line, sepia paper, numbered parts.",
+  "best_for": [
+    "medical explainer",
+    "history of science"
+  ],
+  "palette": {
+    "background": "#EFE4CC",
+    "ink": "#221C15",
+    "primary": "#7A4A32",
+    "accent": "#3F5F6B",
+    "highlight": "#95A7AE",
+    "muted": "#7E7667"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "scientific-contour"
+  },
+  "audio": {
+    "mood": "studious",
+    "bpm": 64,
+    "instruments": [
+      "drone",
+      "glass",
+      "ticks"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Anatomical Plate",
+    "subhead": "Engraved anatomy plate: fine line, sepia paper, numbered parts.",
+    "motif": "contour"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

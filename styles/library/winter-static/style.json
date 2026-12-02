@@ -1,0 +1,90 @@
+{
+  "id": "winter-static",
+  "name": "Winter Static",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "snow",
+    "cold",
+    "quiet"
+  ],
+  "summary": "Snow-white drama with blue shadow and held breath.",
+  "best_for": [
+    "winter story",
+    "quiet drama"
+  ],
+  "palette": {
+    "background": "#EEF2F6",
+    "ink": "#1B2733",
+    "primary": "#7DA0BE",
+    "accent": "#C9D9E6",
+    "highlight": "#E1EAF1",
+    "muted": "#7A828B"
+  },
+  "texture": {
+    "kind": "frost",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "footage",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "cinematic-peaks"
+  },
+  "audio": {
+    "mood": "still",
+    "bpm": 62,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Winter Static",
+    "subhead": "Snow-white drama with blue shadow and held breath.",
+    "motif": "peaks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

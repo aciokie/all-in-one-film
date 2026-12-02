@@ -1,0 +1,88 @@
+{
+  "id": "paper-cut-scene",
+  "name": "Paper Cut Scene",
+  "version": 1,
+  "category": "illustration",
+  "tags": [
+    "paper",
+    "layers",
+    "craft"
+  ],
+  "summary": "Layered paper cut-outs with soft drop shadows and deep stacks.",
+  "best_for": [
+    "storybook",
+    "craft explainer"
+  ],
+  "palette": {
+    "background": "#F5EDE0",
+    "ink": "#22201E",
+    "primary": "#3E6B7A",
+    "accent": "#D98C4A",
+    "highlight": "#EAC09B",
+    "muted": "#817C75"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.35,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "slide-up",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "illustration-peaks"
+  },
+  "audio": {
+    "mood": "crafted",
+    "bpm": 74,
+    "instruments": [
+      "nylon guitar",
+      "celesta",
+      "strings"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Paper Cut Scene",
+    "subhead": "Layered paper cut-outs with soft drop shadows and deep stacks.",
+    "motif": "peaks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

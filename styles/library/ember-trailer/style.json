@@ -1,0 +1,91 @@
+{
+  "id": "ember-trailer",
+  "name": "Ember Trailer",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "trailer",
+    "epic",
+    "fire"
+  ],
+  "summary": "Black trailer frame, ember orange, smoke and a hard push-in.",
+  "best_for": [
+    "trailer",
+    "teaser",
+    "launch film"
+  ],
+  "palette": {
+    "background": "#080706",
+    "ink": "#F6F0E8",
+    "primary": "#E2571E",
+    "accent": "#F0A34A",
+    "highlight": "#F7CC9B",
+    "muted": "#8B8782"
+  },
+  "texture": {
+    "kind": "bloom",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 900,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "footage",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "trailer-ember"
+  },
+  "audio": {
+    "mood": "epic",
+    "bpm": 60,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Ember Trailer",
+    "subhead": "Black trailer frame, ember orange, smoke and a hard push-in.",
+    "motif": "horizon"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

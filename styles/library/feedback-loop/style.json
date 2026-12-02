@@ -1,0 +1,89 @@
+{
+  "id": "feedback-loop",
+  "name": "Feedback Loop",
+  "version": 1,
+  "category": "experimental",
+  "tags": [
+    "feedback",
+    "tunnel",
+    "crt"
+  ],
+  "summary": "Camera pointed at its own output until a tunnel forms.",
+  "best_for": [
+    "abstract intro",
+    "psychology"
+  ],
+  "palette": {
+    "background": "#05070A",
+    "ink": "#E8F0F2",
+    "primary": "#4ED9C4",
+    "accent": "#8E6BD8",
+    "highlight": "#C1AEEA",
+    "muted": "#82878A"
+  },
+  "texture": {
+    "kind": "crt",
+    "strength": 0.6,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "lower",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "step",
+    "entrance": "wipe",
+    "camera": "handheld",
+    "transition": "flash",
+    "tempo": 1.4
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.6,
+    "margin": 0.04,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "glitch",
+      "grain"
+    ],
+    "scene_preset": "experimental-tunnel"
+  },
+  "audio": {
+    "mood": "recursive",
+    "bpm": 90,
+    "instruments": [
+      "broken synth",
+      "tape",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Feedback Loop",
+    "subhead": "Camera pointed at its own output until a tunnel forms.",
+    "motif": "tunnel"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

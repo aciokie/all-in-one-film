@@ -1,0 +1,87 @@
+{
+  "id": "city-ledger",
+  "name": "City Ledger",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "city",
+    "urban",
+    "grid"
+  ],
+  "summary": "Urban documentary in slate and taxi yellow, built from columns and grids.",
+  "best_for": [
+    "urban documentary",
+    "civic explainer"
+  ],
+  "palette": {
+    "background": "#1D2226",
+    "ink": "#EDEDE6",
+    "primary": "#C9A227",
+    "accent": "#5E8AA8",
+    "highlight": "#A6BFCF",
+    "muted": "#8F9290"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-grid"
+  },
+  "audio": {
+    "mood": "restless",
+    "bpm": 96,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "City Ledger",
+    "subhead": "Urban documentary in slate and taxi yellow, built from columns and grids.",
+    "motif": "grid"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

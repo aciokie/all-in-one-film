@@ -1,0 +1,81 @@
+# All in One Film - free-first provider policy
+#
+# This file is DATA. The rule lives in code (core/aiof/providers/freefirst.py),
+# which refuses to select anything in the `paid` list unless the caller passes
+# an explicit, logged override. Adding a provider here never enables spending.
+version: 1
+default_policy: free_only
+
+# Providers that run on this machine with no account, no key and no network.
+free_local:
+  - id: ffmpeg
+    capability: ["encode", "mix", "trim", "concat", "footage", "subtitle_burn"]
+    note: Bundled requirement; CPU rendering.
+  - id: procedural_cpu
+    capability: ["motion_graphics", "typography", "2d_animation", "cartoon", "data_viz"]
+    note: Pillow/NumPy renderer in this repository; no downloads.
+  - id: procedural_audio
+    capability: ["music", "sfx"]
+    note: Original score and sound effects synthesized from oscillators in this repo.
+  - id: piper
+    capability: ["tts"]
+    install: pip install piper-tts
+    note: Offline neural TTS when installed; the model file is a one-time download.
+  - id: kokoro
+    capability: ["tts"]
+    install: pip install kokoro soundfile
+    note: Offline neural TTS used by the Lemo-Opuscar toolkit design; optional.
+  - id: remotion
+    capability: ["compose", "react", "caption_burn"]
+    note: Local Node renderer already vendored in remotion-composer/.
+  - id: threejs
+    capability: ["3d", "cartoon", "webgl"]
+    note: Local WebGL renderer via Remotion; needs Node packages installed.
+  - id: hyperframes
+    capability: ["compose", "html", "gsap"]
+    note: Local HTML/GSAP runtime via npx.
+  - id: pexels
+    capability: ["stock_footage", "stock_image"]
+    requires_key: PEXELS_API_KEY
+    note: Free API key, no payment; footage is free to use under the Pexels licence.
+  - id: pixabay
+    capability: ["stock_footage", "stock_image", "music"]
+    requires_key: PIXABAY_API_KEY
+    note: Free API key, no payment; content under the Pixabay licence.
+  - id: wikimedia
+    capability: ["stock_image", "archive_footage"]
+    note: No key. Public-domain and CC-licensed archive material; check each file's licence.
+  - id: freesound
+    capability: ["sfx"]
+    requires_key: FREESOUND_API_KEY
+    note: Free account; individual samples carry their own licence.
+
+# Anything here is never auto-selected. It may only be used after the principal
+# explicitly names it for a production, and the decision is written to the
+# project's decision log.
+paid:
+  - id: openai
+  - id: elevenlabs
+  - id: google_veo
+  - id: google_imagen
+  - id: runway
+  - id: kling
+  - id: minimax
+  - id: pika
+  - id: luma
+  - id: higgsfield
+  - id: heygen
+  - id: fal
+  - id: replicate
+  - id: atlas
+  - id: comfyui_cloud
+  - id: seedance
+  - id: sora
+
+# Generation settings the engine must honour.
+rules:
+  allow_paid_by_default: false
+  require_explicit_override: true
+  max_automatic_spend_usd: 0
+  announce_cost_before_generation: true
+  prefer_local_when_equivalent: true

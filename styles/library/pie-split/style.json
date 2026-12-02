@@ -1,0 +1,88 @@
+{
+  "id": "pie-split",
+  "name": "Pie Split",
+  "version": 1,
+  "category": "dataviz",
+  "tags": [
+    "donut",
+    "share",
+    "parts"
+  ],
+  "summary": "Donut segments opening like a shutter on one share.",
+  "best_for": [
+    "share of total",
+    "budget story"
+  ],
+  "palette": {
+    "background": "#F4F1E8",
+    "ink": "#20201D",
+    "primary": "#D97742",
+    "accent": "#3F6B7A",
+    "highlight": "#95AEB6",
+    "muted": "#7F7E78"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.1
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.6,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "dataviz-rings"
+  },
+  "audio": {
+    "mood": "clear",
+    "bpm": 104,
+    "instruments": [
+      "clicks",
+      "marimba",
+      "bass"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Pie Split",
+    "subhead": "Donut segments opening like a shutter on one share.",
+    "motif": "rings"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

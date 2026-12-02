@@ -1,0 +1,91 @@
+{
+  "id": "pixel-quest",
+  "name": "Pixel Quest",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "pixel",
+    "retro game",
+    "tiles"
+  ],
+  "summary": "16-bit pixel adventure: limited palette, hard edges, tile world.",
+  "best_for": [
+    "game story",
+    "retro explainer"
+  ],
+  "palette": {
+    "background": "#1B1B2F",
+    "ink": "#F4F4E8",
+    "primary": "#F2A03D",
+    "accent": "#4FA3A5",
+    "highlight": "#9ECCCE",
+    "muted": "#929295"
+  },
+  "texture": {
+    "kind": "dither",
+    "strength": 0.7,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-stairs"
+  },
+  "audio": {
+    "mood": "adventurous",
+    "bpm": 120,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Pixel Quest",
+    "subhead": "16-bit pixel adventure: limited palette, hard edges, tile world.",
+    "motif": "stairs"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "frontline-radio",
+  "name": "Frontline Radio",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "war",
+    "radio",
+    "signal"
+  ],
+  "summary": "Olive dispatch, red alerts and a radio-tower silhouette.",
+  "best_for": [
+    "conflict history",
+    "dispatch story"
+  ],
+  "palette": {
+    "background": "#22241A",
+    "ink": "#EAE6D6",
+    "primary": "#7C8A4A",
+    "accent": "#C0392B",
+    "highlight": "#DC928A",
+    "muted": "#908F81"
+  },
+  "texture": {
+    "kind": "scanline",
+    "strength": 0.45,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-rays"
+  },
+  "audio": {
+    "mood": "tense",
+    "bpm": 100,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Frontline Radio",
+    "subhead": "Olive dispatch, red alerts and a radio-tower silhouette.",
+    "motif": "rays"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

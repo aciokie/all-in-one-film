@@ -1,0 +1,87 @@
+{
+  "id": "pastel-dawn",
+  "name": "Pastel Dawn",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "pastel",
+    "dawn",
+    "soft"
+  ],
+  "summary": "Soft pastel dawn: peach, lavender and a low blurred sun.",
+  "best_for": [
+    "wellness",
+    "children",
+    "calm"
+  ],
+  "palette": {
+    "background": "#F3E6EF",
+    "ink": "#3B3040",
+    "primary": "#E39AA8",
+    "accent": "#8E7CC3",
+    "highlight": "#C1B7DE",
+    "muted": "#8E828F"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 400,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-sun"
+  },
+  "audio": {
+    "mood": "tender",
+    "bpm": 60,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Pastel Dawn",
+    "subhead": "Soft pastel dawn: peach, lavender and a low blurred sun.",
+    "motif": "sun"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

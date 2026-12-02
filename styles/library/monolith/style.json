@@ -1,0 +1,90 @@
+{
+  "id": "monolith",
+  "name": "Monolith",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "scifi",
+    "minimal",
+    "monolith"
+  ],
+  "summary": "Hard sci-fi minimalism: black field, white slab, one red line.",
+  "best_for": [
+    "sci-fi concept",
+    "architecture film"
+  ],
+  "palette": {
+    "background": "#050506",
+    "ink": "#F4F4F4",
+    "primary": "#B8BCC2",
+    "accent": "#D8232A",
+    "highlight": "#EA868A",
+    "muted": "#888889"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "footage",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "cinematic-blocks"
+  },
+  "audio": {
+    "mood": "severe",
+    "bpm": 54,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Monolith",
+    "subhead": "Hard sci-fi minimalism: black field, white slab, one red line.",
+    "motif": "blocks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

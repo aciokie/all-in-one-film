@@ -1,0 +1,89 @@
+{
+  "id": "signal-bars",
+  "name": "Signal Bars",
+  "version": 1,
+  "category": "motion-graphics",
+  "tags": [
+    "audio",
+    "bars",
+    "data"
+  ],
+  "summary": "Equaliser bars and waveforms driving the frame.",
+  "best_for": [
+    "music visual",
+    "metrics story"
+  ],
+  "palette": {
+    "background": "#0D1117",
+    "ink": "#E6EDF3",
+    "primary": "#3FB950",
+    "accent": "#58A6FF",
+    "highlight": "#A3CEFF",
+    "muted": "#848A90"
+  },
+  "texture": {
+    "kind": "scanline",
+    "strength": 0.2,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.2
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.55,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "motion-graphics-waves"
+  },
+  "audio": {
+    "mood": "pulsing",
+    "bpm": 128,
+    "instruments": [
+      "synth bass",
+      "clicks",
+      "pads"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Signal Bars",
+    "subhead": "Equaliser bars and waveforms driving the frame.",
+    "motif": "waves"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

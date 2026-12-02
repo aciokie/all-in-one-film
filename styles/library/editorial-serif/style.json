@@ -1,0 +1,89 @@
+{
+  "id": "editorial-serif",
+  "name": "Editorial Serif",
+  "version": 1,
+  "category": "typography",
+  "tags": [
+    "magazine",
+    "serif",
+    "editorial"
+  ],
+  "summary": "Magazine spread: high-contrast serif, drop caps, generous leading.",
+  "best_for": [
+    "essay film",
+    "interview"
+  ],
+  "palette": {
+    "background": "#FBF7EF",
+    "ink": "#1D1C1A",
+    "primary": "#8C2F26",
+    "accent": "#3B5A6B",
+    "highlight": "#93A4AE",
+    "muted": "#817F7A"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "slide-left",
+    "camera": "drift",
+    "transition": "cut",
+    "tempo": 1.3
+  },
+  "composition": {
+    "layout": "centered",
+    "density": 0.3,
+    "margin": 0.1,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "typography-typeonly"
+  },
+  "audio": {
+    "mood": "considered",
+    "bpm": 72,
+    "instruments": [
+      "sub bass",
+      "hi-hat",
+      "typing"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Editorial Serif",
+    "subhead": "Magazine spread: high-contrast serif, drop caps, generous leading.",
+    "motif": "typeonly"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "treemap-city",
+  "name": "Treemap City",
+  "version": 1,
+  "category": "dataviz",
+  "tags": [
+    "treemap",
+    "city",
+    "hierarchy"
+  ],
+  "summary": "A treemap drawn as a city seen from above.",
+  "best_for": [
+    "market map",
+    "budget breakdown"
+  ],
+  "palette": {
+    "background": "#E9EDF0",
+    "ink": "#1B2126",
+    "primary": "#2F8F83",
+    "accent": "#E8A33D",
+    "highlight": "#F2CC94",
+    "muted": "#787D81"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.1
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.6,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "dataviz-blocks"
+  },
+  "audio": {
+    "mood": "structural",
+    "bpm": 90,
+    "instruments": [
+      "clicks",
+      "marimba",
+      "bass"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Treemap City",
+    "subhead": "A treemap drawn as a city seen from above.",
+    "motif": "blocks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

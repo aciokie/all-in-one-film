@@ -1,0 +1,88 @@
+{
+  "id": "bar-ledger",
+  "name": "Bar Ledger",
+  "version": 1,
+  "category": "dataviz",
+  "tags": [
+    "bars",
+    "chart",
+    "clean"
+  ],
+  "summary": "Clean bars on ruled paper with a single accent for the outlier.",
+  "best_for": [
+    "data story",
+    "report summary"
+  ],
+  "palette": {
+    "background": "#F7F4EC",
+    "ink": "#1C1C1C",
+    "primary": "#2A6FA8",
+    "accent": "#D93A2B",
+    "highlight": "#EA938A",
+    "muted": "#7F7D7A"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.1
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.6,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "dataviz-stripes"
+  },
+  "audio": {
+    "mood": "factual",
+    "bpm": 108,
+    "instruments": [
+      "clicks",
+      "marimba",
+      "bass"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Bar Ledger",
+    "subhead": "Clean bars on ruled paper with a single accent for the outlier.",
+    "motif": "stripes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

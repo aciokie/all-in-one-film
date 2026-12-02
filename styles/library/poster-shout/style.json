@@ -1,0 +1,89 @@
+{
+  "id": "poster-shout",
+  "name": "Poster Shout",
+  "version": 1,
+  "category": "typography",
+  "tags": [
+    "poster",
+    "loud",
+    "big type"
+  ],
+  "summary": "One enormous word per frame, cropped and unmissable.",
+  "best_for": [
+    "launch",
+    "social ad"
+  ],
+  "palette": {
+    "background": "#E8462C",
+    "ink": "#111111",
+    "primary": "#F6E9D8",
+    "accent": "#111111",
+    "highlight": "#7C7C7C",
+    "muted": "#72291D"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 900,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "slide-left",
+    "camera": "drift",
+    "transition": "cut",
+    "tempo": 1.3
+  },
+  "composition": {
+    "layout": "centered",
+    "density": 0.3,
+    "margin": 0.1,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "typography-typeonly"
+  },
+  "audio": {
+    "mood": "loud",
+    "bpm": 132,
+    "instruments": [
+      "sub bass",
+      "hi-hat",
+      "typing"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Poster Shout",
+    "subhead": "One enormous word per frame, cropped and unmissable.",
+    "motif": "typeonly"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

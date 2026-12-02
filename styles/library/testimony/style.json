@@ -1,0 +1,87 @@
+{
+  "id": "testimony",
+  "name": "Testimony",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "interview",
+    "portrait",
+    "warm"
+  ],
+  "summary": "Charcoal interview frames lit by one amber lamp.",
+  "best_for": [
+    "interview-led film",
+    "oral history"
+  ],
+  "palette": {
+    "background": "#191715",
+    "ink": "#EDE6DC",
+    "primary": "#A65E3A",
+    "accent": "#E0A458",
+    "highlight": "#EECDA3",
+    "muted": "#8E8982"
+  },
+  "texture": {
+    "kind": "noise",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-window"
+  },
+  "audio": {
+    "mood": "intimate",
+    "bpm": 70,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Testimony",
+    "subhead": "Charcoal interview frames lit by one amber lamp.",
+    "motif": "window"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

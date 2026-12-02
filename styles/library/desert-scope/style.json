@@ -1,0 +1,90 @@
+{
+  "id": "desert-scope",
+  "name": "Desert Scope",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "desert",
+    "western",
+    "wide"
+  ],
+  "summary": "Anamorphic desert: bleached sand, deep shade, one long horizon.",
+  "best_for": [
+    "western",
+    "travel film"
+  ],
+  "palette": {
+    "background": "#D9B37D",
+    "ink": "#2A1F18",
+    "primary": "#9C5B32",
+    "accent": "#F2D7A6",
+    "highlight": "#F8E9CE",
+    "muted": "#796245"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "footage",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "cinematic-dunes"
+  },
+  "audio": {
+    "mood": "austere",
+    "bpm": 58,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Desert Scope",
+    "subhead": "Anamorphic desert: bleached sand, deep shade, one long horizon.",
+    "motif": "dunes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "flow-field",
+  "name": "Flow Field",
+  "version": 1,
+  "category": "simulation",
+  "tags": [
+    "flow",
+    "particles",
+    "field"
+  ],
+  "summary": "Thousands of particles following a hidden vector field.",
+  "best_for": [
+    "systems explainer",
+    "abstract ident"
+  ],
+  "palette": {
+    "background": "#0B0F14",
+    "ink": "#E6EDF3",
+    "primary": "#4ED9C4",
+    "accent": "#8E6BD8",
+    "highlight": "#C1AEEA",
+    "muted": "#83898F"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 400,
+    "tracking_em": 0.0,
+    "case": "lower",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "none",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "simulation-flow"
+  },
+  "audio": {
+    "mood": "emergent",
+    "bpm": 94,
+    "instruments": [
+      "drone",
+      "pulse",
+      "noise"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Flow Field",
+    "subhead": "Thousands of particles following a hidden vector field.",
+    "motif": "flow"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "bean-town",
+  "name": "Bean Town",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "cartoon",
+    "3d",
+    "town",
+    "story"
+  ],
+  "summary": "Hand-inked bean characters walking a painted 3D town with real depth.",
+  "best_for": [
+    "animated story short",
+    "explainer with characters"
+  ],
+  "palette": {
+    "background": "#8FC3E8",
+    "ink": "#241726",
+    "primary": "#E8734A",
+    "accent": "#3F7F5F",
+    "highlight": "#95B9A7",
+    "muted": "#54647D"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-town"
+  },
+  "audio": {
+    "mood": "charming",
+    "bpm": 112,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Bean Town",
+    "subhead": "Hand-inked bean characters walking a painted 3D town with real depth.",
+    "motif": "skyline"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

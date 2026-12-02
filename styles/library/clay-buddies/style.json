@@ -1,0 +1,91 @@
+{
+  "id": "clay-buddies",
+  "name": "Clay Buddies",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "clay",
+    "stop motion",
+    "soft"
+  ],
+  "summary": "Claymation softness: thumbprints, felt light, tiny sets.",
+  "best_for": [
+    "craft story",
+    "kids story"
+  ],
+  "palette": {
+    "background": "#F0E2CC",
+    "ink": "#2B2520",
+    "primary": "#C97B4A",
+    "accent": "#6C8F5E",
+    "highlight": "#AEC1A6",
+    "muted": "#847A6D"
+  },
+  "texture": {
+    "kind": "noise",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-dunes"
+  },
+  "audio": {
+    "mood": "tactile",
+    "bpm": 98,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Clay Buddies",
+    "subhead": "Claymation softness: thumbprints, felt light, tiny sets.",
+    "motif": "dunes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

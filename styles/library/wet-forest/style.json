@@ -1,0 +1,86 @@
+{
+  "id": "wet-forest",
+  "name": "Wet Forest",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "watercolor",
+    "forest",
+    "soft"
+  ],
+  "summary": "Watercolour woodland: bleeding greens, wet edges, paper breathing through.",
+  "best_for": [
+    "nature story",
+    "gentle explainer"
+  ],
+  "palette": {
+    "background": "#F7F3E8",
+    "ink": "#20372C",
+    "primary": "#4E7D5A",
+    "accent": "#A8C686",
+    "highlight": "#CFE0BC",
+    "muted": "#818C81"
+  },
+  "texture": {
+    "kind": "watercolor",
+    "strength": 0.7,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-peaks"
+  },
+  "audio": {
+    "mood": "verdant",
+    "bpm": 70,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Wet Forest",
+    "subhead": "Watercolour woodland: bleeding greens, wet edges, paper breathing through.",
+    "motif": "peaks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

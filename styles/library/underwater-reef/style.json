@@ -1,0 +1,90 @@
+{
+  "id": "underwater-reef",
+  "name": "Underwater Reef",
+  "version": 1,
+  "category": "environment",
+  "tags": [
+    "ocean",
+    "reef",
+    "blue"
+  ],
+  "summary": "Reef blues with caustic light and slow drifting particles.",
+  "best_for": [
+    "marine science",
+    "calm story"
+  ],
+  "palette": {
+    "background": "#0A3A4A",
+    "ink": "#E6F4F1",
+    "primary": "#2E9CA8",
+    "accent": "#E8B04A",
+    "highlight": "#F2D49B",
+    "muted": "#83A0A6"
+  },
+  "texture": {
+    "kind": "watercolor",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "parallax",
+    "transition": "dissolve",
+    "tempo": 0.85
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.4,
+    "margin": 0.04,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "dof",
+      "bloom",
+      "fog"
+    ],
+    "scene_preset": "environment-waves"
+  },
+  "audio": {
+    "mood": "weightless",
+    "bpm": 68,
+    "instruments": [
+      "synth pads",
+      "flute",
+      "field recordings"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Underwater Reef",
+    "subhead": "Reef blues with caustic light and slow drifting particles.",
+    "motif": "waves"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

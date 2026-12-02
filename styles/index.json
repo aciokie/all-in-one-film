@@ -1,0 +1,1718 @@
+{
+  "generated": "2026-12-01T22:29:20+00:00",
+  "count": 99,
+  "categories": {
+    "cartoon": 7,
+    "cinematic": 8,
+    "dataviz": 6,
+    "documentary": 8,
+    "environment": 6,
+    "experimental": 6,
+    "illustration": 7,
+    "map": 6,
+    "miniature": 6,
+    "motion-graphics": 7,
+    "painting": 7,
+    "scientific": 6,
+    "simulation": 6,
+    "sketch": 7,
+    "typography": 6
+  },
+  "styles": [
+    {
+      "id": "bean-town",
+      "name": "Bean Town",
+      "category": "cartoon",
+      "summary": "Hand-inked bean characters walking a painted 3D town with real depth.",
+      "tags": [
+        "cartoon",
+        "3d",
+        "town",
+        "story"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/bean-town.png",
+      "style_file": "library/bean-town/style.json"
+    },
+    {
+      "id": "clay-buddies",
+      "name": "Clay Buddies",
+      "category": "cartoon",
+      "summary": "Claymation softness: thumbprints, felt light, tiny sets.",
+      "tags": [
+        "clay",
+        "stop motion",
+        "soft"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/clay-buddies.png",
+      "style_file": "library/clay-buddies/style.json"
+    },
+    {
+      "id": "comic-panel",
+      "name": "Comic Panel",
+      "category": "cartoon",
+      "summary": "Comic page rhythm: panels, gutters, halftone dots, bold captions.",
+      "tags": [
+        "comic",
+        "panels",
+        "halftone"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/comic-panel.png",
+      "style_file": "library/comic-panel/style.json"
+    },
+    {
+      "id": "doodle-squad",
+      "name": "Doodle Squad",
+      "category": "cartoon",
+      "summary": "Doodle characters on ruled paper, improvised and alive.",
+      "tags": [
+        "doodle",
+        "characters",
+        "hand"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/doodle-squad.png",
+      "style_file": "library/doodle-squad/style.json"
+    },
+    {
+      "id": "pixel-quest",
+      "name": "Pixel Quest",
+      "category": "cartoon",
+      "summary": "16-bit pixel adventure: limited palette, hard edges, tile world.",
+      "tags": [
+        "pixel",
+        "retro game",
+        "tiles"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/pixel-quest.png",
+      "style_file": "library/pixel-quest/style.json"
+    },
+    {
+      "id": "rubber-hose",
+      "name": "Rubber Hose",
+      "category": "cartoon",
+      "summary": "1930s rubber-hose limbs, pie-cut eyes, dancing on a beat.",
+      "tags": [
+        "1930s",
+        "rubberhose",
+        "dance"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/rubber-hose.png",
+      "style_file": "library/rubber-hose/style.json"
+    },
+    {
+      "id": "saturday-cel",
+      "name": "Saturday Cel",
+      "category": "cartoon",
+      "summary": "Cel animation with painted backgrounds and flat character colour.",
+      "tags": [
+        "cel",
+        "retro cartoon",
+        "paint"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/saturday-cel.png",
+      "style_file": "library/saturday-cel/style.json"
+    },
+    {
+      "id": "desert-scope",
+      "name": "Desert Scope",
+      "category": "cinematic",
+      "summary": "Anamorphic desert: bleached sand, deep shade, one long horizon.",
+      "tags": [
+        "desert",
+        "western",
+        "wide"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/desert-scope.png",
+      "style_file": "library/desert-scope/style.json"
+    },
+    {
+      "id": "ember-trailer",
+      "name": "Ember Trailer",
+      "category": "cinematic",
+      "summary": "Black trailer frame, ember orange, smoke and a hard push-in.",
+      "tags": [
+        "trailer",
+        "epic",
+        "fire"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/ember-trailer.png",
+      "style_file": "library/ember-trailer/style.json"
+    },
+    {
+      "id": "golden-hour",
+      "name": "Golden Hour",
+      "category": "cinematic",
+      "summary": "Cream light, warm grain and a slow drifting camera.",
+      "tags": [
+        "warm",
+        "romance",
+        "sun"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/golden-hour.png",
+      "style_file": "library/golden-hour/style.json"
+    },
+    {
+      "id": "handheld-truth",
+      "name": "Handheld Truth",
+      "category": "cinematic",
+      "summary": "Vérité grey-green with imperfect framing and honest grain.",
+      "tags": [
+        "verite",
+        "handheld",
+        "real"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/handheld-truth.png",
+      "style_file": "library/handheld-truth/style.json"
+    },
+    {
+      "id": "monolith",
+      "name": "Monolith",
+      "category": "cinematic",
+      "summary": "Hard sci-fi minimalism: black field, white slab, one red line.",
+      "tags": [
+        "scifi",
+        "minimal",
+        "monolith"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/monolith.png",
+      "style_file": "library/monolith/style.json"
+    },
+    {
+      "id": "neon-rain",
+      "name": "Neon Rain",
+      "category": "cinematic",
+      "summary": "Cyberpunk downpour in magenta and cyan over wet asphalt.",
+      "tags": [
+        "cyberpunk",
+        "neon",
+        "future"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/neon-rain.png",
+      "style_file": "library/neon-rain/style.json"
+    },
+    {
+      "id": "teal-noir",
+      "name": "Teal Noir",
+      "category": "cinematic",
+      "summary": "Night city noir: teal shadow, sodium amber, rain on glass.",
+      "tags": [
+        "noir",
+        "rain",
+        "night"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/teal-noir.png",
+      "style_file": "library/teal-noir/style.json"
+    },
+    {
+      "id": "winter-static",
+      "name": "Winter Static",
+      "category": "cinematic",
+      "summary": "Snow-white drama with blue shadow and held breath.",
+      "tags": [
+        "snow",
+        "cold",
+        "quiet"
+      ],
+      "engines": [
+        "procedural",
+        "footage",
+        "threejs"
+      ],
+      "preview": "previews/winter-static.png",
+      "style_file": "library/winter-static/style.json"
+    },
+    {
+      "id": "bar-ledger",
+      "name": "Bar Ledger",
+      "category": "dataviz",
+      "summary": "Clean bars on ruled paper with a single accent for the outlier.",
+      "tags": [
+        "bars",
+        "chart",
+        "clean"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/bar-ledger.png",
+      "style_file": "library/bar-ledger/style.json"
+    },
+    {
+      "id": "kpi-wall",
+      "name": "KPI Wall",
+      "category": "dataviz",
+      "summary": "A wall of oversized numbers, each one a headline.",
+      "tags": [
+        "kpi",
+        "numbers",
+        "dashboard"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/kpi-wall.png",
+      "style_file": "library/kpi-wall/style.json"
+    },
+    {
+      "id": "line-signal",
+      "name": "Line Signal",
+      "category": "dataviz",
+      "summary": "A line chart drawn in real time on a dark grid.",
+      "tags": [
+        "line",
+        "trend",
+        "dark"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/line-signal.png",
+      "style_file": "library/line-signal/style.json"
+    },
+    {
+      "id": "pie-split",
+      "name": "Pie Split",
+      "category": "dataviz",
+      "summary": "Donut segments opening like a shutter on one share.",
+      "tags": [
+        "donut",
+        "share",
+        "parts"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/pie-split.png",
+      "style_file": "library/pie-split/style.json"
+    },
+    {
+      "id": "scatter-field",
+      "name": "Scatter Field",
+      "category": "dataviz",
+      "summary": "Thousands of points, one highlighted cluster, soft depth.",
+      "tags": [
+        "scatter",
+        "cluster",
+        "points"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/scatter-field.png",
+      "style_file": "library/scatter-field/style.json"
+    },
+    {
+      "id": "treemap-city",
+      "name": "Treemap City",
+      "category": "dataviz",
+      "summary": "A treemap drawn as a city seen from above.",
+      "tags": [
+        "treemap",
+        "city",
+        "hierarchy"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/treemap-city.png",
+      "style_file": "library/treemap-city/style.json"
+    },
+    {
+      "id": "city-ledger",
+      "name": "City Ledger",
+      "category": "documentary",
+      "summary": "Urban documentary in slate and taxi yellow, built from columns and grids.",
+      "tags": [
+        "city",
+        "urban",
+        "grid"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/city-ledger.png",
+      "style_file": "library/city-ledger/style.json"
+    },
+    {
+      "id": "cold-open-archival",
+      "name": "Cold Open Archival",
+      "category": "documentary",
+      "summary": "Navy cold open, white dossier type, one decisive red stamp.",
+      "tags": [
+        "dossier",
+        "cold-open",
+        "navy"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/cold-open-archival.png",
+      "style_file": "library/cold-open-archival/style.json"
+    },
+    {
+      "id": "dust-and-paper",
+      "name": "Dust and Paper",
+      "category": "documentary",
+      "summary": "Grainy archive plates, a typewriter voice and a slow archival push.",
+      "tags": [
+        "archive",
+        "history",
+        "grain",
+        "sepi"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/dust-and-paper.png",
+      "style_file": "library/dust-and-paper/style.json"
+    },
+    {
+      "id": "field-notes",
+      "name": "Field Notes",
+      "category": "documentary",
+      "summary": "Naturalist documentary: cream paper, fern green, specimen labels.",
+      "tags": [
+        "nature",
+        "science",
+        "paper"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/field-notes.png",
+      "style_file": "library/field-notes/style.json"
+    },
+    {
+      "id": "frontline-radio",
+      "name": "Frontline Radio",
+      "category": "documentary",
+      "summary": "Olive dispatch, red alerts and a radio-tower silhouette.",
+      "tags": [
+        "war",
+        "radio",
+        "signal"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/frontline-radio.png",
+      "style_file": "library/frontline-radio/style.json"
+    },
+    {
+      "id": "night-newsreel",
+      "name": "Night Newsreel",
+      "category": "documentary",
+      "summary": "Monochrome newsreel with hard titles and projector flicker.",
+      "tags": [
+        "newsreel",
+        "mono",
+        "flicker"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/night-newsreel.png",
+      "style_file": "library/night-newsreel/style.json"
+    },
+    {
+      "id": "river-chronicle",
+      "name": "River Chronicle",
+      "category": "documentary",
+      "summary": "Long-form documentary in river blues and sand, wide and unhurried.",
+      "tags": [
+        "water",
+        "longform",
+        "calm"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/river-chronicle.png",
+      "style_file": "library/river-chronicle/style.json"
+    },
+    {
+      "id": "testimony",
+      "name": "Testimony",
+      "category": "documentary",
+      "summary": "Charcoal interview frames lit by one amber lamp.",
+      "tags": [
+        "interview",
+        "portrait",
+        "warm"
+      ],
+      "engines": [
+        "footage",
+        "procedural"
+      ],
+      "preview": "previews/testimony.png",
+      "style_file": "library/testimony/style.json"
+    },
+    {
+      "id": "canyon-flythrough",
+      "name": "Canyon Flythrough",
+      "category": "environment",
+      "summary": "Red canyon walls passing a moving camera in deep perspective.",
+      "tags": [
+        "canyon",
+        "flythrough",
+        "red"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/canyon-flythrough.png",
+      "style_file": "library/canyon-flythrough/style.json"
+    },
+    {
+      "id": "low-poly-valley",
+      "name": "Low Poly Valley",
+      "category": "environment",
+      "summary": "Faceted low-poly valley with flat shading and long shadows.",
+      "tags": [
+        "lowpoly",
+        "valley",
+        "3d"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/low-poly-valley.png",
+      "style_file": "library/low-poly-valley/style.json"
+    },
+    {
+      "id": "orbital-station",
+      "name": "Orbital Station",
+      "category": "environment",
+      "summary": "Station interior in cold white, orbit blue and warning amber.",
+      "tags": [
+        "space",
+        "station",
+        "orbit"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/orbital-station.png",
+      "style_file": "library/orbital-station/style.json"
+    },
+    {
+      "id": "painted-village",
+      "name": "Painted Village",
+      "category": "environment",
+      "summary": "Painted 3D village: textured walls, ink lines, warm windows.",
+      "tags": [
+        "village",
+        "painted",
+        "storybook"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/painted-village.png",
+      "style_file": "library/painted-village/style.json"
+    },
+    {
+      "id": "rainforest-canopy",
+      "name": "Rainforest Canopy",
+      "category": "environment",
+      "summary": "Layered jungle canopy with dappled light and humid green depth.",
+      "tags": [
+        "jungle",
+        "green",
+        "layers"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/rainforest-canopy.png",
+      "style_file": "library/rainforest-canopy/style.json"
+    },
+    {
+      "id": "underwater-reef",
+      "name": "Underwater Reef",
+      "category": "environment",
+      "summary": "Reef blues with caustic light and slow drifting particles.",
+      "tags": [
+        "ocean",
+        "reef",
+        "blue"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/underwater-reef.png",
+      "style_file": "library/underwater-reef/style.json"
+    },
+    {
+      "id": "datamosh-ghost",
+      "name": "Datamosh Ghost",
+      "category": "experimental",
+      "summary": "Broken codec motion dragging colour where the picture was.",
+      "tags": [
+        "datamosh",
+        "glitch",
+        "codec"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/datamosh-ghost.png",
+      "style_file": "library/datamosh-ghost/style.json"
+    },
+    {
+      "id": "feedback-loop",
+      "name": "Feedback Loop",
+      "category": "experimental",
+      "summary": "Camera pointed at its own output until a tunnel forms.",
+      "tags": [
+        "feedback",
+        "tunnel",
+        "crt"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/feedback-loop.png",
+      "style_file": "library/feedback-loop/style.json"
+    },
+    {
+      "id": "halftone-bloom",
+      "name": "Halftone Bloom",
+      "category": "experimental",
+      "summary": "Giant halftone dots blooming into a photograph.",
+      "tags": [
+        "halftone",
+        "dots",
+        "print"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/halftone-bloom.png",
+      "style_file": "library/halftone-bloom/style.json"
+    },
+    {
+      "id": "scanner-bed",
+      "name": "Scanner Bed",
+      "category": "experimental",
+      "summary": "Objects pressed on glass, scanned line by line in the dark.",
+      "tags": [
+        "scanner",
+        "objects",
+        "flatbed"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/scanner-bed.png",
+      "style_file": "library/scanner-bed/style.json"
+    },
+    {
+      "id": "signal-decay",
+      "name": "Signal Decay",
+      "category": "experimental",
+      "summary": "A transmission losing itself: dropouts, tearing, colour bleed.",
+      "tags": [
+        "glitch",
+        "signal",
+        "decay"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/signal-decay.png",
+      "style_file": "library/signal-decay/style.json"
+    },
+    {
+      "id": "slit-scan",
+      "name": "Slit Scan",
+      "category": "experimental",
+      "summary": "Time smeared into vertical bands, one pixel column at a time.",
+      "tags": [
+        "slitscan",
+        "time",
+        "bands"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes"
+      ],
+      "preview": "previews/slit-scan.png",
+      "style_file": "library/slit-scan/style.json"
+    },
+    {
+      "id": "botanical-plate",
+      "name": "Botanical Plate",
+      "category": "illustration",
+      "summary": "Scientific botanical plate: fine hatching, Latin labels, aged cream.",
+      "tags": [
+        "botanical",
+        "science",
+        "plate"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/botanical-plate.png",
+      "style_file": "library/botanical-plate/style.json"
+    },
+    {
+      "id": "linocut-field",
+      "name": "Linocut Field",
+      "category": "illustration",
+      "summary": "Rough linocut field: carved texture, earthen ink, heavy pressure.",
+      "tags": [
+        "linocut",
+        "print",
+        "earth"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/linocut-field.png",
+      "style_file": "library/linocut-field/style.json"
+    },
+    {
+      "id": "paper-cut-scene",
+      "name": "Paper Cut Scene",
+      "category": "illustration",
+      "summary": "Layered paper cut-outs with soft drop shadows and deep stacks.",
+      "tags": [
+        "paper",
+        "layers",
+        "craft"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/paper-cut-scene.png",
+      "style_file": "library/paper-cut-scene/style.json"
+    },
+    {
+      "id": "retro-ad",
+      "name": "Retro Ad",
+      "category": "illustration",
+      "summary": "Mid-century advertising: flat shapes, limited ink, confident slogan.",
+      "tags": [
+        "retro",
+        "advertising",
+        "midcentury"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/retro-ad.png",
+      "style_file": "library/retro-ad/style.json"
+    },
+    {
+      "id": "stencil-poster",
+      "name": "Stencil Poster",
+      "category": "illustration",
+      "summary": "Screenprint stencil: two inks, slight misregistration, bold silhouette.",
+      "tags": [
+        "stencil",
+        "poster",
+        "print"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/stencil-poster.png",
+      "style_file": "library/stencil-poster/style.json"
+    },
+    {
+      "id": "storybook-gouache",
+      "name": "Storybook Gouache",
+      "category": "illustration",
+      "summary": "Children's book gouache: rounded shapes, warm cream, gentle wonder.",
+      "tags": [
+        "storybook",
+        "children",
+        "warm"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/storybook-gouache.png",
+      "style_file": "library/storybook-gouache/style.json"
+    },
+    {
+      "id": "woodcut-tale",
+      "name": "Woodcut Tale",
+      "category": "illustration",
+      "summary": "Carved woodcut lines, black ink, one rust-red plate.",
+      "tags": [
+        "woodcut",
+        "folk",
+        "print"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/woodcut-tale.png",
+      "style_file": "library/woodcut-tale/style.json"
+    },
+    {
+      "id": "atlas-route",
+      "name": "Atlas Route",
+      "category": "map",
+      "summary": "An aged atlas with a drawn route and distance marks.",
+      "tags": [
+        "map",
+        "atlas",
+        "route"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/atlas-route.png",
+      "style_file": "library/atlas-route/style.json"
+    },
+    {
+      "id": "contour-relief",
+      "name": "Contour Relief",
+      "category": "map",
+      "summary": "Topographic contours stacked into a relief you can read.",
+      "tags": [
+        "topography",
+        "relief",
+        "terrain"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/contour-relief.png",
+      "style_file": "library/contour-relief/style.json"
+    },
+    {
+      "id": "satellite-sweep",
+      "name": "Satellite Sweep",
+      "category": "map",
+      "summary": "Satellite imagery scanning across terrain with grid overlays.",
+      "tags": [
+        "satellite",
+        "imagery",
+        "scan"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/satellite-sweep.png",
+      "style_file": "library/satellite-sweep/style.json"
+    },
+    {
+      "id": "transit-lines",
+      "name": "Transit Lines",
+      "category": "map",
+      "summary": "Transit diagram: coloured lines, station dots, clean geometry.",
+      "tags": [
+        "transit",
+        "network",
+        "diagram"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/transit-lines.png",
+      "style_file": "library/transit-lines/style.json"
+    },
+    {
+      "id": "vintage-chart",
+      "name": "Vintage Chart",
+      "category": "map",
+      "summary": "Hand-coloured vintage chart with sea monsters in the margin.",
+      "tags": [
+        "vintage",
+        "chart",
+        "exploration"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/vintage-chart.png",
+      "style_file": "library/vintage-chart/style.json"
+    },
+    {
+      "id": "war-room-map",
+      "name": "War Room Map",
+      "category": "map",
+      "summary": "Ops-room map table with markers, arrows and cold light.",
+      "tags": [
+        "operations",
+        "strategy",
+        "map"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/war-room-map.png",
+      "style_file": "library/war-room-map/style.json"
+    },
+    {
+      "id": "dollhouse-cutaway",
+      "name": "Dollhouse Cutaway",
+      "category": "miniature",
+      "summary": "A cutaway house with lit rooms and lives inside.",
+      "tags": [
+        "dollhouse",
+        "cutaway",
+        "rooms"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/dollhouse-cutaway.png",
+      "style_file": "library/dollhouse-cutaway/style.json"
+    },
+    {
+      "id": "matchbox-city",
+      "name": "Matchbox City",
+      "category": "miniature",
+      "summary": "Matchbox-scale streets with tiny cars and paper buildings.",
+      "tags": [
+        "matchbox",
+        "city",
+        "toy"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/matchbox-city.png",
+      "style_file": "library/matchbox-city/style.json"
+    },
+    {
+      "id": "model-railway",
+      "name": "Model Railway",
+      "category": "miniature",
+      "summary": "Model railway countryside with painted hills and tiny signals.",
+      "tags": [
+        "railway",
+        "model",
+        "countryside"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/model-railway.png",
+      "style_file": "library/model-railway/style.json"
+    },
+    {
+      "id": "snow-globe",
+      "name": "Snow Globe",
+      "category": "miniature",
+      "summary": "A scene inside glass: falling snow, curved highlights, quiet.",
+      "tags": [
+        "snowglobe",
+        "glass",
+        "quiet"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/snow-globe.png",
+      "style_file": "library/snow-globe/style.json"
+    },
+    {
+      "id": "tabletop-diorama",
+      "name": "Tabletop Diorama",
+      "category": "miniature",
+      "summary": "A diorama on a wooden table with studio light and visible craft.",
+      "tags": [
+        "diorama",
+        "table",
+        "model"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/tabletop-diorama.png",
+      "style_file": "library/tabletop-diorama/style.json"
+    },
+    {
+      "id": "tilt-shift-town",
+      "name": "Tilt Shift Town",
+      "category": "miniature",
+      "summary": "A real town shrunk by tilt-shift focus and saturated colour.",
+      "tags": [
+        "tiltshift",
+        "town",
+        "miniature"
+      ],
+      "engines": [
+        "threejs",
+        "procedural"
+      ],
+      "preview": "previews/tilt-shift-town.png",
+      "style_file": "library/tilt-shift-town/style.json"
+    },
+    {
+      "id": "bauhaus-blocks",
+      "name": "Bauhaus Blocks",
+      "category": "motion-graphics",
+      "summary": "Primary shapes in primary colours, arranged like a poster that moves.",
+      "tags": [
+        "bauhaus",
+        "shapes",
+        "primary"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/bauhaus-blocks.png",
+      "style_file": "library/bauhaus-blocks/style.json"
+    },
+    {
+      "id": "glass-interface",
+      "name": "Glass Interface",
+      "category": "motion-graphics",
+      "summary": "Frosted panels over a soft gradient, product-UI clean.",
+      "tags": [
+        "ui",
+        "glass",
+        "product"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/glass-interface.png",
+      "style_file": "library/glass-interface/style.json"
+    },
+    {
+      "id": "iso-flow",
+      "name": "Iso Flow",
+      "category": "motion-graphics",
+      "summary": "Isometric diagram blocks connected by animated routes.",
+      "tags": [
+        "isometric",
+        "diagram",
+        "process"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/iso-flow.png",
+      "style_file": "library/iso-flow/style.json"
+    },
+    {
+      "id": "kinetic-stack",
+      "name": "Kinetic Stack",
+      "category": "motion-graphics",
+      "summary": "Stacked words snapping into place, one idea per beat.",
+      "tags": [
+        "kinetic type",
+        "beat",
+        "stack"
+      ],
+      "engines": [
+        "procedural",
+        "hyperframes",
+        "remotion"
+      ],
+      "preview": "previews/kinetic-stack.png",
+      "style_file": "library/kinetic-stack/style.json"
+    },
+    {
+      "id": "paper-fold",
+      "name": "Paper Fold",
+      "category": "motion-graphics",
+      "summary": "Flat paper panels folding to reveal the next idea.",
+      "tags": [
+        "paper",
+        "fold",
+        "reveal"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/paper-fold.png",
+      "style_file": "library/paper-fold/style.json"
+    },
+    {
+      "id": "signal-bars",
+      "name": "Signal Bars",
+      "category": "motion-graphics",
+      "summary": "Equaliser bars and waveforms driving the frame.",
+      "tags": [
+        "audio",
+        "bars",
+        "data"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/signal-bars.png",
+      "style_file": "library/signal-bars/style.json"
+    },
+    {
+      "id": "swiss-grid",
+      "name": "Swiss Grid",
+      "category": "motion-graphics",
+      "summary": "Twelve columns, one signal red, every element on the baseline.",
+      "tags": [
+        "swiss",
+        "grid",
+        "minimal"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/swiss-grid.png",
+      "style_file": "library/swiss-grid/style.json"
+    },
+    {
+      "id": "fresco-wall",
+      "name": "Fresco Wall",
+      "category": "painting",
+      "summary": "Cracked fresco plaster, terracotta pigment, aged by centuries.",
+      "tags": [
+        "fresco",
+        "history",
+        "plaster"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/fresco-wall.png",
+      "style_file": "library/fresco-wall/style.json"
+    },
+    {
+      "id": "gouache-market",
+      "name": "Gouache Market",
+      "category": "painting",
+      "summary": "Opaque gouache market: coral awnings, chalky light, flat colour blocks.",
+      "tags": [
+        "gouache",
+        "market",
+        "warm"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/gouache-market.png",
+      "style_file": "library/gouache-market/style.json"
+    },
+    {
+      "id": "ink-mountain",
+      "name": "Ink Mountain",
+      "category": "painting",
+      "summary": "Sumi ink mountains with one red seal and a paper-white sky.",
+      "tags": [
+        "ink",
+        "mountain",
+        "east"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/ink-mountain.png",
+      "style_file": "library/ink-mountain/style.json"
+    },
+    {
+      "id": "oil-harbor",
+      "name": "Oil Harbor",
+      "category": "painting",
+      "summary": "Thick oil impasto: harbour blues, ochre docks, palette-knife light.",
+      "tags": [
+        "oil",
+        "harbour",
+        "texture"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/oil-harbor.png",
+      "style_file": "library/oil-harbor/style.json"
+    },
+    {
+      "id": "palette-knife",
+      "name": "Palette Knife",
+      "category": "painting",
+      "summary": "Abstract impasto slabs with hard edges and saturated colour.",
+      "tags": [
+        "abstract",
+        "impasto",
+        "colour"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/palette-knife.png",
+      "style_file": "library/palette-knife/style.json"
+    },
+    {
+      "id": "pastel-dawn",
+      "name": "Pastel Dawn",
+      "category": "painting",
+      "summary": "Soft pastel dawn: peach, lavender and a low blurred sun.",
+      "tags": [
+        "pastel",
+        "dawn",
+        "soft"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/pastel-dawn.png",
+      "style_file": "library/pastel-dawn/style.json"
+    },
+    {
+      "id": "wet-forest",
+      "name": "Wet Forest",
+      "category": "painting",
+      "summary": "Watercolour woodland: bleeding greens, wet edges, paper breathing through.",
+      "tags": [
+        "watercolor",
+        "forest",
+        "soft"
+      ],
+      "engines": [
+        "procedural"
+      ],
+      "preview": "previews/wet-forest.png",
+      "style_file": "library/wet-forest/style.json"
+    },
+    {
+      "id": "anatomical-plate",
+      "name": "Anatomical Plate",
+      "category": "scientific",
+      "summary": "Engraved anatomy plate: fine line, sepia paper, numbered parts.",
+      "tags": [
+        "anatomy",
+        "engraving",
+        "medicine"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/anatomical-plate.png",
+      "style_file": "library/anatomical-plate/style.json"
+    },
+    {
+      "id": "cell-atlas",
+      "name": "Cell Atlas",
+      "category": "scientific",
+      "summary": "Cells and organelles on a cool plate with fine labels.",
+      "tags": [
+        "biology",
+        "cells",
+        "atlas"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/cell-atlas.png",
+      "style_file": "library/cell-atlas/style.json"
+    },
+    {
+      "id": "molecular-blue",
+      "name": "Molecular Blue",
+      "category": "scientific",
+      "summary": "Molecules in blueprint blue with bond angles called out.",
+      "tags": [
+        "chemistry",
+        "molecule",
+        "blueprint"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/molecular-blue.png",
+      "style_file": "library/molecular-blue/style.json"
+    },
+    {
+      "id": "orbital-mechanics",
+      "name": "Orbital Mechanics",
+      "category": "scientific",
+      "summary": "Orbits traced in thin arcs around a bright mass.",
+      "tags": [
+        "physics",
+        "orbit",
+        "space"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/orbital-mechanics.png",
+      "style_file": "library/orbital-mechanics/style.json"
+    },
+    {
+      "id": "particle-shower",
+      "name": "Particle Shower",
+      "category": "scientific",
+      "summary": "Particle tracks radiating from a collision point.",
+      "tags": [
+        "particles",
+        "physics",
+        "tracks"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/particle-shower.png",
+      "style_file": "library/particle-shower/style.json"
+    },
+    {
+      "id": "seismic-trace",
+      "name": "Seismic Trace",
+      "category": "scientific",
+      "summary": "Seismic traces stacked over strata in earth tones.",
+      "tags": [
+        "geology",
+        "seismic",
+        "earth"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/seismic-trace.png",
+      "style_file": "library/seismic-trace/style.json"
+    },
+    {
+      "id": "cellular-growth",
+      "name": "Cellular Growth",
+      "category": "simulation",
+      "summary": "Cells dividing across a grid until a pattern appears.",
+      "tags": [
+        "cellular",
+        "growth",
+        "grid"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/cellular-growth.png",
+      "style_file": "library/cellular-growth/style.json"
+    },
+    {
+      "id": "crowd-dynamics",
+      "name": "Crowd Dynamics",
+      "category": "simulation",
+      "summary": "Dots as people: flows, bottlenecks and a single counter-flow.",
+      "tags": [
+        "crowd",
+        "agents",
+        "movement"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/crowd-dynamics.png",
+      "style_file": "library/crowd-dynamics/style.json"
+    },
+    {
+      "id": "flow-field",
+      "name": "Flow Field",
+      "category": "simulation",
+      "summary": "Thousands of particles following a hidden vector field.",
+      "tags": [
+        "flow",
+        "particles",
+        "field"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/flow-field.png",
+      "style_file": "library/flow-field/style.json"
+    },
+    {
+      "id": "fluid-ink",
+      "name": "Fluid Ink",
+      "category": "simulation",
+      "summary": "Ink dropped in water: curls, tendrils, slow diffusion.",
+      "tags": [
+        "fluid",
+        "ink",
+        "diffusion"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/fluid-ink.png",
+      "style_file": "library/fluid-ink/style.json"
+    },
+    {
+      "id": "gravity-well",
+      "name": "Gravity Well",
+      "category": "simulation",
+      "summary": "A lattice bent by mass, with bodies rolling into the dip.",
+      "tags": [
+        "gravity",
+        "spacetime",
+        "lattice"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/gravity-well.png",
+      "style_file": "library/gravity-well/style.json"
+    },
+    {
+      "id": "swarm-intelligence",
+      "name": "Swarm Intelligence",
+      "category": "simulation",
+      "summary": "A swarm finding order with no leader in sight.",
+      "tags": [
+        "swarm",
+        "agents",
+        "order"
+      ],
+      "engines": [
+        "procedural",
+        "threejs"
+      ],
+      "preview": "previews/swarm-intelligence.png",
+      "style_file": "library/swarm-intelligence/style.json"
+    },
+    {
+      "id": "blueprint-desk",
+      "name": "Blueprint Desk",
+      "category": "sketch",
+      "summary": "Cyanotype blueprint with white technical lines and dimension marks.",
+      "tags": [
+        "blueprint",
+        "technical",
+        "plan"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/blueprint-desk.png",
+      "style_file": "library/blueprint-desk/style.json"
+    },
+    {
+      "id": "chalk-lesson",
+      "name": "Chalk Lesson",
+      "category": "sketch",
+      "summary": "Green board, chalk dust, a lesson written by hand.",
+      "tags": [
+        "chalk",
+        "classroom",
+        "board"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/chalk-lesson.png",
+      "style_file": "library/chalk-lesson/style.json"
+    },
+    {
+      "id": "marker-wall",
+      "name": "Marker Wall",
+      "category": "sketch",
+      "summary": "Bold marker on kraft paper, highlighter yellow, fast confidence.",
+      "tags": [
+        "marker",
+        "workshop",
+        "bold"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/marker-wall.png",
+      "style_file": "library/marker-wall/style.json"
+    },
+    {
+      "id": "one-line-story",
+      "name": "One Line Story",
+      "category": "sketch",
+      "summary": "A single unbroken line telling the whole story on warm white.",
+      "tags": [
+        "line",
+        "minimal",
+        "drawing"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/one-line-story.png",
+      "style_file": "library/one-line-story/style.json"
+    },
+    {
+      "id": "pencil-margin",
+      "name": "Pencil Margin",
+      "category": "sketch",
+      "summary": "Graphite notes in a paper margin, smudged and corrected.",
+      "tags": [
+        "pencil",
+        "notes",
+        "sketch"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/pencil-margin.png",
+      "style_file": "library/pencil-margin/style.json"
+    },
+    {
+      "id": "sketchbook-travel",
+      "name": "Sketchbook Travel",
+      "category": "sketch",
+      "summary": "Ink and wash travel notes with a stamp and a torn edge.",
+      "tags": [
+        "travel",
+        "sketchbook",
+        "wash"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/sketchbook-travel.png",
+      "style_file": "library/sketchbook-travel/style.json"
+    },
+    {
+      "id": "whiteboard-room",
+      "name": "Whiteboard Room",
+      "category": "sketch",
+      "summary": "Marker on whiteboard, blue and black, drawn stroke by stroke.",
+      "tags": [
+        "whiteboard",
+        "explainer",
+        "marker"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/whiteboard-room.png",
+      "style_file": "library/whiteboard-room/style.json"
+    },
+    {
+      "id": "editorial-serif",
+      "name": "Editorial Serif",
+      "category": "typography",
+      "summary": "Magazine spread: high-contrast serif, drop caps, generous leading.",
+      "tags": [
+        "magazine",
+        "serif",
+        "editorial"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/editorial-serif.png",
+      "style_file": "library/editorial-serif/style.json"
+    },
+    {
+      "id": "mono-brief",
+      "name": "Mono Brief",
+      "category": "typography",
+      "summary": "Terminal monospace briefing, one accent, zero decoration.",
+      "tags": [
+        "mono",
+        "terminal",
+        "brief"
+      ],
+      "engines": [
+        "procedural",
+        "remotion"
+      ],
+      "preview": "previews/mono-brief.png",
+      "style_file": "library/mono-brief/style.json"
+    },
+    {
+      "id": "neon-sign",
+      "name": "Neon Sign",
+      "category": "typography",
+      "summary": "Bent neon lettering glowing against wet brick.",
+      "tags": [
+        "neon",
+        "sign",
+        "glow"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/neon-sign.png",
+      "style_file": "library/neon-sign/style.json"
+    },
+    {
+      "id": "poster-shout",
+      "name": "Poster Shout",
+      "category": "typography",
+      "summary": "One enormous word per frame, cropped and unmissable.",
+      "tags": [
+        "poster",
+        "loud",
+        "big type"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/poster-shout.png",
+      "style_file": "library/poster-shout/style.json"
+    },
+    {
+      "id": "slab-headline",
+      "name": "Slab Headline",
+      "category": "typography",
+      "summary": "Heavy slab headlines stamped on newsprint.",
+      "tags": [
+        "slab",
+        "newsprint",
+        "headline"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/slab-headline.png",
+      "style_file": "library/slab-headline/style.json"
+    },
+    {
+      "id": "type-only-drift",
+      "name": "Type Only Drift",
+      "category": "typography",
+      "summary": "Words drifting through depth, no imagery at all.",
+      "tags": [
+        "type",
+        "minimal",
+        "depth"
+      ],
+      "engines": [
+        "procedural",
+        "remotion",
+        "hyperframes"
+      ],
+      "preview": "previews/type-only-drift.png",
+      "style_file": "library/type-only-drift/style.json"
+    }
+  ]
+}

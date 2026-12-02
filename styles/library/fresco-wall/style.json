@@ -1,0 +1,86 @@
+{
+  "id": "fresco-wall",
+  "name": "Fresco Wall",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "fresco",
+    "history",
+    "plaster"
+  ],
+  "summary": "Cracked fresco plaster, terracotta pigment, aged by centuries.",
+  "best_for": [
+    "history explainer",
+    "myth"
+  ],
+  "palette": {
+    "background": "#E4CDA9",
+    "ink": "#3B2A1E",
+    "primary": "#A65A34",
+    "accent": "#6E7B4B",
+    "highlight": "#AFB69C",
+    "muted": "#87735D"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.7,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-arch"
+  },
+  "audio": {
+    "mood": "ancient",
+    "bpm": 62,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Fresco Wall",
+    "subhead": "Cracked fresco plaster, terracotta pigment, aged by centuries.",
+    "motif": "arch"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "iso-flow",
+  "name": "Iso Flow",
+  "version": 1,
+  "category": "motion-graphics",
+  "tags": [
+    "isometric",
+    "diagram",
+    "process"
+  ],
+  "summary": "Isometric diagram blocks connected by animated routes.",
+  "best_for": [
+    "system explainer",
+    "architecture"
+  ],
+  "palette": {
+    "background": "#F4F6F2",
+    "ink": "#1E2A26",
+    "primary": "#2F8F83",
+    "accent": "#E0A03A",
+    "highlight": "#EECB93",
+    "muted": "#7E8682"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.2
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.55,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "motion-graphics-orbit"
+  },
+  "audio": {
+    "mood": "systematic",
+    "bpm": 100,
+    "instruments": [
+      "synth bass",
+      "clicks",
+      "pads"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Iso Flow",
+    "subhead": "Isometric diagram blocks connected by animated routes.",
+    "motif": "orbit"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "rainforest-canopy",
+  "name": "Rainforest Canopy",
+  "version": 1,
+  "category": "environment",
+  "tags": [
+    "jungle",
+    "green",
+    "layers"
+  ],
+  "summary": "Layered jungle canopy with dappled light and humid green depth.",
+  "best_for": [
+    "nature film",
+    "ecology"
+  ],
+  "palette": {
+    "background": "#0F2418",
+    "ink": "#E4EFD9",
+    "primary": "#4F9B5C",
+    "accent": "#C9D96B",
+    "highlight": "#E1EAAE",
+    "muted": "#849482"
+  },
+  "texture": {
+    "kind": "noise",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "parallax",
+    "transition": "dissolve",
+    "tempo": 0.85
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.4,
+    "margin": 0.04,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "dof",
+      "bloom",
+      "fog"
+    ],
+    "scene_preset": "environment-cells"
+  },
+  "audio": {
+    "mood": "alive",
+    "bpm": 74,
+    "instruments": [
+      "synth pads",
+      "flute",
+      "field recordings"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Rainforest Canopy",
+    "subhead": "Layered jungle canopy with dappled light and humid green depth.",
+    "motif": "cells"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

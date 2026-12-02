@@ -1,0 +1,87 @@
+{
+  "id": "whiteboard-room",
+  "name": "Whiteboard Room",
+  "version": 1,
+  "category": "sketch",
+  "tags": [
+    "whiteboard",
+    "explainer",
+    "marker"
+  ],
+  "summary": "Marker on whiteboard, blue and black, drawn stroke by stroke.",
+  "best_for": [
+    "explainer",
+    "teaching"
+  ],
+  "palette": {
+    "background": "#FAFAF8",
+    "ink": "#1F2933",
+    "primary": "#2B6CB0",
+    "accent": "#E53E3E",
+    "highlight": "#F19595",
+    "muted": "#82878C"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "hand",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.5,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "sketch-ladder"
+  },
+  "audio": {
+    "mood": "friendly",
+    "bpm": 90,
+    "instruments": [
+      "marimba",
+      "pencil"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Whiteboard Room",
+    "subhead": "Marker on whiteboard, blue and black, drawn stroke by stroke.",
+    "motif": "ladder"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

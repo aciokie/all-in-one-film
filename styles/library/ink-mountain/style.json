@@ -1,0 +1,87 @@
+{
+  "id": "ink-mountain",
+  "name": "Ink Mountain",
+  "version": 1,
+  "category": "painting",
+  "tags": [
+    "ink",
+    "mountain",
+    "east"
+  ],
+  "summary": "Sumi ink mountains with one red seal and a paper-white sky.",
+  "best_for": [
+    "fable",
+    "meditation",
+    "landscape"
+  ],
+  "palette": {
+    "background": "#F6F3EB",
+    "ink": "#121212",
+    "primary": "#3A3A3A",
+    "accent": "#B23A2B",
+    "highlight": "#D5938A",
+    "muted": "#797774"
+  },
+  "texture": {
+    "kind": "inkbleed",
+    "strength": 0.55,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.7
+  },
+  "composition": {
+    "layout": "poster",
+    "density": 0.4,
+    "margin": 0.07,
+    "border": 0.02
+  },
+  "render": {
+    "engines": [
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "painting-peaks"
+  },
+  "audio": {
+    "mood": "contemplative",
+    "bpm": 52,
+    "instruments": [
+      "felt piano",
+      "cello"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Ink Mountain",
+    "subhead": "Sumi ink mountains with one red seal and a paper-white sky.",
+    "motif": "peaks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

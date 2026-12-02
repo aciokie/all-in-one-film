@@ -1,0 +1,89 @@
+{
+  "id": "bauhaus-blocks",
+  "name": "Bauhaus Blocks",
+  "version": 1,
+  "category": "motion-graphics",
+  "tags": [
+    "bauhaus",
+    "shapes",
+    "primary"
+  ],
+  "summary": "Primary shapes in primary colours, arranged like a poster that moves.",
+  "best_for": [
+    "design story",
+    "art explainer"
+  ],
+  "palette": {
+    "background": "#F0E9D8",
+    "ink": "#1A1A1A",
+    "primary": "#D93A2B",
+    "accent": "#1F5FA8",
+    "highlight": "#84A7CF",
+    "muted": "#7A776F"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.25,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.2
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.55,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "motion-graphics-blocks"
+  },
+  "audio": {
+    "mood": "constructive",
+    "bpm": 116,
+    "instruments": [
+      "synth bass",
+      "clicks",
+      "pads"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Bauhaus Blocks",
+    "subhead": "Primary shapes in primary colours, arranged like a poster that moves.",
+    "motif": "blocks"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

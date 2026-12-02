@@ -1,0 +1,87 @@
+{
+  "id": "river-chronicle",
+  "name": "River Chronicle",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "water",
+    "longform",
+    "calm"
+  ],
+  "summary": "Long-form documentary in river blues and sand, wide and unhurried.",
+  "best_for": [
+    "geography essay",
+    "environmental documentary"
+  ],
+  "palette": {
+    "background": "#10222B",
+    "ink": "#E9EFEA",
+    "primary": "#4C8FA8",
+    "accent": "#D9B382",
+    "highlight": "#EAD5BA",
+    "muted": "#879394"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "lower-third",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-waves"
+  },
+  "audio": {
+    "mood": "flowing",
+    "bpm": 68,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "River Chronicle",
+    "subhead": "Long-form documentary in river blues and sand, wide and unhurried.",
+    "motif": "waves"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "molecular-blue",
+  "name": "Molecular Blue",
+  "version": 1,
+  "category": "scientific",
+  "tags": [
+    "chemistry",
+    "molecule",
+    "blueprint"
+  ],
+  "summary": "Molecules in blueprint blue with bond angles called out.",
+  "best_for": [
+    "chemistry explainer",
+    "drug science"
+  ],
+  "palette": {
+    "background": "#0E2233",
+    "ink": "#E6F0F7",
+    "primary": "#5AB0D9",
+    "accent": "#F2C879",
+    "highlight": "#F8E1B5",
+    "muted": "#85939F"
+  },
+  "texture": {
+    "kind": "grid",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "scientific-nodes"
+  },
+  "audio": {
+    "mood": "precise",
+    "bpm": 84,
+    "instruments": [
+      "drone",
+      "glass",
+      "ticks"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Molecular Blue",
+    "subhead": "Molecules in blueprint blue with bond angles called out.",
+    "motif": "nodes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

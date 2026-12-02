@@ -1,0 +1,88 @@
+{
+  "id": "particle-shower",
+  "name": "Particle Shower",
+  "version": 1,
+  "category": "scientific",
+  "tags": [
+    "particles",
+    "physics",
+    "tracks"
+  ],
+  "summary": "Particle tracks radiating from a collision point.",
+  "best_for": [
+    "particle physics",
+    "energy story"
+  ],
+  "palette": {
+    "background": "#080A0F",
+    "ink": "#E8EEF5",
+    "primary": "#E2571E",
+    "accent": "#4ED9C4",
+    "highlight": "#9EEADF",
+    "muted": "#83878E"
+  },
+  "texture": {
+    "kind": "noise",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.3
+  },
+  "typography": {
+    "family": "mono",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.55,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "scientific-rays"
+  },
+  "audio": {
+    "mood": "violent",
+    "bpm": 88,
+    "instruments": [
+      "drone",
+      "glass",
+      "ticks"
+    ],
+    "mix": "ambient"
+  },
+  "preview": {
+    "headline": "Particle Shower",
+    "subhead": "Particle tracks radiating from a collision point.",
+    "motif": "rays"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

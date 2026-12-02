@@ -1,0 +1,87 @@
+{
+  "id": "marker-wall",
+  "name": "Marker Wall",
+  "version": 1,
+  "category": "sketch",
+  "tags": [
+    "marker",
+    "workshop",
+    "bold"
+  ],
+  "summary": "Bold marker on kraft paper, highlighter yellow, fast confidence.",
+  "best_for": [
+    "workshop",
+    "ideation"
+  ],
+  "palette": {
+    "background": "#D8C3A0",
+    "ink": "#23201C",
+    "primary": "#D94F2B",
+    "accent": "#F2C230",
+    "highlight": "#F8DD8D",
+    "muted": "#746957"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.55,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "hand",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.5,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "sketch-stripes"
+  },
+  "audio": {
+    "mood": "energetic",
+    "bpm": 104,
+    "instruments": [
+      "marimba",
+      "pencil"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Marker Wall",
+    "subhead": "Bold marker on kraft paper, highlighter yellow, fast confidence.",
+    "motif": "stripes"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

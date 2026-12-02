@@ -1,0 +1,88 @@
+{
+  "id": "atlas-route",
+  "name": "Atlas Route",
+  "version": 1,
+  "category": "map",
+  "tags": [
+    "map",
+    "atlas",
+    "route"
+  ],
+  "summary": "An aged atlas with a drawn route and distance marks.",
+  "best_for": [
+    "journey film",
+    "history of travel"
+  ],
+  "palette": {
+    "background": "#EFE6D2",
+    "ink": "#2B2A26",
+    "primary": "#B5653C",
+    "accent": "#3F6B7A",
+    "highlight": "#95AEB6",
+    "muted": "#837F73"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.5,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "wipe",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.45,
+    "margin": 0.06,
+    "border": 0.01
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "map-contour"
+  },
+  "audio": {
+    "mood": "exploratory",
+    "bpm": 72,
+    "instruments": [
+      "pulse",
+      "strings",
+      "ticks"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "Atlas Route",
+    "subhead": "An aged atlas with a drawn route and distance marks.",
+    "motif": "contour"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

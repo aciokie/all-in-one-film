@@ -1,0 +1,87 @@
+{
+  "id": "field-notes",
+  "name": "Field Notes",
+  "version": 1,
+  "category": "documentary",
+  "tags": [
+    "nature",
+    "science",
+    "paper"
+  ],
+  "summary": "Naturalist documentary: cream paper, fern green, specimen labels.",
+  "best_for": [
+    "nature documentary",
+    "field science"
+  ],
+  "palette": {
+    "background": "#F2EDE1",
+    "ink": "#23281F",
+    "primary": "#3F6B44",
+    "accent": "#B5763A",
+    "highlight": "#D6B493",
+    "muted": "#808176"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.35,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "fade",
+    "camera": "drift",
+    "transition": "dissolve",
+    "tempo": 0.9
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.45,
+    "margin": 0.08,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "footage",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "grain"
+    ],
+    "scene_preset": "documentary-contour"
+  },
+  "audio": {
+    "mood": "patient",
+    "bpm": 76,
+    "instruments": [
+      "piano",
+      "cello"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Field Notes",
+    "subhead": "Naturalist documentary: cream paper, fern green, specimen labels.",
+    "motif": "contour"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

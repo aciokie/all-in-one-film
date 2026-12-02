@@ -1,0 +1,90 @@
+{
+  "id": "golden-hour",
+  "name": "Golden Hour",
+  "version": 1,
+  "category": "cinematic",
+  "tags": [
+    "warm",
+    "romance",
+    "sun"
+  ],
+  "summary": "Cream light, warm grain and a slow drifting camera.",
+  "best_for": [
+    "romance",
+    "memory film"
+  ],
+  "palette": {
+    "background": "#F5E3C4",
+    "ink": "#33241A",
+    "primary": "#D08A3E",
+    "accent": "#F7C979",
+    "highlight": "#FBE1B5",
+    "muted": "#8A7A66"
+  },
+  "texture": {
+    "kind": "grain",
+    "strength": 0.45,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "serif",
+    "heading_weight": 500,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-in-out",
+    "entrance": "fade",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.8
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.35,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "footage",
+      "threejs"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "vignette",
+      "bloom"
+    ],
+    "scene_preset": "cinematic-sun"
+  },
+  "audio": {
+    "mood": "nostalgic",
+    "bpm": 64,
+    "instruments": [
+      "strings",
+      "low brass",
+      "drums"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Golden Hour",
+    "subhead": "Cream light, warm grain and a slow drifting camera.",
+    "motif": "sun"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://all-in-one-film.local/styles/style.schema.json",
+  "title": "All in One Film Style",
+  "description": "One style definition every renderer can read. Authored for this repository; not derived from any other project's style prompts.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "category",
+    "tags",
+    "summary",
+    "best_for",
+    "palette",
+    "texture",
+    "typography",
+    "motion",
+    "composition",
+    "render",
+    "audio",
+    "preview",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 48 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+    "version": { "const": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "documentary",
+        "cinematic",
+        "painting",
+        "sketch",
+        "illustration",
+        "cartoon",
+        "motion-graphics",
+        "typography",
+        "environment",
+        "miniature",
+        "map",
+        "dataviz",
+        "scientific",
+        "simulation",
+        "experimental"
+      ]
+    },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 3, "uniqueItems": true },
+    "summary": { "type": "string", "minLength": 20 },
+    "best_for": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "palette": {
+      "type": "object",
+      "required": ["background", "ink", "primary", "accent", "highlight", "muted"],
+      "additionalProperties": false,
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "ink": { "$ref": "#/$defs/color" },
+        "primary": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" },
+        "highlight": { "$ref": "#/$defs/color" },
+        "muted": { "$ref": "#/$defs/color" }
+      }
+    },
+    "texture": {
+      "type": "object",
+      "required": ["kind", "strength", "scale", "blur_px", "vignette"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "none",
+            "grain",
+            "paper",
+            "canvas",
+            "grid",
+            "halftone",
+            "scanline",
+            "crt",
+            "watercolor",
+            "chalk",
+            "inkbleed",
+            "riso",
+            "dither",
+            "frost",
+            "bloom",
+            "noise"
+          ]
+        },
+        "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "scale": { "type": "number", "minimum": 0.2, "maximum": 6 },
+        "blur_px": { "type": "number", "minimum": 0, "maximum": 40 },
+        "vignette": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["family", "heading_weight", "tracking_em", "case", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string", "enum": ["serif", "sans", "mono", "display", "hand"] },
+        "heading_weight": { "type": "integer", "minimum": 300, "maximum": 900 },
+        "tracking_em": { "type": "number", "minimum": -0.05, "maximum": 0.4 },
+        "case": { "type": "string", "enum": ["upper", "title", "lower"] },
+        "scale": { "type": "number", "minimum": 0.6, "maximum": 1.6 }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["easing", "entrance", "camera", "transition", "tempo"],
+      "additionalProperties": false,
+      "properties": {
+        "easing": { "type": "string", "enum": ["linear", "ease-out", "ease-in-out", "spring", "step"] },
+        "entrance": { "type": "string", "enum": ["fade", "slide-up", "slide-left", "wipe", "draw", "scale", "none"] },
+        "camera": { "type": "string", "enum": ["static", "drift", "push-in", "pull-out", "handheld", "parallax"] },
+        "transition": { "type": "string", "enum": ["cut", "dissolve", "wipe", "flash", "zoom"] },
+        "tempo": { "type": "number", "minimum": 0.4, "maximum": 2.2 }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": ["layout", "density", "margin", "border"],
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "type": "string",
+          "enum": ["centered", "split", "grid", "full-bleed", "lower-third", "poster", "editorial"]
+        },
+        "density": { "type": "number", "minimum": 0, "maximum": 1 },
+        "margin": { "type": "number", "minimum": 0.02, "maximum": 0.2 },
+        "border": { "type": "number", "minimum": 0, "maximum": 0.08 }
+      }
+    },
+    "render": {
+      "type": "object",
+      "required": ["engines", "layers", "effects", "scene_preset"],
+      "additionalProperties": false,
+      "properties": {
+        "engines": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["procedural", "footage", "remotion", "threejs", "hyperframes"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "layers": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "effects": { "type": "array", "items": { "type": "string" } },
+        "scene_preset": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["mood", "bpm", "instruments", "mix"],
+      "additionalProperties": false,
+      "properties": {
+        "mood": { "type": "string" },
+        "bpm": { "type": "integer", "minimum": 40, "maximum": 200 },
+        "instruments": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "mix": { "type": "string", "enum": ["sparse", "warm", "dense", "percussive", "ambient"] }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "required": ["headline", "subhead", "motif"],
+      "additionalProperties": false,
+      "properties": {
+        "headline": { "type": "string", "minLength": 2 },
+        "subhead": { "type": "string" },
+        "motif": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["author", "license", "derived_from"],
+      "additionalProperties": false,
+      "properties": {
+        "author": { "type": "string" },
+        "license": { "type": "string" },
+        "derived_from": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+  }
+}

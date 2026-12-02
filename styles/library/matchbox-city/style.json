@@ -1,0 +1,89 @@
+{
+  "id": "matchbox-city",
+  "name": "Matchbox City",
+  "version": 1,
+  "category": "miniature",
+  "tags": [
+    "matchbox",
+    "city",
+    "toy"
+  ],
+  "summary": "Matchbox-scale streets with tiny cars and paper buildings.",
+  "best_for": [
+    "kids explainer",
+    "city planning"
+  ],
+  "palette": {
+    "background": "#EFE4CE",
+    "ink": "#232019",
+    "primary": "#C0392B",
+    "accent": "#2E7C8C",
+    "highlight": "#8CB7C0",
+    "muted": "#7F786A"
+  },
+  "texture": {
+    "kind": "paper",
+    "strength": 0.4,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 700,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "ease-out",
+    "entrance": "scale",
+    "camera": "push-in",
+    "transition": "dissolve",
+    "tempo": 0.95
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "miniature-grid"
+  },
+  "audio": {
+    "mood": "playful",
+    "bpm": 104,
+    "instruments": [
+      "music box",
+      "celesta",
+      "pizzicato"
+    ],
+    "mix": "warm"
+  },
+  "preview": {
+    "headline": "Matchbox City",
+    "subhead": "Matchbox-scale streets with tiny cars and paper buildings.",
+    "motif": "grid"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

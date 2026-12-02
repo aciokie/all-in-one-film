@@ -1,0 +1,91 @@
+{
+  "id": "comic-panel",
+  "name": "Comic Panel",
+  "version": 1,
+  "category": "cartoon",
+  "tags": [
+    "comic",
+    "panels",
+    "halftone"
+  ],
+  "summary": "Comic page rhythm: panels, gutters, halftone dots, bold captions.",
+  "best_for": [
+    "true story",
+    "history short"
+  ],
+  "palette": {
+    "background": "#F7F1DD",
+    "ink": "#171717",
+    "primary": "#D8402F",
+    "accent": "#2A6FA8",
+    "highlight": "#8AB0CF",
+    "muted": "#7C7970"
+  },
+  "texture": {
+    "kind": "halftone",
+    "strength": 0.65,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "display",
+    "heading_weight": 800,
+    "tracking_em": 0.0,
+    "case": "upper",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "parallax",
+    "transition": "cut",
+    "tempo": 1.25
+  },
+  "composition": {
+    "layout": "full-bleed",
+    "density": 0.5,
+    "margin": 0.05,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "threejs",
+      "procedural"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "ink",
+      "dof",
+      "bloom"
+    ],
+    "scene_preset": "cartoon-grid"
+  },
+  "audio": {
+    "mood": "punchy",
+    "bpm": 106,
+    "instruments": [
+      "pizzicato",
+      "tuba",
+      "glockenspiel",
+      "snare"
+    ],
+    "mix": "dense"
+  },
+  "preview": {
+    "headline": "Comic Panel",
+    "subhead": "Comic page rhythm: panels, gutters, halftone dots, bold captions.",
+    "motif": "grid"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

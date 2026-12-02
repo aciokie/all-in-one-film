@@ -1,0 +1,87 @@
+{
+  "id": "one-line-story",
+  "name": "One Line Story",
+  "version": 1,
+  "category": "sketch",
+  "tags": [
+    "line",
+    "minimal",
+    "drawing"
+  ],
+  "summary": "A single unbroken line telling the whole story on warm white.",
+  "best_for": [
+    "short story",
+    "poetic explainer"
+  ],
+  "palette": {
+    "background": "#FBF8F1",
+    "ink": "#1A1A1A",
+    "primary": "#1A1A1A",
+    "accent": "#D46A4C",
+    "highlight": "#E7AD9D",
+    "muted": "#7F7E7B"
+  },
+  "texture": {
+    "kind": "none",
+    "strength": 0.0,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "hand",
+    "heading_weight": 400,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "linear",
+    "entrance": "draw",
+    "camera": "static",
+    "transition": "cut",
+    "tempo": 1.0
+  },
+  "composition": {
+    "layout": "editorial",
+    "density": 0.5,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "texture"
+    ],
+    "scene_preset": "sketch-spiral"
+  },
+  "audio": {
+    "mood": "playful",
+    "bpm": 72,
+    "instruments": [
+      "marimba",
+      "pencil"
+    ],
+    "mix": "sparse"
+  },
+  "preview": {
+    "headline": "One Line Story",
+    "subhead": "A single unbroken line telling the whole story on warm white.",
+    "motif": "spiral"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}

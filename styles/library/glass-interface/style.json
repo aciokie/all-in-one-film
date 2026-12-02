@@ -1,0 +1,89 @@
+{
+  "id": "glass-interface",
+  "name": "Glass Interface",
+  "version": 1,
+  "category": "motion-graphics",
+  "tags": [
+    "ui",
+    "glass",
+    "product"
+  ],
+  "summary": "Frosted panels over a soft gradient, product-UI clean.",
+  "best_for": [
+    "product demo",
+    "app explainer"
+  ],
+  "palette": {
+    "background": "#E8EEF7",
+    "ink": "#17202A",
+    "primary": "#3B7DD8",
+    "accent": "#8E6BD8",
+    "highlight": "#C1AEEA",
+    "muted": "#757D86"
+  },
+  "texture": {
+    "kind": "frost",
+    "strength": 0.3,
+    "scale": 1.0,
+    "blur_px": 0.0,
+    "vignette": 0.1
+  },
+  "typography": {
+    "family": "sans",
+    "heading_weight": 600,
+    "tracking_em": 0.0,
+    "case": "title",
+    "scale": 1.0
+  },
+  "motion": {
+    "easing": "spring",
+    "entrance": "scale",
+    "camera": "static",
+    "transition": "wipe",
+    "tempo": 1.2
+  },
+  "composition": {
+    "layout": "grid",
+    "density": 0.55,
+    "margin": 0.09,
+    "border": 0.0
+  },
+  "render": {
+    "engines": [
+      "procedural",
+      "remotion",
+      "hyperframes"
+    ],
+    "layers": [
+      "background",
+      "motif",
+      "texture",
+      "type"
+    ],
+    "effects": [
+      "clean"
+    ],
+    "scene_preset": "motion-graphics-rings"
+  },
+  "audio": {
+    "mood": "modern",
+    "bpm": 110,
+    "instruments": [
+      "synth bass",
+      "clicks",
+      "pads"
+    ],
+    "mix": "percussive"
+  },
+  "preview": {
+    "headline": "Glass Interface",
+    "subhead": "Frosted panels over a soft gradient, product-UI clean.",
+    "motif": "rings"
+  },
+  "provenance": {
+    "author": "All in One Film",
+    "license": "AGPL-3.0-or-later",
+    "derived_from": "original",
+    "notes": "Independently authored parameters; no upstream style prompt or asset reused."
+  }
+}
