@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -32,6 +33,11 @@ from ..render.adapters import AdapterRegistry, RenderJob, RenderStatus
 from ..styles.registry import StyleRegistry
 from ..voice.registry import VoiceRegistry
 from ..voice.synthesizer import TTSSynthesizer
+
+# Free-first visual asset tools (offline-capable, no paid APIs).
+from tools.graphics.diagram_gen import DiagramGen
+from tools.graphics.code_snippet import CodeSnippet
+from tools.video.video_compose import VideoCompose
 
 # Style engine names → free-first provider ids.
 ENGINE_TO_PROVIDER = {
@@ -485,67 +491,136 @@ class ProductionEngine:
                 )
             )
 
-        # 11. Compose + render (with mixed audio).
-        audio_path = mix_path if mix_path else None
-        render_job = RenderJob(
-            style_id=chosen_style,
-            width=size[0],
-            height=size[1],
-            fps=fps,
-            duration_seconds=duration_seconds,
-            preset=qp_preset.name,
-            aspect=aspect,
-            scenes=scene_plan.get("scenes"),
-            audio_path=audio_path,
-            work_dir=project_dir / "renders",
-            seed=7,
+        # 11. Visual asset generation (diagram_gen, code_snippet, procedural).
+        asset_manifest, video_segments = self._generate_assets(
+            brief, style, scene_plan, project_dir
         )
-        adapters = self.adapter_registry.adapters_for_style(engines)
-        if not adapters:
-            raise ValueError(f"No adapter available for engines {engines}")
+        stages.append(
+            StageArtifact(
+                "asset_generation",
+                "completed" if video_segments else "failed",
+                {
+                    "scene_count": len(scene_plan.get("scenes", [])),
+                    "asset_count": len(
+                        asset_manifest.get("assets", [])
+                        if asset_manifest
+                        else []
+                    ),
+                    "total_cost_usd": asset_manifest.get("total_cost_usd", 0.0)
+                    if asset_manifest
+                    else 0.0,
+                },
+            )
+        )
+
+        # 12. Edit decisions (cuts + audio + subtitles).
+        edit_decisions = self._build_edit_decisions(
+            scene_plan,
+            asset_manifest,
+            video_segments,
+            mix_path,
+            subtitles_path,
+            duration_seconds,
+            fps,
+            chosen_style,
+        )
+        stages.append(
+            StageArtifact(
+                "edit_decisions",
+                "completed" if edit_decisions else "failed",
+                {
+                    "cut_count": len(edit_decisions.get("cuts", []))
+                    if edit_decisions
+                    else 0,
+                    "render_runtime": edit_decisions.get("render_runtime")
+                    if edit_decisions
+                    else None,
+                    "audio_enabled": bool(mix_path),
+                    "subtitles_enabled": bool(subtitles_path),
+                },
+            )
+        )
+
+        # 13. Compose + render via video_compose (FFmpeg path).
+        # This replaces the procedural adapter shortcut: real visual assets
+        # (diagrams, code cards, procedural backgrounds) are composed into
+        # a single MP4 with audio and subtitles.
+        output_path = None
         render_result = None
-        last_attempt_result = None
-        attempts: list[dict[str, Any]] = []
-        for adapter in adapters:
-            attempt = adapter.render(render_job)
-            attempts.append({"adapter": adapter.name, **attempt.to_dict()})
-            last_attempt_result = attempt
-            if attempt.status == RenderStatus.ok:
-                render_result = attempt
-                break
-        if render_result is None:
-            render_result = last_attempt_result
-        stage_status = "completed" if render_result.status == RenderStatus.ok else "failed"
-        stages.append(StageArtifact("render", stage_status, {"attempts": attempts}))
+        if edit_decisions and video_segments:
+            render_result = self._compose_video(
+                edit_decisions,
+                asset_manifest,
+                mix_path,
+                subtitles_path,
+                project_dir,
+                duration_seconds,
+                narration_result=narration_result,
+            )
+            attempts = [
+                {
+                    "adapter": "video_compose",
+                    "status": "ok" if render_result.success else "failed",
+                    "output_path": render_result.data.get("output")
+                    if render_result.data
+                    else None,
+                    "error": render_result.error,
+                }
+            ]
+            stage_status = "completed" if render_result.success else "failed"
+        else:
+            attempts = [
+                {
+                    "adapter": "video_compose",
+                    "status": "failed",
+                    "error": "no edit decisions or video segments",
+                }
+            ]
+            stage_status = "failed"
+        stages.append(
+            StageArtifact("render", stage_status, {"attempts": attempts})
+        )
 
         # 12. QA (hard delivery gate).
         # QA failure = NO DELIVERY: output_path is None and QA stage marked failed.
         output_path = None
         qa_report: QAReport | None = None
         rejected_render_path: Path | None = None
-        if render_result.output_path and render_result.output_path.is_file():
-            rejected_render_path = render_result.output_path
+        render_output = None
+        if render_result and render_result.success and render_result.data:
+            render_output = Path(render_result.data.get("output", ""))
+        if render_output and render_output.is_file():
+            rejected_render_path = render_output
             qa_report = self._qa(
-                render_result.output_path,
+                render_output,
                 narration_result=narration_result,
                 static_visuals=static_visuals,
             )
             qa = qa_report.to_dict()
-            if qa_report.passed and render_result.status == RenderStatus.ok:
-                output_path = render_result.output_path
+            if qa_report.passed:
+                output_path = render_output
             else:
                 output_path = None
         else:
             qa = {
                 "passed": False,
                 "issues": ["no render output file produced"],
-                "render_status": render_result.status.value if render_result else "none",
+                "render_status": "failed",
             }
 
         qa_stage_status = "completed" if (qa_report and qa_report.passed) else "failed"
         stages.append(StageArtifact("qa", qa_stage_status, qa))
 
-        notes.extend(render_result.notes)
+        render_notes = []
+        if render_result:
+            if hasattr(render_result, "notes") and render_result.notes:
+                render_notes = list(render_result.notes)
+            elif hasattr(render_result, "data") and render_result.data:
+                if render_result.data.get("notes"):
+                    render_notes = list(render_result.data["notes"])
+                if render_result.error:
+                    render_notes.append(render_result.error)
+        notes.extend(render_notes)
         if qa.get("issues"):
             notes.extend(qa["issues"])
 
@@ -610,11 +685,21 @@ class ProductionEngine:
     def _plan_scenes(self, brief: str, style, duration_seconds: float, fps: int) -> dict[str, Any]:
         """Build a default storyboard from the brief.
 
-        Each scene has a unique headline, supporting line, visual direction,
-        duration, and purpose. Never uses placeholder headlines like "Beat N".
+        Each scene gets a full 5-aspect visual contract:
+          1. Subject - what is on screen
+          2. Subject Motion - what it does
+          3. Scene - environment + setting
+          4. Spatial Framing - shot size, position, depth
+          5. Camera - movement, lens, angle
+
+        Plus required asset type, transition, and source/license info.
+        Never uses placeholder headlines like "Beat N".
         """
         words = [w for w in brief.split() if w.isalpha()]
-        beats = max(1, min(len(words) // 6, 6))
+        beats = max(3, min(len(words) // 6, 6))
+        # Ensure each scene is at least ~0.4s so FFmpeg can encode motion segments.
+        while beats > 1 and duration_seconds / beats < 0.4:
+            beats -= 1
         per_beat = round(duration_seconds / beats, 2)
         scenes = []
         for i in range(beats):
@@ -622,22 +707,73 @@ class ProductionEngine:
             end_pct = round((i + 1) / max(1, beats - 1), 2) if beats > 1 else 1.0
             scenes.append(
                 {
+                    "id": f"scene-{i + 1}",
                     "headline": f"Part {i + 1}: {brief[:40].strip()}",
                     "supporting_line": (
                         f"Covers the portion of the brief from {start_pct:.0%} to {end_pct:.0%} "
                         f"of the narrative."
                     ),
-                    "visual_direction": (
-                        f"Style: {style.id}. Visual theme matches the brief's tone "
-                        f"for this segment of the story."
+                    # 5-aspect visual contract
+                    "subject": (
+                        f"The core idea from this segment of '{brief[:50]}' - "
+                        f"a clear, single visual subject carrying the message."
+                    ),
+                    "subject_motion": (
+                        "Subject enters, settles, then transitions out; "
+                        "no static hold longer than the scene duration."
+                    ),
+                    "scene": (
+                        f"Environment matching the {style.id} style's tone "
+                        f"for this narrative beat."
+                    ),
+                    "spatial_framing": (
+                        "Medium shot with subject centered, "
+                        "foreground/middle-ground/background separation."
+                    ),
+                    "camera": (
+                        "Slow push-in or subtle drift; "
+                        "camera movement varies per scene to prevent monotony."
+                    ),
+                    # Asset contract
+                    "required_asset_type": "diagram_or_procedural",
+                    "asset_generation_strategy": (
+                        "diagram_gen for explanatory concepts; "
+                        "procedural rendering for abstract/atmospheric visuals"
+                    ),
+                    "transition": "cut" if i == 0 else "fade",
+                    "source_and_license": (
+                        "Procedural (Pillow/NumPy) - original, no attribution required; "
+                        "or diagram_gen (Mermaid) - original diagram, no attribution required."
+                    ),
+                    # Timing
+                    "start_seconds": round(sum(
+                        s["duration"] for s in scenes
+                    ), 2),
+                    "end_seconds": round(
+                        sum(s["duration"] for s in scenes) + per_beat, 2
                     ),
                     "duration": per_beat,
+                    "fps": fps,
                     "purpose": (
                         f"Advance the story through segment {i + 1} of {beats}."
                     ),
                 }
             )
-        return {"scenes": scenes, "beat_count": beats, "duration_seconds": duration_seconds, "fps": fps}
+        # Fill in visual_direction after all scene fields are finalized.
+        for i, scene in enumerate(scenes):
+            scene["visual_direction"] = (
+                f"Style: {style.id}. {scene['subject']} "
+                f"Camera: {scene['camera']} "
+                f"Framing: {scene['spatial_framing']} "
+                f"Motion: {scene['subject_motion']}"
+            )
+        return {
+            "scenes": scenes,
+            "scene_count": len(scenes),
+            "duration_seconds": duration_seconds,
+            "fps": fps,
+            "total_duration": sum(s["duration"] for s in scenes),
+        }
 
     def _generate_narration(
         self,
@@ -793,6 +929,475 @@ class ProductionEngine:
             return {"cues": {k: len(v) for k, v in sfx_cues.items()}, "audio_path": str(sfx_path), "duration": actual_duration}
         except Exception as exc:  # noqa: BLE001
             return None
+
+    # -- visual asset production -------------------------------------------
+
+    def _generate_assets(
+        self,
+        brief: str,
+        style,
+        scene_plan: dict[str, Any],
+        project_dir: Path,
+    ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+        """Generate real visual assets for every scene.
+
+        Uses free-first, offline-capable tools only:
+        - ``diagram_gen`` for explanatory/scientific diagrams (Pillow fallback
+          when Mermaid CLI is unavailable).
+        - ``code_snippet`` for code visualization scenes.
+        - Procedural PNG generation (Pillow/NumPy) for atmospheric backgrounds
+          when no diagram is appropriate.
+
+        Every scene gets exactly one visual asset. Returns
+        ``(asset_manifest, video_segments)`` where ``video_segments`` is a list
+        of per-scene video dicts (each image converted to a motion segment via
+        FFmpeg slow zoom/pan so the scene is never a static still).
+
+        On total asset failure returns ``(None, [])``.
+        """
+        scenes = scene_plan.get("scenes", [])
+        if not scenes:
+            return None, []
+
+        assets_dir = project_dir / "assets"
+        assets_dir.mkdir(parents=True, exist_ok=True)
+        segments_dir = project_dir / "segments"
+        segments_dir.mkdir(parents=True, exist_ok=True)
+
+        diagram_gen = DiagramGen()
+        code_snippet = CodeSnippet()
+
+        manifest_assets: list[dict[str, Any]] = []
+        video_segments: list[dict[str, Any]] = []
+
+        ffmpeg = shutil.which("ffmpeg")
+        if not ffmpeg:
+            return None, []
+
+        for idx, scene in enumerate(scenes):
+            scene_id = scene.get("id", f"scene-{idx + 1}")
+            start = float(scene.get("start_seconds", idx * 2.0))
+            end = float(scene.get("end_seconds", (idx + 1) * 2.0))
+            duration = max(0.5, end - start)
+            asset_path = assets_dir / f"{scene_id}.png"
+
+            # Decide asset type from the scene's visual contract.
+            asset_type = scene.get("required_asset_type", "diagram_or_procedural")
+            subject = scene.get("subject", "")
+            visual_direction = scene.get("visual_direction", "")
+
+            generated = False
+            asset_source = "procedural"
+            asset_license = "Procedural (Pillow/NumPy) - original, no attribution required"
+
+            # Try diagram_gen for explanatory/scientific content.
+            if "diagram" in asset_type or any(
+                kw in (subject + " " + visual_direction).lower()
+                for kw in (
+                    "diagram", "chart", "graph", "flowchart", "flow",
+                    "process", "system", "structure", "hierarchy",
+                )
+            ):
+                result = self._generate_diagram_asset(
+                    diagram_gen, scene, brief, asset_path
+                )
+                if result and self._image_has_content(asset_path):
+                    generated = True
+                    asset_source = result.get("tool", "diagram_gen")
+                    asset_license = result.get(
+                        "license", "Original diagram - no attribution required"
+                    )
+                elif result:
+                    # Diagram produced blank/near-blank image; fall through.
+                    generated = False
+
+            # Fallback: code_snippet for code-related scenes.
+            if not generated and any(
+                kw in (subject + " " + visual_direction).lower()
+                for kw in ("code", "script", "program", "algorithm")
+            ):
+                result = self._generate_code_asset(
+                    code_snippet, scene, brief, asset_path
+                )
+                if result and self._image_has_content(asset_path):
+                    generated = True
+                    asset_source = result.get("tool", "code_snippet")
+                    asset_license = result.get(
+                        "license", "Original code visual - no attribution required"
+                    )
+                elif result:
+                    generated = False
+
+            # Final fallback: procedural background image.
+            if not generated:
+                result = self._generate_procedural_image(
+                    scene, style, asset_path
+                )
+                if result and self._image_has_content(asset_path):
+                    generated = True
+                    asset_source = result.get("tool", "procedural")
+                    asset_license = result.get(
+                        "license", "Procedural (Pillow/NumPy) - original, no attribution required"
+                    )
+                elif result:
+                    generated = False
+
+            if not generated or not asset_path.is_file():
+                # Scene has no visual asset - this is a production failure.
+                continue
+
+            # Convert the still image to a motion video segment (slow zoom/pan)
+            # so the scene is never a frozen static frame.
+            seg_path = segments_dir / f"{scene_id}.mp4"
+            segment_ok = self._image_to_motion_segment(
+                ffmpeg, asset_path, seg_path, duration, scene
+            )
+            if not segment_ok:
+                continue
+
+            manifest_assets.append(
+                {
+                    "id": f"asset-{idx + 1}",
+                    "type": "image",
+                    "path": str(asset_path),
+                    "source_tool": asset_source,
+                    "scene_id": scene_id,
+                    "prompt": visual_direction,
+                    "license": asset_license,
+                    "resolution": f"{style.palette.background and 640}x360",
+                    "format": "png",
+                    "generation_summary": (
+                        f"{asset_source} asset for scene '{scene.get('headline', scene_id)}'"
+                    ),
+                }
+            )
+
+            video_segments.append(
+                {
+                    "scene_id": scene_id,
+                    "source": str(seg_path),
+                    "in_seconds": start,
+                    "out_seconds": end,
+                    "duration": duration,
+                    "headline": scene.get("headline", ""),
+                    "transition_in": scene.get("transition", "cut"),
+                    "transition_out": scene.get("transition", "fade"),
+                }
+            )
+
+        asset_manifest = None
+        if manifest_assets:
+            asset_manifest = {
+                "version": "1.0",
+                "assets": manifest_assets,
+                "total_cost_usd": 0.0,
+                "metadata": {
+                    "free_first": True,
+                    "paid_providers_used": [],
+                },
+            }
+
+        return asset_manifest, video_segments
+
+    def _generate_diagram_asset(
+        self,
+        diagram_gen: DiagramGen,
+        scene: dict[str, Any],
+        brief: str,
+        output_path: Path,
+    ) -> dict[str, Any] | None:
+        """Generate an explanatory diagram for a scene."""
+        try:
+            subject = scene.get("subject", "")
+            visual_direction = scene.get("visual_direction", "")
+            headline = scene.get("headline", "")
+
+            # Build a Mermaid flowchart describing the scene's subject.
+            definition = (
+                f"flowchart LR\n"
+                f"    A[{headline}]\n"
+                f"    B[{subject}]\n"
+                f"    A --> B\n"
+                f"    style A fill:#e1f5fe,stroke:#01579b,stroke-width:2px\n"
+                f"    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px\n"
+            )
+
+            result = diagram_gen.execute(
+                {
+                    "diagram_type": "flowchart",
+                    "definition": definition,
+                    "title": headline,
+                    "theme": "light",
+                    "width": 1280,
+                    "height": 720,
+                    "output_path": str(output_path),
+                    "allow_text_fallback": True,
+                }
+            )
+            if result.success:
+                return {
+                    "tool": "diagram_gen",
+                    "license": "Original Mermaid diagram - no attribution required",
+                }
+        except Exception:  # noqa: BLE001
+            pass
+        return None
+
+    def _generate_code_asset(
+        self,
+        code_snippet: CodeSnippet,
+        scene: dict[str, Any],
+        brief: str,
+        output_path: Path,
+    ) -> dict[str, Any] | None:
+        """Generate a code visualization asset for a scene."""
+        try:
+            subject = scene.get("subject", "")
+            result = code_snippet.execute(
+                {
+                    "code": f"# {subject}\n# {brief[:80]}\n",
+                    "language": "python",
+                    "output_path": str(output_path),
+                }
+            )
+            if result.success:
+                return {
+                    "tool": "code_snippet",
+                    "license": "Original code visual - no attribution required",
+                }
+        except Exception:  # noqa: BLE001
+            pass
+        return None
+
+    def _generate_procedural_image(
+        self,
+        scene: dict[str, Any],
+        style,
+        output_path: Path,
+    ) -> dict[str, Any] | None:
+        """Generate a procedural background image for a scene."""
+        try:
+            from PIL import Image, ImageDraw
+            import numpy as np
+
+            width, height = 640, 360
+            palette = style.palette
+
+            img = Image.new("RGB", (width, height), palette.background)
+            draw = ImageDraw.Draw(img)
+
+            # Draw a simple geometric motif based on the scene's subject.
+            cx, cy = width // 2, height // 2
+            radius = min(width, height) // 4
+            draw.ellipse(
+                [cx - radius, cy - radius, cx + radius, cy + radius],
+                outline=palette.accent,
+                width=3,
+            )
+            draw.text(
+                (cx - 60, cy - 10),
+                scene.get("headline", "Scene"),
+                fill=palette.ink,
+            )
+
+            img.save(output_path)
+            return {
+                "tool": "procedural",
+                "license": "Procedural (Pillow/NumPy) - original, no attribution required",
+            }
+        except Exception:  # noqa: BLE001
+            pass
+        return None
+
+    def _image_has_content(self, image_path: Path) -> bool:
+        """Check that an image is not near-blank (all white/black/near-empty).
+
+        Returns True if the image has meaningful visual content. Uses the same
+        thresholds as the QA stage (white >= 250, black <= 15) plus a minimum
+        variance requirement so solid-color images are rejected.
+        """
+        try:
+            from PIL import Image
+            import numpy as np
+
+            img = Image.open(image_path).convert("L").resize((160, 90))
+            arr = np.asarray(img, dtype=np.float32)
+            mean = float(arr.mean())
+            std = float(arr.std())
+            # Reject near-white (>= 250) or near-black (<= 15) - QA treats
+            # these as monochrome frames regardless of variance.
+            if mean >= 250 or mean <= 15:
+                return False
+            # Reject completely uniform images.
+            if std < 2.0:
+                return False
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+
+    def _image_to_motion_segment(
+        self,
+        ffmpeg: str,
+        image_path: Path,
+        output_path: Path,
+        duration: float,
+        scene: dict[str, Any],
+    ) -> bool:
+        """Convert a still image into a motion video segment.
+
+        Applies a slow Ken Burns zoom/pan so the scene has actual motion
+        instead of being a frozen still. Returns True on success.
+        """
+        try:
+            # Ken Burns scale+pan: scale up 20%, then crop back to original
+            # size with a drifting offset so the scene has visible motion.
+            motion_filter = (
+                "scale=w='iw*1.20':h='ih*1.20',"
+                "crop=w='iw/1.2':h='ih/1.2':"
+                "x='(iw-iw/1.2)/2 + (iw/40)*sin(t*2)':"
+                "y='(ih-ih/1.2)/2 + (ih/40)*cos(t*2)'"
+            )
+
+            cmd = [
+                ffmpeg,
+                "-y",
+                "-loop",
+                "1",
+                "-i",
+                str(image_path),
+                "-c:v",
+                "libx264",
+                "-t",
+                str(duration),
+                "-pix_fmt",
+                "yuv420p",
+                "-vf",
+                motion_filter,
+                "-r",
+                "15",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "23",
+                str(output_path),
+            ]
+            result = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=120
+            )
+            return result.returncode == 0 and output_path.is_file()
+        except Exception:  # noqa: BLE001
+            return False
+
+    # -- edit decisions ------------------------------------------------------
+
+    def _build_edit_decisions(
+        self,
+        scene_plan: dict[str, Any],
+        asset_manifest: dict[str, Any] | None,
+        video_segments: list[dict[str, Any]],
+        mix_path: Path | None,
+        subtitles_path: Path | None,
+        duration_seconds: float,
+        fps: int,
+        style_id: str,
+    ) -> dict[str, Any] | None:
+        """Build edit_decisions from the scene plan and generated assets.
+
+        Each cut references a video segment (image→motion) with precise
+        in/out times. Audio and subtitles are wired in if available.
+        ``render_runtime`` is locked to ``ffmpeg`` (the only runtime
+        guaranteed available on this hardware).
+        """
+        if not video_segments:
+            return None
+
+        cuts = []
+        for seg in video_segments:
+            cuts.append(
+                {
+                    "id": seg["scene_id"],
+                    "source": seg["source"],
+                    "in_seconds": seg["in_seconds"],
+                    "out_seconds": seg["out_seconds"],
+                    "speed": 1.0,
+                    "transition_in": seg.get("transition_in", "cut"),
+                    "transition_out": seg.get("transition_out", "fade"),
+                }
+            )
+
+        edit_decisions = {
+            "version": "1.0",
+            "style_id": style_id,
+            "render_runtime": "ffmpeg",
+            "renderer_family": "explainer-data",
+            "total_duration_seconds": duration_seconds,
+            "fps": fps,
+            "cuts": cuts,
+            "subtitles": {
+                "enabled": subtitles_path is not None,
+                "source": str(subtitles_path) if subtitles_path else None,
+            },
+            "audio": {
+                "source": str(mix_path) if mix_path else None,
+                "enabled": mix_path is not None,
+            },
+            "metadata": {
+                "compose_target": {"width": 640, "height": 360, "fit": "pad"},
+                "free_first": True,
+            },
+        }
+
+        if asset_manifest:
+            edit_decisions["asset_manifest"] = asset_manifest
+
+        return edit_decisions
+
+    # -- composition ---------------------------------------------------------
+
+    def _compose_video(
+        self,
+        edit_decisions: dict[str, Any],
+        asset_manifest: dict[str, Any] | None,
+        mix_path: Path | None,
+        subtitles_path: Path | None,
+        project_dir: Path,
+        duration_seconds: float,
+        narration_result: Any = None,
+    ) -> Any:
+        """Compose the final video using video_compose (FFmpeg path).
+
+        Calls ``video_compose`` with operation="render", which auto-routes
+        to FFmpeg when Remotion is unavailable. Runs the mandatory final
+        self-review (technical probe + frame sampling + audio spotcheck).
+
+        Returns a VideoCompose ToolResult.
+        """
+        composer = VideoCompose()
+        output_path = project_dir / "renders" / "output.mp4"
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        inputs = {
+            "operation": "render",
+            "edit_decisions": edit_decisions,
+            "asset_manifest": asset_manifest,
+            "output_path": str(output_path),
+            "audio_path": str(mix_path) if mix_path else None,
+            "subtitle_path": str(subtitles_path) if subtitles_path else None,
+            "profile": None,
+            "options": {
+                "subtitle_burn": subtitles_path is not None,
+            },
+            "codec": "libx264",
+            "crf": 23,
+            "preset": "veryfast",
+        }
+
+        # Pass narration/script for transcript comparison in final_review.
+        if narration_result and narration_result.audio_path:
+            inputs["narration_transcript_path"] = str(narration_result.audio_path)
+            inputs["script_text"] = getattr(narration_result, "text", None)
+
+        return composer.execute(inputs)
 
     def _mix_audio(
         self,

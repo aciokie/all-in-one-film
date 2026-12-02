@@ -56,6 +56,8 @@ def test_produce_runs_all_stages_and_delivers() -> None:
         "sfx",
         "audio_mix",
         "subtitles",
+        "asset_generation",
+        "edit_decisions",
         "render",
         "qa",
     ]
@@ -122,7 +124,7 @@ def test_result_to_dict_round_trips() -> None:
     assert d["brief"] == "minimalist typography card"
     assert d["style_id"] in {s["id"] for s in __import__("core.aiof.styles.catalog", fromlist=["build"]).build()}
     assert d["output_path"] is not None
-    assert len(d["stages"]) == 12
+    assert len(d["stages"]) == 14
 
 
 # ---------------------------------------------------------------------------
@@ -188,6 +190,8 @@ def test_music_only_production() -> None:
         "sfx",
         "audio_mix",
         "subtitles",
+        "asset_generation",
+        "edit_decisions",
         "render",
         "qa",
     ]
@@ -229,6 +233,8 @@ def test_final_production_all_audio_tracks() -> None:
         "sfx",
         "audio_mix",
         "subtitles",
+        "asset_generation",
+        "edit_decisions",
         "render",
         "qa",
     ]
@@ -249,16 +255,18 @@ def test_final_production_all_audio_tracks() -> None:
 
 
 def test_result_serialization_includes_all_stages() -> None:
-    """to_dict() includes all 12 stages including subtitles even when
+    """to_dict() includes all 14 stages including subtitles even when
     narration is disabled."""
     eng = ProductionEngine(tts_synthesizer=_make_fake_tts())
     result = eng.produce("silent swiss grid card", duration_seconds=2.0, preset_name="draft", narration_enabled=False)
     d = result.to_dict()
     assert d["brief"] == "silent swiss grid card"
     assert d["output_path"] is not None
-    assert len(d["stages"]) == 12
+    assert len(d["stages"]) == 14
     stage_names = [s["stage"] for s in d["stages"]]
     assert "narration" in stage_names
     assert "subtitles" in stage_names
+    assert "asset_generation" in stage_names
+    assert "edit_decisions" in stage_names
     subtitles_stage = next(s for s in d["stages"] if s["stage"] == "subtitles")
     assert subtitles_stage["status"] == "skipped"
