@@ -25,8 +25,15 @@ from core.aiof.voice.synthesizer import TTSSynthesizer
 from core.aiof.voice.types import DEFAULT_NARRATOR_VOICE_ID, SpeakingStyle, VOICE_STYLE_PRESETS
 
 # Kokoro model files are gitignored (large binary download); skip Kokoro tests
-# on CI where the model hasn't been downloaded.
-KOKORO_MODEL_AVAILABLE = Path("models/kokoro/onnx/model_quantized.onnx").exists()
+# on CI where the model hasn't been downloaded or the kokoro-onnx package
+# isn't installed.
+import importlib.util
+
+_KOKORO_PKG_AVAILABLE = importlib.util.find_spec("kokoro_onnx") is not None
+KOKORO_MODEL_AVAILABLE = (
+    _KOKORO_PKG_AVAILABLE
+    and Path("models/kokoro/onnx/model_quantized.onnx").exists()
+)
 
 
 # -- Voice registry tests -------------------------------------------------
