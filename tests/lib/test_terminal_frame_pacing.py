@@ -36,7 +36,9 @@ def test_trace_matches_the_actual_terminal_scene_cursor():
     node = shutil.which("node")
     if not node:
         pytest.skip("Node unavailable; pure Python frame regressions still run")
-    source = (Path(__file__).parents[2] / "remotion-composer/src/components/TerminalScene.tsx").read_text()
+    source = (Path(__file__).parents[2] / "remotion-composer/src/components/TerminalScene.tsx").read_text(
+        encoding="utf-8"
+    )
     layout = source.split("// Lay out timing in frames", 1)[1].split("// Only render lines", 1)[0]
     layout = layout.replace(": RenderedLine[]", "").replace(": RenderedPill[]", "")
     steps = [
@@ -47,7 +49,7 @@ def test_trace_matches_the_actual_terminal_scene_cursor():
     ]
     # Execute the production cursor loop, including its ceil and JS text.length.
     script = "const steps=" + json.dumps(steps) + "; const fps=30; const accentColor='blue';" + layout + "console.log(JSON.stringify({lines,pills,cursorFrame}));"
-    rendered = json.loads(subprocess.check_output([node, "-e", script], text=True))
+    rendered = json.loads(subprocess.check_output([node, "-e", script], encoding="utf-8"))
     actual_starts = [line["startFrame"] for line in rendered["lines"]] + [rendered["pills"][0]["startFrame"]]
     assert [lm.video_time for lm in trace(steps, quiet=True)] == [round(frame / 30, 2) for frame in actual_starts]
     assert sum(step_duration(step, 30) for step in steps) == pytest.approx(rendered["cursorFrame"] / 30)

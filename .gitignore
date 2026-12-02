@@ -113,6 +113,12 @@ venv/
 # can leave pytest-of-<user>/ behind as untracked noise.
 pytest-of-*/
 
+# AIOF runtime temp and cache (regenerable)
+.aiof-tmp/
+.aiof-voice-cache/
+
+# Downloaded TTS models (regenerable at runtime)
+models/
 
 # GFPGAN/facexlib download face-detection weights to ./gfpgan/weights at runtime
 gfpgan/
