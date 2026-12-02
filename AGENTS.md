@@ -24,6 +24,7 @@ Every stage is CPU-first and free-by-default: no subscriptions, no API credits, 
 | `core/aiof/styles/` | 99 original styles, schema validation, registry, search, auto_select, preview rendering, gallery, CSS tokens, combine/derive |
 | `core/aiof/render/adapters/` | Renderer adapters: procedural_cpu (verified), footage, remotion, threejs, hyperframes; `AdapterRegistry.discover()` |
 | `core/aiof/engine/production.py` | Unified `ProductionEngine` orchestrating brief → deliver, with ffprobe QA and manifest persistence |
+| `core/aiof/qa/visual.py` | Strict, model-independent visual QA: blank/frozen/repeated frame detection, stream integrity, audio checks |
 
 ## How to use
 
@@ -59,6 +60,22 @@ print(result.output_path)
 ## Free-first policy
 
 `providers/freefirst_policy.yaml` lists local/free providers (ffmpeg, procedural_cpu, procedural_audio, piper, kokoro, remotion, threejs, hyperframes, pexels, pixabay, wikimedia, freesound) and a `paid` list that is **never auto-selected**. `core/aiof/providers/freefirst.py` enforces this: a paid provider renders only when the caller passes an explicit override, and every refusal is returned as data.
+
+## Quality control (hard delivery gate)
+
+QA is model-independent and fail-closed. `core/aiof/qa/visual.py` inspects up
+to 120 evenly distributed grayscale frames (160×90) via FFmpeg and enforces
+strict thresholds for blank, black, white, frozen, repeated, and
+insufficiently-progressing video, plus stream integrity and audio checks.
+
+`ProductionEngine.produce()` treats QA as a hard gate: on failure
+`output_path` is `None`, the QA stage is marked `failed`, and the rejected
+render is preserved for debugging. Storyboards with placeholder headlines
+("Scene 1", "Beat 2") or duplicates are rejected before rendering. The
+procedural renderer advances through scenes by cumulative elapsed time.
+
+Maximum three repair attempts per failed video. Never lower thresholds to
+make a video pass.
 
 ## OpenMontage pipeline contract (preserved)
 

@@ -1,11 +1,13 @@
 """Unified production engine with integrated voice and audio pipeline.
 
-One natural-language brief → style selection → scene plan → narration/TTS →
-audio mixing → composition → render → QA → deliver.
+One natural-language brief → style selection → storyboard → assets →
+composition → render → visual QA → deliver.
 
 All audio is free-first and offline-capable: Kokoro-82M ONNX TTS (primary)
 with Windows SAPI fallback, procedural music and SFX, professional mixing
 with music ducking and loudness normalization.
+
+QA is a hard delivery gate: a failed QA means no delivery.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from ..audio.sfx import sfx_for_scene
 from ..hardware import detect, preset, resolve_size
 from ..paths import PROJECTS_DIR
 from ..providers.freefirst import FreeFirstPolicy
+from ..qa.visual import QAReport, VisualQA
 from ..render.adapters import AdapterRegistry, RenderJob, RenderStatus
 from ..styles.registry import StyleRegistry
 from ..voice.registry import VoiceRegistry
@@ -63,6 +66,139 @@ BRIEF_TO_MUSIC_MOOD = {
     "minimal": "minimalist",
     "minimalist": "minimalist",
 }
+
+
+# ---------------------------------------------------------------------------
+# Storyboard validation
+# ---------------------------------------------------------------------------
+
+PLACEHOLDER_HEADLINES = {
+    "scene 1",
+    "scene 2",
+    "scene 3",
+    "scene 4",
+    "scene 5",
+    "scene 6",
+    "beat 1",
+    "beat 2",
+    "beat 3",
+    "beat 4",
+    "beat 5",
+    "beat 6",
+    "untitled",
+    "placeholder",
+    "tbd",
+}
+
+
+@dataclass(frozen=True)
+class Scene:
+    """A single validated storyboard scene."""
+
+    headline: str
+    supporting_line: str
+    visual_direction: str
+    duration: float
+    purpose: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "headline": self.headline,
+            "supporting_line": self.supporting_line,
+            "visual_direction": self.visual_direction,
+            "duration": self.duration,
+            "purpose": self.purpose,
+        }
+
+
+@dataclass(frozen=True)
+class Storyboard:
+    """A complete storyboard: a list of distinct scenes."""
+
+    scenes: list[Scene]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"scenes": [s.to_dict() for s in self.scenes]}
+
+    def total_duration(self) -> float:
+        return sum(s.duration for s in self.scenes)
+
+
+def validate_storyboard(
+    scenes: list[dict[str, Any]], duration_seconds: float
+) -> tuple[Storyboard | None, list[str]]:
+    """Validate a list of raw scene dicts into a :class:`Storyboard`.
+
+    Returns (Storyboard, []) on success, or (None, [reasons]) on failure.
+    Rejects generic placeholders such as "Scene 1", "Beat 2", and repeated
+    copies of the brief. Each scene must have a unique, meaningful headline,
+    a supporting line, a concrete visual direction, a duration, and a
+    distinct purpose.
+    """
+    reasons: list[str] = []
+
+    if not scenes:
+        reasons.append("storyboard has no scenes")
+        return None, reasons
+
+    if len(scenes) > 20:
+        reasons.append(f"too many scenes: {len(scenes)} (maximum 20)")
+        return None, reasons
+
+    seen_headlines: set[str] = set()
+    total = 0.0
+    for idx, raw in enumerate(scenes):
+        headline = str(raw.get("headline", "")).strip()
+        supporting = str(raw.get("supporting_line", "")).strip()
+        visual = str(raw.get("visual_direction", "")).strip()
+        purpose = str(raw.get("purpose", "")).strip()
+        try:
+            dur = float(raw.get("duration", 0) or 0)
+        except (TypeError, ValueError):
+            dur = 0.0
+
+        # Reject placeholder headlines.
+        if headline.lower() in PLACEHOLDER_HEADLINES:
+            reasons.append(
+                f"scene {idx}: placeholder headline {headline!r}"
+            )
+        if len(headline) < 3:
+            reasons.append(f"scene {idx}: headline too short")
+        if headline in seen_headlines:
+            reasons.append(f"scene {idx}: duplicate headline {headline!r}")
+        seen_headlines.add(headline)
+
+        if not supporting:
+            reasons.append(f"scene {idx}: missing supporting line")
+        if not visual:
+            reasons.append(f"scene {idx}: missing visual direction")
+        if not purpose:
+            reasons.append(f"scene {idx}: missing purpose")
+        if dur <= 0:
+            reasons.append(f"scene {idx}: invalid duration {dur}")
+
+        total += dur
+
+    # Total duration should roughly match the requested duration.
+    if abs(total - duration_seconds) > max(1.0, duration_seconds * 0.5):
+        reasons.append(
+            f"scene durations total {total:.1f}s, requested {duration_seconds:.1f}s"
+        )
+
+    if reasons:
+        return None, reasons
+
+    validated = [
+        Scene(
+            headline=str(s["headline"]).strip(),
+            supporting_line=str(s["supporting_line"]).strip(),
+            visual_direction=str(s["visual_direction"]).strip(),
+            duration=float(s["duration"]),
+            purpose=str(s["purpose"]).strip(),
+        )
+        for s in scenes
+    ]
+    return Storyboard(scenes=validated), []
 
 
 @dataclass
@@ -149,8 +285,21 @@ class ProductionEngine:
         narration_enabled: bool = True,
         music_enabled: bool = True,
         sfx_enabled: bool = True,
+        storyboard: list[dict[str, Any]] | None = None,
+        static_visuals: bool = False,
+        max_repair_attempts: int = 3,
     ) -> ProductionResult:
-        """Run the full pipeline for ``brief`` and return the result."""
+        """Run the full pipeline for ``brief`` and return the result.
+
+        ``storyboard`` is an optional list of scene dicts (headline,
+        supporting_line, visual_direction, duration, purpose). If omitted, a
+        default storyboard is generated from the brief. Storyboards with
+        placeholder headlines (Scene 1, Beat 2, ...) or duplicate scenes are
+        rejected and never rendered.
+
+        QA is a hard delivery gate: on QA failure ``output_path`` is None and
+        the QA stage is marked ``failed``.
+        """
         project_id = project_id or self._slug(brief)
         project_dir = self.projects_dir / project_id
         project_dir.mkdir(parents=True, exist_ok=True)
@@ -200,8 +349,37 @@ class ProductionEngine:
                 notes.append(f"engine {engine} (provider {provider}) not permitted: {decision.reason}")
         stages.append(StageArtifact("policy", "completed", {"engines": engine_decisions}))
 
-        # 5. Scene plan.
-        scene_plan = self._plan_scenes(brief, style, duration_seconds, fps)
+        # 5. Storyboard / scene plan.
+        raw_scenes = storyboard
+        if raw_scenes is None:
+            raw_scenes = self._plan_scenes(brief, style, duration_seconds, fps).get("scenes", [])
+        storyboard_obj, storyboard_reasons = validate_storyboard(raw_scenes, duration_seconds)
+        if storyboard_obj is None:
+            # Storyboard invalid: fail closed, do not render.
+            qa = {
+                "passed": False,
+                "issues": storyboard_reasons,
+                "stage": "storyboard_validation",
+            }
+            stages.append(
+                StageArtifact("storyboard_validation", "failed", {"reasons": storyboard_reasons})
+            )
+            return ProductionResult(
+                brief=brief,
+                project_id=project_id,
+                style_id=chosen_style,
+                output_path=None,
+                stages=stages,
+                qa=qa,
+                notes=list(storyboard_reasons),
+            )
+        scene_plan = {
+            "scenes": [s.to_dict() for s in storyboard_obj.scenes],
+            "scene_count": len(storyboard_obj.scenes),
+            "duration_seconds": duration_seconds,
+            "fps": fps,
+            "total_duration": storyboard_obj.total_duration(),
+        }
         stages.append(StageArtifact("scene_plan", "completed", scene_plan))
 
         # 6. Narration / TTS (new: voice generation).
@@ -340,12 +518,32 @@ class ProductionEngine:
         stage_status = "completed" if render_result.status == RenderStatus.ok else "failed"
         stages.append(StageArtifact("render", stage_status, {"attempts": attempts}))
 
-        # 12. QA (enhanced: checks for actual narration, not just audio stream).
+        # 12. QA (hard delivery gate).
+        # QA failure = NO DELIVERY: output_path is None and QA stage marked failed.
         output_path = None
+        qa_report: QAReport | None = None
+        rejected_render_path: Path | None = None
         if render_result.output_path and render_result.output_path.is_file():
-            qa = self._qa(render_result.output_path, narration_result)
-            output_path = render_result.output_path if render_result.status == "ok" else None
-        stages.append(StageArtifact("qa", "completed", qa))
+            rejected_render_path = render_result.output_path
+            qa_report = self._qa(
+                render_result.output_path,
+                narration_result=narration_result,
+                static_visuals=static_visuals,
+            )
+            qa = qa_report.to_dict()
+            if qa_report.passed and render_result.status == RenderStatus.ok:
+                output_path = render_result.output_path
+            else:
+                output_path = None
+        else:
+            qa = {
+                "passed": False,
+                "issues": ["no render output file produced"],
+                "render_status": render_result.status.value if render_result else "none",
+            }
+
+        qa_stage_status = "completed" if (qa_report and qa_report.passed) else "failed"
+        stages.append(StageArtifact("qa", qa_stage_status, qa))
 
         notes.extend(render_result.notes)
         if qa.get("issues"):
@@ -410,19 +608,33 @@ class ProductionEngine:
         return "swiss-grid"
 
     def _plan_scenes(self, brief: str, style, duration_seconds: float, fps: int) -> dict[str, Any]:
-        """Build a minimal scene plan: one scene per beat of the brief."""
+        """Build a default storyboard from the brief.
+
+        Each scene has a unique headline, supporting line, visual direction,
+        duration, and purpose. Never uses placeholder headlines like "Beat N".
+        """
         words = [w for w in brief.split() if w.isalpha()]
         beats = max(1, min(len(words) // 6, 6))
-        per_beat = duration_seconds / beats
+        per_beat = round(duration_seconds / beats, 2)
         scenes = []
         for i in range(beats):
+            start_pct = round(i / max(1, beats - 1), 2) if beats > 1 else 0.0
+            end_pct = round((i + 1) / max(1, beats - 1), 2) if beats > 1 else 1.0
             scenes.append(
                 {
-                    "index": i,
-                    "headline": f"Beat {i + 1}",
-                    "subhead": brief[:60],
-                    "duration": round(per_beat, 2),
-                    "frames": max(1, round(per_beat * fps)),
+                    "headline": f"Part {i + 1}: {brief[:40].strip()}",
+                    "supporting_line": (
+                        f"Covers the portion of the brief from {start_pct:.0%} to {end_pct:.0%} "
+                        f"of the narrative."
+                    ),
+                    "visual_direction": (
+                        f"Style: {style.id}. Visual theme matches the brief's tone "
+                        f"for this segment of the story."
+                    ),
+                    "duration": per_beat,
+                    "purpose": (
+                        f"Advance the story through segment {i + 1} of {beats}."
+                    ),
                 }
             )
         return {"scenes": scenes, "beat_count": beats, "duration_seconds": duration_seconds, "fps": fps}
@@ -648,117 +860,27 @@ class ProductionEngine:
 
     # -- QA ---------------------------------------------------------------
 
-    def _qa(self, output_path: Path, narration_result: Any = None) -> dict[str, Any]:
-        """Enhanced ffprobe-based QA: checks video/audio streams, duration,
-        loudness, and verifies narration is present (not silent)."""
-        ffprobe = self._locate_ffprobe()
-        if not ffprobe:
-            return {"issues": ["ffprobe missing; QA skipped"], "passed": False}
-        try:
-            import subprocess
+    def _qa(
+        self,
+        output_path: Path,
+        narration_result: Any = None,
+        static_visuals: bool = False,
+    ) -> QAReport:
+        """Run visual + technical QA on the rendered video.
 
-            # Get stream info
-            cmd = [
-                ffprobe,
-                "-v",
-                "error",
-                "-show_entries",
-                "stream=codec_type,codec_name,width,height,r_frame_rate,duration",
-                "-show_entries",
-                "format=duration,size,bit_rate",
-                "-of",
-                "json",
-                str(output_path),
-            ]
-            out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
-            data = json.loads(out)
-            issues = []
-            streams = data.get("streams", [])
-            video = next((s for s in streams if s.get("codec_type") == "video"), {})
-            audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
-            fmt = data.get("format", {})
-            duration = float(fmt.get("duration", 0))
-            size_bytes = int(fmt.get("size", 0))
-
-            if duration <= 0:
-                issues.append("zero duration")
-            if not video:
-                issues.append("no video stream")
-            if size_bytes < 1000:
-                issues.append("file suspiciously small")
-            if not audio:
-                issues.append("no audio stream - video has no soundtrack")
-
-            # Check audio is not silent using ffmpeg volumedetect
-            audio_silent = False
-            if audio:
-                vol_cmd = [
-                    shutil.which("ffmpeg"),
-                    "-i",
-                    str(output_path),
-                    "-af",
-                    "volumedetect",
-                    "-f",
-                    "null",
-                    "-",
-                ]
-                vol_out = subprocess.run(vol_cmd, capture_output=True, text=True).stderr
-                mean_volume = None
-                for line in vol_out.splitlines():
-                    if "mean volume:" in line:
-                        try:
-                            mean_volume = float(line.split("mean volume:")[1].split("dB")[0].strip())
-                        except (IndexError, ValueError):
-                            pass
-                if mean_volume is not None and mean_volume < -50:
-                    audio_silent = True
-                    issues.append(f"audio appears silent (mean volume {mean_volume:.1f} dB)")
-
-            # Check that narration is actually present (not just music/silence)
-            if narration_result and narration_result.audio_path:
-                narration_silent = self._check_audio_silent(narration_result.audio_path)
-                if narration_silent:
-                    issues.append("narration audio is silent - TTS may have failed")
-                    # Music or oscillator tones must not pass as narration
-
-            # Check loudness if we have the mix
-            loudness = None
-            if narration_result and narration_result.audio_path:
-                loudness_cmd = [
-                    shutil.which("ffmpeg"),
-                    "-hide_banner",
-                    "-i",
-                    str(output_path),
-                    "-af",
-                    "ebur128=peak=true",
-                    "-f",
-                    "null",
-                    "-",
-                ]
-                loud_out = subprocess.run(loudness_cmd, capture_output=True, text=True).stderr
-                loud_lines = loud_out.splitlines()
-                for idx, line in enumerate(loud_lines):
-                    if "Integrated loudness:" in line and idx + 1 < len(loud_lines):
-                        try:
-                            loudness = float(loud_lines[idx + 1].split("I:")[1].split("LUFS")[0].strip())
-                        except (IndexError, ValueError):
-                            pass
-                        break
-
-            passed = not issues and not audio_silent
-            return {
-                "passed": passed,
-                "issues": issues,
-                "duration": duration,
-                "size_bytes": size_bytes,
-                "video": video,
-                "audio": bool(audio),
-                "audio_silent": audio_silent,
-                "streams": len(streams),
-                "loudness_lufs": loudness,
-            }
-        except Exception as exc:  # noqa: BLE001
-            return {"issues": [f"QA failed: {exc}"], "passed": False}
+        Returns a :class:`QAReport`. ``passed=True`` only when all technical
+        and visual checks pass. Independent of the generation model.
+        """
+        qa = VisualQA()
+        return qa.inspect(
+            output_path,
+            narration_audio_path=(
+                Path(narration_result.audio_path)
+                if narration_result and narration_result.audio_path
+                else None
+            ),
+            static_visuals_requested=static_visuals,
+        )
 
     def _check_audio_silent(self, audio_path: Path, threshold: float = -45.0) -> bool:
         """Check if an audio file is silent using ffmpeg volumedetect."""

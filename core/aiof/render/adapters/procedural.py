@@ -130,9 +130,26 @@ class ProceduralRenderer(RendererAdapter):
         notes: list[str] = []
         rendered = 0
 
+        # Precompute cumulative scene boundaries from elapsed time so the
+        # renderer progresses through every planned scene instead of indexing
+        # scenes by frame number.
+        scene_boundaries: list[tuple[float, float, dict[str, Any]]] = []
+        if job.scenes:
+            cursor = 0.0
+            for scene in job.scenes:
+                dur = float(scene.get("duration", 0) or 0)
+                if dur <= 0:
+                    dur = job.duration_seconds / max(1, len(job.scenes))
+                scene_boundaries.append((cursor, cursor + dur, scene))
+                cursor += dur
+            total_scene_time = cursor
+        else:
+            total_scene_time = job.duration_seconds
+
         try:
             for index in range(total_frames):
-                t = index / max(1, total_frames - 1)
+                t_sec = index / fps
+                t = t_sec / max(1e-6, job.duration_seconds)
                 image = _base_frame(style, (width, height))
 
                 # Motif layer animates with progress t.
@@ -164,10 +181,20 @@ class ProceduralRenderer(RendererAdapter):
                 if zoom != 1.0 or dx != 0.0 or dy != 0.0:
                     image = apply_camera(image, dx, dy, zoom)
 
-                # Typographic content once per scene (or per-frame if scenes given).
+                # Select the active scene by cumulative elapsed time, not by
+                # frame index, so every planned scene is shown.
                 scene = None
-                if job.scenes and index < len(job.scenes):
-                    scene = job.scenes[index]
+                if scene_boundaries:
+                    for start, end, s in scene_boundaries:
+                        if start <= t_sec < end or (
+                            start == end and abs(t_sec - start) < 1e-6
+                        ):
+                            scene = s
+                            break
+                    if scene is None and scene_boundaries:
+                        # Clamp to last scene at the very end.
+                        scene = scene_boundaries[-1][2]
+
                 headline = (scene or {}).get("headline") or style.preview.headline
                 subhead = (scene or {}).get("subhead") or style.preview.subhead
                 meta = (scene or {}).get("meta") or f"{style.category} / {style.id}"
