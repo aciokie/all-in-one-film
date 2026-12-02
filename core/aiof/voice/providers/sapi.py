@@ -8,6 +8,7 @@ Voices available on this machine: Microsoft David (male), Microsoft Zira (female
 
 from __future__ import annotations
 
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,8 @@ class SapiTTSProvider(TTSProvider):
         """Initialize the SAPI voice engine."""
         if self._engine is not None:
             return
+        if not self.available:
+            return
         import win32com.client
 
         self._engine = win32com.client.Dispatch("SAPI.SpVoice")
@@ -63,7 +66,11 @@ class SapiTTSProvider(TTSProvider):
     def synthesize(self, request: SynthesisRequest, output_path: Path) -> SynthesisResult:
         """Synthesize speech using Windows SAPI."""
         self.load_model()
-        assert self._engine is not None
+        if self._engine is None:
+            raise RuntimeError(
+                f"SAPI TTS provider not available on this platform ({sys.platform}). "
+                "Windows SAPI requires Windows."
+            )
 
         style_preset = self.style_for(request.style)
         speed = request.speed if request.speed is not None else style_preset.speed

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +23,10 @@ from core.aiof.audio.sfx import sfx_for_scene
 from core.aiof.voice.registry import VoiceRegistry
 from core.aiof.voice.synthesizer import TTSSynthesizer
 from core.aiof.voice.types import DEFAULT_NARRATOR_VOICE_ID, SpeakingStyle, VOICE_STYLE_PRESETS
+
+# Kokoro model files are gitignored (large binary download); skip Kokoro tests
+# on CI where the model hasn't been downloaded.
+KOKORO_MODEL_AVAILABLE = Path("models/kokoro/onnx/model_quantized.onnx").exists()
 
 
 # -- Voice registry tests -------------------------------------------------
@@ -94,6 +99,7 @@ def test_voice_style_presets() -> None:
 
 # -- TTS synthesis tests --------------------------------------------------
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_kokoro_synthesis_female() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -117,6 +123,7 @@ def test_kokoro_synthesis_female() -> None:
     assert sr == 24000  # Kokoro sample rate
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_kokoro_synthesis_male() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -134,6 +141,7 @@ def test_kokoro_synthesis_male() -> None:
     assert db > -50, f"Male voice audio is silent: {db:.1f} dB"
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="SAPI is Windows-only")
 def test_sapi_synthesis() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -151,6 +159,7 @@ def test_sapi_synthesis() -> None:
     assert db > -50, f"SAPI audio is silent: {db:.1f} dB"
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_voice_style_affects_speed() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -164,6 +173,7 @@ def test_voice_style_affects_speed() -> None:
         f"Calm ({calm.duration_seconds:.2f}s) should be slower than energetic ({energetic.duration_seconds:.2f}s)"
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_voice_caching() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -179,6 +189,7 @@ def test_voice_caching() -> None:
     assert result2.cached
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_long_script_chunking() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -196,6 +207,7 @@ def test_long_script_chunking() -> None:
     assert db > -50, f"Chunked audio is silent: {db:.1f} dB"
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_speech_timing_segments() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -215,6 +227,7 @@ def test_speech_timing_segments() -> None:
 
 # -- Audio mixing tests ---------------------------------------------------
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_mixer_creates_stereo_output() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -247,6 +260,7 @@ def test_mixer_creates_stereo_output() -> None:
     assert mix_audio.ndim == 2  # Stereo
 
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_music_ducking() -> None:
     reg = VoiceRegistry()
     tts = TTSSynthesizer(registry=reg)
@@ -327,6 +341,7 @@ def test_silence_detection_allows_non_silent() -> None:
 
 # -- MP4 audio verification -----------------------------------------------
 
+@pytest.mark.skipif(not KOKORO_MODEL_AVAILABLE, reason="Kokoro model not available")
 def test_mp4_has_non_silent_audio() -> None:
     from core.aiof.engine import ProductionEngine
 
