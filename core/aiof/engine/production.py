@@ -279,13 +279,31 @@ class ProductionEngine:
                 )
             )
 
-        # 10. Subtitles (already generated with narration, but list as separate artifact).
+        # 10. Subtitles (always represented, even when narration is disabled or unavailable).
         if subtitles_path:
             stages.append(
                 StageArtifact(
                     "subtitles",
                     "completed",
                     {"path": str(subtitles_path), "format": "srt"},
+                )
+            )
+        elif narration_enabled:
+            # Narration was attempted but failed - subtitles can't be generated
+            stages.append(
+                StageArtifact(
+                    "subtitles",
+                    "skipped",
+                    {"reason": "narration failed", "format": "srt"},
+                )
+            )
+        else:
+            # Narration was explicitly disabled - no subtitles needed
+            stages.append(
+                StageArtifact(
+                    "subtitles",
+                    "skipped",
+                    {"reason": "narration disabled", "format": "srt"},
                 )
             )
 
@@ -430,7 +448,6 @@ class ProductionEngine:
         subtitles_path = narration_dir / "subtitles.srt"
 
         try:
-            # Synthesize narration
             result = self.tts.synthesize_to_file(
                 script,
                 narration_path,
