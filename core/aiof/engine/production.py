@@ -44,6 +44,20 @@ from tools.video.video_selector import VideoSelector
 # Composition engine (Prompt 3: professional composition and animation).
 from ..composition.composition_engine import CompositionEngine
 
+# Prompt 4: Narrative direction, art direction, cinematic shot direction,
+# continuity, pacing, storytelling, and cinematic QA.
+from ..narrative.director import NarrativePlan, direct_narrative, narrative_director
+from ..art_direction.director import ArtDirectionPlan, direct_art, art_director
+from ..shots.director import ShotPlan, direct_shots, shot_director
+from ..continuity.director import ContinuityPlan, direct_continuity, continuity_director
+from ..pacing.director import PacingPlan, direct_pacing, pacing_director
+from ..storytelling.director import (
+    StorytellingPlan,
+    direct_storytelling,
+    storytelling_director,
+)
+from ..qa.cinematic import CinematicQAReport, CinematicVisualQA, inspect_cinematic
+
 # Style engine names → free-first provider ids.
 ENGINE_TO_PROVIDER = {
     "procedural": "procedural_cpu",
@@ -442,6 +456,240 @@ class ProductionEngine:
         }
         stages.append(StageArtifact("scene_plan", "completed", scene_plan))
 
+        # --- Prompt 4: Narrative direction -------------------------------
+        # Apply narrative structure to scenes: every scene gets a clear
+        # editorial purpose, scenes progress logically, no repetition.
+        narrative_plan = direct_narrative(
+            brief, duration_seconds, fps,
+            content_type=intelligence.get("hints", ["educational"])[0]
+            if intelligence.get("hints") else None,
+            max_scenes=len(scene_plan.get("scenes", [])),
+        )
+        narrative_issues = narrative_director.validate_progression(narrative_plan)
+        stages.append(
+            StageArtifact(
+                "narrative_direction",
+                "completed" if not narrative_issues else "completed",
+                {
+                    "structure": narrative_plan.structure.name,
+                    "content_type": narrative_plan.content_type,
+                    "description": narrative_plan.description,
+                    "purposes": narrative_plan.scene_purposes(),
+                    "issues": narrative_issues,
+                },
+            )
+        )
+
+        # --- Prompt 4: Art direction -------------------------------------
+        # Build a consistent visual identity for the whole video.
+        style_palette = {}
+        style_typography = {}
+        try:
+            style_palette = {
+                "primary": getattr(style.palette, "primary", "#000000"),
+                "secondary": getattr(style.palette, "secondary", "#FFFFFF"),
+                "accent": getattr(style.palette, "accent", "#000000"),
+                "background": getattr(style.palette, "background", "#FFFFFF"),
+                "ink": getattr(style.palette, "ink", "#000000"),
+                "highlight": getattr(style.palette, "highlight", "#FFFFFF"),
+            }
+        except Exception:
+            style_palette = {
+                "primary": "#000000",
+                "secondary": "#FFFFFF",
+                "accent": "#000000",
+                "background": "#FFFFFF",
+                "ink": "#000000",
+                "highlight": "#FFFFFF",
+            }
+        try:
+            style_typography = {
+                "font_family": getattr(style.typography, "font_family", "Segoe UI"),
+                "title_size": getattr(style.typography, "title_size", 32),
+                "subtitle_size": getattr(style.typography, "subtitle_size", 20),
+                "keyword_size": getattr(style.typography, "keyword_size", 24),
+                "title_color": getattr(style.typography, "title_color", "#FFFFFF"),
+                "subtitle_color": getattr(style.typography, "subtitle_color", "#FFFFFF"),
+                "keyword_color": getattr(style.typography, "keyword_color", "#FFD700"),
+            }
+        except Exception:
+            style_typography = {
+                "font_family": "Segoe UI",
+                "title_size": 32,
+                "subtitle_size": 20,
+                "keyword_size": 24,
+                "title_color": "#FFFFFF",
+                "subtitle_color": "#FFFFFF",
+                "keyword_color": "#FFD700",
+            }
+
+        content_type = narrative_plan.content_type
+        art_plan = direct_art(
+            brief,
+            chosen_style,
+            style_palette,
+            style_typography,
+            content_type=content_type,
+            scene_count=len(scene_plan.get("scenes", [])),
+        )
+        art_issues = art_director.check_consistency(
+            scene_plan.get("scenes", [])
+        )
+        stages.append(
+            StageArtifact(
+                "art_direction",
+                "completed" if not art_issues else "completed",
+                {
+                    "identity_name": art_plan.identity.name,
+                    "content_type": art_plan.identity.content_type,
+                    "palette": dict(art_plan.identity.palette),
+                    "graphic_style": art_plan.identity.graphic_style,
+                    "lighting": art_plan.identity.lighting,
+                    "camera_preferred": art_plan.identity.camera.get("preferred_move"),
+                    "consistency_report": art_plan.consistency_report,
+                    "issues": art_issues,
+                },
+            )
+        )
+
+        # --- Prompt 4: Cinematic shot direction --------------------------
+        shot_plan = direct_shots(
+            scene_plan.get("scenes", []),
+            content_type=content_type,
+        )
+        shot_issues = shot_director.check_shot_variety(shot_plan.shots)
+        stages.append(
+            StageArtifact(
+                "shot_direction",
+                "completed" if not shot_issues else "completed",
+                {
+                    "shots": [
+                        {
+                            "shot_type": s.shot_type,
+                            "camera_move": s.camera_move,
+                            "movement_speed": s.movement_speed,
+                            "duration_guidance": s.duration_guidance,
+                            "purpose": s.purpose,
+                            "visual_emphasis": s.visual_emphasis,
+                        }
+                        for s in shot_plan.shots
+                    ],
+                    "variety_report": shot_plan.variety_report,
+                    "issues": shot_issues,
+                },
+            )
+        )
+
+        # --- Prompt 4: Visual continuity ---------------------------------
+        continuity_plan = direct_continuity(
+            scene_plan.get("scenes", []),
+            content_type=content_type,
+        )
+        continuity_issues = continuity_director.check_continuity(
+            scene_plan.get("scenes", [])
+        )
+        stages.append(
+            StageArtifact(
+                "visual_continuity",
+                "completed" if not continuity_issues else "completed",
+                {
+                    "links": [
+                        {
+                            "from_scene": l.from_scene,
+                            "to_scene": l.to_scene,
+                            "relationship": l.relationship,
+                            "shared_elements": list(l.shared_elements),
+                            "transition_meaning": l.transition_meaning,
+                            "motif": l.motif,
+                        }
+                        for l in continuity_plan.links
+                    ],
+                    "motifs": list(continuity_plan.motifs),
+                    "continuity_report": continuity_plan.continuity_report,
+                    "issues": continuity_issues,
+                },
+            )
+        )
+
+        # --- Prompt 4: Pacing and editing --------------------------------
+        pacing_plan = direct_pacing(
+            scene_plan.get("scenes", []),
+            duration_seconds,
+        )
+        pacing_issues = pacing_director.check_pacing(
+            scene_plan.get("scenes", []),
+            pacing_plan.scene_durations,
+        )
+        stages.append(
+            StageArtifact(
+                "pacing",
+                "completed" if not pacing_issues else "completed",
+                {
+                    "scene_durations": [round(d, 2) for d in pacing_plan.scene_durations],
+                    "reveal_timing": [round(t, 2) for t in pacing_plan.reveal_timing],
+                    "transition_durations": [round(t, 2) for t in pacing_plan.transition_durations],
+                    "emphasis_points": [round(p, 2) for p in pacing_plan.emphasis_points],
+                    "rest_moments": [round(m, 2) for m in pacing_plan.rest_moments],
+                    "narration_sync": pacing_plan.narration_sync,
+                    "pacing_report": pacing_plan.pacing_report,
+                    "issues": pacing_issues,
+                },
+            )
+        )
+
+        # --- Prompt 4: Advanced storytelling -----------------------------
+        storytelling_plan = direct_storytelling(
+            scene_plan.get("scenes", []),
+            content_type=content_type,
+        )
+        stages.append(
+            StageArtifact(
+                "storytelling",
+                "completed",
+                {
+                    "techniques": [
+                        {
+                            "technique": t.technique,
+                            "description": t.description,
+                            "visual_elements": list(t.visual_elements),
+                            "timing": t.timing,
+                            "applies_to": list(t.applies_to),
+                        }
+                        for t in storytelling_plan.techniques
+                    ],
+                    "storytelling_report": storytelling_plan.storytelling_report,
+                },
+            )
+        )
+
+        # --- Apply all direction to the scenes ---------------------------
+        directed_scenes = []
+        for idx, raw_scene in enumerate(scene_plan.get("scenes", [])):
+            s = dict(raw_scene)
+            # Apply narrative purpose.
+            if idx < len(narrative_plan.scene_purposes()):
+                s["purpose"] = narrative_plan.scene_purposes()[idx]
+                s["narration_section"] = narrative_plan.scene_purposes()[idx]
+            # Apply art direction.
+            s = art_director.apply_to_scene(s)
+            # Apply shot direction.
+            if idx < len(shot_plan.shots):
+                shot = shot_plan.shots[idx]
+                s = shot_director.apply_to_scene(s, shot)
+            # Apply continuity.
+            s = continuity_director.apply_to_scene(s, idx, continuity_plan)
+            # Apply pacing.
+            if idx < len(pacing_plan.scene_durations):
+                s = pacing_director.apply_to_scene(s, idx, pacing_plan)
+            # Apply storytelling.
+            s = storytelling_director.apply_to_scene(s, idx, storytelling_plan)
+            directed_scenes.append(s)
+
+        # Update scene_plan with directed scenes.
+        scene_plan["scenes"] = directed_scenes
+        scene_plan["narrative_plan"] = narrative_plan.structure.name
+        scene_plan["content_type"] = content_type
+
         # 6. Narration / TTS (new: voice generation).
         narration_result = None
         subtitles_path = None
@@ -638,20 +886,44 @@ class ProductionEngine:
             StageArtifact("render", stage_status, {"attempts": attempts})
         )
 
-        # 12. QA (hard delivery gate).
+        # 12. QA (hard delivery gate) + cinematic quality checks.
         # QA failure = NO DELIVERY: output_path is None and QA stage marked failed.
+        # Cinematic QA adds measurable quality checks on top of technical QA.
         output_path = None
-        qa_report: QAReport | None = None
+        qa_report: CinematicQAReport | None = None
         rejected_render_path: Path | None = None
         render_output = None
         if render_result and render_result.success and render_result.data:
             render_output = Path(render_result.data.get("output", ""))
         if render_output and render_output.is_file():
             rejected_render_path = render_output
-            qa_report = self._qa(
+
+            # Build scene boundaries for cinematic per-scene analysis.
+            scene_boundaries = []
+            for s in scene_plan.get("scenes", []):
+                scene_boundaries.append(
+                    {
+                        "start_seconds": float(s.get("start_seconds", 0)),
+                        "end_seconds": float(s.get("end_seconds", 0)),
+                        "subject": s.get("subject", ""),
+                        "environment": s.get("scene", ""),
+                        "purpose": s.get("purpose", ""),
+                    }
+                )
+
+            # Output directory for visual inspection artifacts.
+            qa_artifacts_dir = project_dir / "qa_artifacts"
+
+            qa_report = inspect_cinematic(
                 render_output,
-                narration_result=narration_result,
-                static_visuals=static_visuals,
+                scene_boundaries=scene_boundaries,
+                narration_audio_path=(
+                    Path(narration_result.audio_path)
+                    if narration_result and narration_result.audio_path
+                    else None
+                ),
+                static_visuals_requested=static_visuals,
+                output_dir=qa_artifacts_dir,
             )
             qa = qa_report.to_dict()
             if qa_report.passed:

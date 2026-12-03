@@ -51,6 +51,12 @@ def test_produce_runs_all_stages_and_delivers() -> None:
         "hardware",
         "policy",
         "scene_plan",
+        "narrative_direction",
+        "art_direction",
+        "shot_direction",
+        "visual_continuity",
+        "pacing",
+        "storytelling",
         "narration",
         "music",
         "sfx",
@@ -124,7 +130,7 @@ def test_result_to_dict_round_trips() -> None:
     assert d["brief"] == "minimalist typography card"
     assert d["style_id"] in {s["id"] for s in __import__("core.aiof.styles.catalog", fromlist=["build"]).build()}
     assert d["output_path"] is not None
-    assert len(d["stages"]) == 14
+    assert len(d["stages"]) == 20
 
 
 # ---------------------------------------------------------------------------
@@ -185,6 +191,12 @@ def test_music_only_production() -> None:
         "hardware",
         "policy",
         "scene_plan",
+        "narrative_direction",
+        "art_direction",
+        "shot_direction",
+        "visual_continuity",
+        "pacing",
+        "storytelling",
         "narration",
         "music",
         "sfx",
@@ -228,6 +240,12 @@ def test_final_production_all_audio_tracks() -> None:
         "hardware",
         "policy",
         "scene_plan",
+        "narrative_direction",
+        "art_direction",
+        "shot_direction",
+        "visual_continuity",
+        "pacing",
+        "storytelling",
         "narration",
         "music",
         "sfx",
@@ -262,7 +280,7 @@ def test_result_serialization_includes_all_stages() -> None:
     d = result.to_dict()
     assert d["brief"] == "silent swiss grid card"
     assert d["output_path"] is not None
-    assert len(d["stages"]) == 14
+    assert len(d["stages"]) == 20
     stage_names = [s["stage"] for s in d["stages"]]
     assert "narration" in stage_names
     assert "subtitles" in stage_names
