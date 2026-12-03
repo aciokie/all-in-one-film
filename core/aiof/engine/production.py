@@ -602,17 +602,6 @@ class ProductionEngine:
         # This replaces the procedural adapter shortcut: real visual assets
         # (diagrams, code cards, procedural backgrounds) are composed into
         # a single MP4 with audio and subtitles.
-        import sys as _sys
-
-        print(
-            f"DEBUG: video_segments={len(video_segments)}, edit_decisions={edit_decisions is not None}",
-            file=_sys.stderr,
-        )
-        for s in video_segments:
-            print(
-                f"DEBUG:   segment: {s['scene_id']} source={s['source']} exists={Path(s['source']).is_file()}",
-                file=_sys.stderr,
-            )
         output_path = None
         render_result = None
         if edit_decisions and video_segments:
