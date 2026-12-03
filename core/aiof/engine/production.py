@@ -1558,11 +1558,10 @@ class ProductionEngine:
                         asset_license = result.get(
                             "license", "Original illustration - check provider license"
                         )
-                        print(f"DEBUG: image_selector succeeded for {scene_id}")
                     else:
-                        print(f"DEBUG: image_selector failed content check for {scene_id}")
+                        pass
                 else:
-                    print(f"DEBUG: image_selector not available for {scene_id}")
+                    pass
 
                 # Fallback: scene-specific procedural illustration.
                 # Draws the actual subject matter (ocean waves, nature trees,
@@ -1579,9 +1578,8 @@ class ProductionEngine:
                             "license",
                             "Procedural (Pillow/NumPy) - original, no attribution required",
                         )
-                        print(f"DEBUG: procedural illustration succeeded for {scene_id}")
                     else:
-                        print(f"DEBUG: procedural illustration failed for {scene_id}, result={result}, file_exists={asset_path.is_file()}, content={self._image_has_content(asset_path) if asset_path.is_file() else 'N/A'}")
+                        pass
 
             # --- Compose scene with professional animation ----------------
 
@@ -1601,7 +1599,6 @@ class ProductionEngine:
                         output_path=seg_path,
                     )
                     if comp_result.output_path is not None:
-                        print(f"DEBUG: compose OK for {scene_id}: {comp_result.output_path}", file=__import__('sys').stderr)
                         used_assets.add(str(asset_path))
                         manifest_assets.append(
                             {
@@ -1639,24 +1636,11 @@ class ProductionEngine:
                             }
                         )
                     else:
-                        print(f"DEBUG: compose FAILED for {scene_id}", file=__import__('sys').stderr)
-
-            if not generated:
-                # Scene has no visual asset - this is a production failure.
-                # Do NOT silently substitute a generic background.
-                continue
-
-        import sys as _sys3
-
-        print(
-            f"DEBUG: _generate_assets returning: video_segments={len(video_segments)}, manifest_assets={len(manifest_assets) if manifest_assets else 0}",
-            file=_sys3.stderr,
-        )
-        for vs in video_segments:
-            print(
-                f"DEBUG:   vs: {vs['scene_id']} source={vs['source']} exists={Path(vs['source']).is_file()}",
-                file=_sys3.stderr,
-            )
+                        pass
+                    if not generated:
+                        # Scene has no visual asset - this is a production failure.
+                        # Do NOT silently substitute a generic background.
+                        continue
 
         asset_manifest = None
         if manifest_assets:

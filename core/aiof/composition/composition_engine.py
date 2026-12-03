@@ -399,9 +399,7 @@ class CompositionEngine:
             return output_path
 
         except Exception as exc:  # noqa: BLE001
-            import sys as _sys
-
-            print(f"DEBUG: typography rendering failed: {exc}", file=_sys.stderr)
+            pass
             return input_path
 
     def _render_with_ffmpeg(
@@ -472,20 +470,18 @@ class CompositionEngine:
                 )
                 return result.returncode == 0 and output_path.is_file()
             except Exception as exc:
-                import sys as _sys
-
-                print(
-                    f"DEBUG: FFmpeg render exception: {exc}", file=_sys.stderr
-                )
-                return False
+                pass
 
         # For images: generate multiple frames with Ken Burns motion
         # (slow zoom/pan) using Pillow, then encode all frames to video
         # with a simple ffmpeg command (no complex filter chain).
         from PIL import Image
 
-        base_img = Image.open(input_asset).convert("RGB")
-        base_img = base_img.resize((width, height), Image.LANCZOS)
+        try:
+            base_img = Image.open(input_asset).convert("RGB")
+            base_img = base_img.resize((width, height), Image.LANCZOS)
+        except Exception:
+            return False
 
         # Ken Burns parameters: slow zoom + pan
         zoom_start = 1.0
@@ -558,12 +554,7 @@ class CompositionEngine:
             )
             return result.returncode == 0 and output_path.is_file()
 
-        except Exception as exc:
-            import sys as _sys
-
-            print(
-                f"DEBUG: FFmpeg render exception: {exc}", file=_sys.stderr
-            )
+        except Exception:
             return False
 
 
