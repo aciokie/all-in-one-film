@@ -41,6 +41,9 @@ from tools.graphics.image_selector import ImageSelector
 from tools.video.video_compose import VideoCompose
 from tools.video.video_selector import VideoSelector
 
+# Composition engine (Prompt 3: professional composition and animation).
+from ..composition.composition_engine import CompositionEngine
+
 # Style engine names → free-first provider ids.
 ENGINE_TO_PROVIDER = {
     "procedural": "procedural_cpu",
@@ -320,6 +323,7 @@ class ProductionEngine:
         self.tts = tts_synthesizer or TTSSynthesizer(registry=self.voice_registry)
         self.projects_dir = PROJECTS_DIR
         self.projects_dir.mkdir(parents=True, exist_ok=True)
+        self.composition_engine = CompositionEngine()
 
     # -- entry point -------------------------------------------------------
 
@@ -543,7 +547,8 @@ class ProductionEngine:
 
         # 11. Visual asset generation (diagram_gen, code_snippet, procedural).
         asset_manifest, video_segments = self._generate_assets(
-            brief, style, scene_plan, project_dir
+            brief, style, scene_plan, project_dir,
+            width=size[0], height=size[1], fps=fps,
         )
         stages.append(
             StageArtifact(
@@ -573,6 +578,8 @@ class ProductionEngine:
             duration_seconds,
             fps,
             chosen_style,
+            width=size[0],
+            height=size[1],
         )
         stages.append(
             StageArtifact(
@@ -595,6 +602,17 @@ class ProductionEngine:
         # This replaces the procedural adapter shortcut: real visual assets
         # (diagrams, code cards, procedural backgrounds) are composed into
         # a single MP4 with audio and subtitles.
+        import sys as _sys
+
+        print(
+            f"DEBUG: video_segments={len(video_segments)}, edit_decisions={edit_decisions is not None}",
+            file=_sys.stderr,
+        )
+        for s in video_segments:
+            print(
+                f"DEBUG:   segment: {s['scene_id']} source={s['source']} exists={Path(s['source']).is_file()}",
+                file=_sys.stderr,
+            )
         output_path = None
         render_result = None
         if edit_decisions and video_segments:
@@ -1401,6 +1419,9 @@ class ProductionEngine:
         style,
         scene_plan: dict[str, Any],
         project_dir: Path,
+        width: int = 640,
+        height: int = 360,
+        fps: int = 15,
     ) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
         """Generate real visual assets for every scene.
 
@@ -1537,6 +1558,11 @@ class ProductionEngine:
                         asset_license = result.get(
                             "license", "Original illustration - check provider license"
                         )
+                        print(f"DEBUG: image_selector succeeded for {scene_id}")
+                    else:
+                        print(f"DEBUG: image_selector failed content check for {scene_id}")
+                else:
+                    print(f"DEBUG: image_selector not available for {scene_id}")
 
                 # Fallback: scene-specific procedural illustration.
                 # Draws the actual subject matter (ocean waves, nature trees,
@@ -1553,18 +1579,29 @@ class ProductionEngine:
                             "license",
                             "Procedural (Pillow/NumPy) - original, no attribution required",
                         )
+                        print(f"DEBUG: procedural illustration succeeded for {scene_id}")
+                    else:
+                        print(f"DEBUG: procedural illustration failed for {scene_id}, result={result}, file_exists={asset_path.is_file()}, content={self._image_has_content(asset_path) if asset_path.is_file() else 'N/A'}")
 
-            # --- Convert still image to motion segment -------------------
+            # --- Compose scene with professional animation ----------------
 
             if generated and asset_type_recorded != "footage":
                 if not asset_path.is_file():
                     generated = False
                 else:
                     seg_path = segments_dir / f"{scene_id}.mp4"
-                    segment_ok = self._image_to_motion_segment(
-                        ffmpeg, asset_path, seg_path, duration, scene
+                    comp_result = self.composition_engine.compose_scene(
+                        scene_id=scene_id,
+                        input_asset=asset_path,
+                        scene=scene,
+                        width=width,
+                        height=height,
+                        fps=fps,
+                        duration_seconds=duration,
+                        output_path=seg_path,
                     )
-                    if segment_ok:
+                    if comp_result.output_path is not None:
+                        print(f"DEBUG: compose OK for {scene_id}: {comp_result.output_path}", file=__import__('sys').stderr)
                         used_assets.add(str(asset_path))
                         manifest_assets.append(
                             {
@@ -1575,32 +1612,51 @@ class ProductionEngine:
                                 "scene_id": scene_id,
                                 "prompt": visual_direction,
                                 "license": asset_license,
-                                "resolution": "640x360",
+                                "resolution": f"{width}x{height}",
                                 "format": "png",
                                 "generation_summary": (
                                     f"{asset_source} asset for scene '{scene.get('headline', scene_id)}'"
                                 ),
-                                "motion_type": "ken_burns",
+                                "motion_type": comp_result.animation_name,
+                                "camera_move": comp_result.camera_move,
+                                "filter_chain": comp_result.filter_chain,
                             }
                         )
                         video_segments.append(
                             {
                                 "scene_id": scene_id,
-                                "source": str(seg_path),
+                                "source": str(comp_result.output_path),
                                 "in_seconds": start,
                                 "out_seconds": end,
-                                "duration": duration,
+                                "duration": comp_result.duration_seconds or duration,
                                 "headline": scene.get("headline", ""),
                                 "transition_in": scene.get("transition", "cut"),
                                 "transition_out": scene.get("transition", "fade"),
-                                "motion_type": "ken_burns",
+                                "motion_type": comp_result.animation_name,
+                                "camera_move": comp_result.camera_move,
+                                "typography_elements": comp_result.typography_elements,
+                                "audio_sync_points": comp_result.audio_sync_points,
                             }
                         )
+                    else:
+                        print(f"DEBUG: compose FAILED for {scene_id}", file=__import__('sys').stderr)
 
             if not generated:
                 # Scene has no visual asset - this is a production failure.
                 # Do NOT silently substitute a generic background.
                 continue
+
+        import sys as _sys3
+
+        print(
+            f"DEBUG: _generate_assets returning: video_segments={len(video_segments)}, manifest_assets={len(manifest_assets) if manifest_assets else 0}",
+            file=_sys3.stderr,
+        )
+        for vs in video_segments:
+            print(
+                f"DEBUG:   vs: {vs['scene_id']} source={vs['source']} exists={Path(vs['source']).is_file()}",
+                file=_sys3.stderr,
+            )
 
         asset_manifest = None
         if manifest_assets:
@@ -2072,6 +2128,8 @@ class ProductionEngine:
         duration_seconds: float,
         fps: int,
         style_id: str,
+        width: int = 640,
+        height: int = 360,
     ) -> dict[str, Any] | None:
         """Build edit_decisions from the scene plan and generated assets.
 
@@ -2084,7 +2142,29 @@ class ProductionEngine:
             return None
 
         cuts = []
-        for seg in video_segments:
+        for idx, seg in enumerate(video_segments):
+            # Select transition between this scene and the next
+            if idx < len(video_segments) - 1:
+                next_scene = video_segments[idx + 1]
+                trans = self.composition_engine.transitions.select_transition(
+                    {
+                        "environment": seg.get("scene", ""),
+                        "subject": seg.get("headline", ""),
+                        "purpose": seg.get("headline", ""),
+                    },
+                    {
+                        "environment": next_scene.get("scene", ""),
+                        "subject": next_scene.get("headline", ""),
+                        "purpose": next_scene.get("headline", ""),
+                    },
+                    duration_seconds=1.0,
+                    width=width,
+                    height=height,
+                )
+                transition_in = trans.name
+            else:
+                transition_in = seg.get("transition_in", "cut")
+
             cuts.append(
                 {
                     "id": seg["scene_id"],
@@ -2092,8 +2172,12 @@ class ProductionEngine:
                     "in_seconds": seg["in_seconds"],
                     "out_seconds": seg["out_seconds"],
                     "speed": 1.0,
-                    "transition_in": seg.get("transition_in", "cut"),
+                    "transition_in": transition_in,
                     "transition_out": seg.get("transition_out", "fade"),
+                    "animation": seg.get("motion_type", ""),
+                    "camera_move": seg.get("camera_move", ""),
+                    "typography_elements": seg.get("typography_elements", 0),
+                    "audio_sync_points": seg.get("audio_sync_points", []),
                 }
             )
 
